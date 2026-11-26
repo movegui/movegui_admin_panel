@@ -6,11 +6,11 @@ import 'package:movegui_admin_panel/consts/app_colors.dart';
 import 'package:movegui_admin_panel/consts/route_constants.dart';
 import 'package:movegui_admin_panel/consts/widget_constants.dart';
 import 'package:movegui_admin_panel/l10n/app_localizations.dart';
-import 'package:movegui_admin_panel/models/button_info.dart';
-import 'package:movegui_admin_panel/models/user_model.dart';
 import 'package:movegui_admin_panel/services/register_services.dart';
 import 'package:movegui_admin_panel/services/user_service.dart';
 import 'package:movegui_admin_panel/widgets/app/auth/validation_button.dart';
+import 'package:movegui_core/models/user/user_model.dart';
+import 'package:movegui_core/models/widget_info.dart';
 import 'package:pinput/pinput.dart';
 
 class OtpVerificationScreen extends StatefulWidget {
@@ -40,7 +40,7 @@ class _OtpVerificationScreenState extends State<OtpVerificationScreen> {
     super.initState();
   }
 
-  Future<void> verifyOtp(BuildContext context, ButtonInfo item) async {
+  Future<void> verifyOtp(BuildContext context, WidgetInfo item) async {
     if (otpCode.length != 6) return;
 
     setState(() => isLoading = true);
@@ -160,7 +160,7 @@ class _OtpVerificationScreenState extends State<OtpVerificationScreen> {
                         (
                           item,
                         ) async {}, // isLoading ? (context, item) async {} : verifyOtp,
-                    buttonItem: ButtonInfo(
+                    buttonItem: WidgetInfo(
                       //   AppLocalizations.of(context)!.tooltip_btn_send,
                       //   true,
                       routeName: RouteConstants.PROFILE_ROUTE,

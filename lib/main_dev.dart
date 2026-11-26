@@ -1,3 +1,4 @@
+
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_ui_auth/firebase_ui_auth.dart';
 import 'package:flutter/material.dart';
@@ -12,12 +13,12 @@ import 'package:movegui_admin_panel/consts/app_constants.dart';
 import 'package:movegui_admin_panel/consts/theme_data.dart';
 import 'package:movegui_admin_panel/firebase_options.dart';
 import 'package:movegui_admin_panel/l10n/app_localizations.dart';
-import 'package:movegui_admin_panel/models/user_model.dart';
 import 'package:movegui_admin_panel/providers/providers.dart';
 import 'package:movegui_admin_panel/services/init_service.dart';
 import 'package:movegui_admin_panel/services/pressing_services_types_service.dart';
 import 'package:movegui_admin_panel/services/register_services.dart';
 import 'package:movegui_admin_panel/services/user_service.dart';
+import 'package:movegui_core/models/user/user_model.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -35,38 +36,6 @@ void main() async {
   // await  createSuperUser();
   runApp(ProviderScope(child: MoveguiAdminApp(env: env)));
 }
-
-/*
-class MoveguiAdminApp extends ConsumerWidget {
-  final Env env;
-
-  const MoveguiAdminApp({super.key, required this.env});
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final themeProvider = ref.watch(DarkThemeProvider.themeProvider);
-    final router = ref.watch(AppRouter.routerProvider);
-
-    return MaterialApp.router(
-      debugShowCheckedModeBanner: false,
-      localizationsDelegates: const [
-        AppLocalizations.delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-      ],
-      locale: Locale('fr'),
-      supportedLocales: const [
-        Locale('en'), // English
-        Locale('fr'), // French
-      ],
-      title: 'Movegui Panel',
-      theme: Styles.themeData(themeProvider.getDarkTheme, context),
-      routerConfig: router,
-    );
-  }
-}
-*/
 
 class MoveguiAdminApp extends ConsumerStatefulWidget {
   const MoveguiAdminApp({super.key, required this.env});

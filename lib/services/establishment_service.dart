@@ -1,16 +1,16 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:movegui_admin_panel/consts/app_constants.dart';
 import 'package:movegui_admin_panel/exception/app_exception.dart';
-import 'package:movegui_admin_panel/models/establishment/establishment_model.dart';
-import 'package:movegui_admin_panel/models/service_model.dart';
-import 'package:movegui_admin_panel/models/user_model.dart';
 import 'package:movegui_admin_panel/services/establishment_members_service.dart';
 import 'package:movegui_admin_panel/services/model_service.dart';
 import 'package:movegui_admin_panel/services/user_service.dart';
+import 'package:movegui_core/models/catalog_item_model.dart';
+import 'package:movegui_core/models/establishment/establishment_model.dart';
+import 'package:movegui_core/models/user/user_model.dart';
 
 abstract class EstablishmentService<
   M extends EstablishmentModel,
-  S extends ServiceModel
+  S extends CatalogItemModel
 >
     extends ModelService<M> {
   EstablishmentService({

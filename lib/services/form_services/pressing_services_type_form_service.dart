@@ -1,12 +1,12 @@
-import 'package:movegui_admin_panel/models/pressing/pressing_service_type_model.dart';
 import 'package:movegui_admin_panel/services/form_services/form_service.dart';
 import 'package:movegui_admin_panel/util/pressing_service_type_form_controller.dart';
+import 'package:movegui_core/models/laundry/laundry_service_type_model.dart';
 import 'package:uuid/uuid.dart';
 
 class PressingServicesTypeFormService
     extends
         FormService<
-          PressingServiceTypeModel,
+          LaundryServiceTypeModel,
           PressingServiceTypeFormController
         > {
   PressingServicesTypeFormService({
@@ -16,37 +16,33 @@ class PressingServicesTypeFormService
   });
 
   @override
-  Future<PressingServiceTypeModel> generateModel() {
+  Future<LaundryServiceTypeModel> generateModel() {
     return seedService.generatePressingTypeModel();
   }
 
   @override
-  PressingServiceTypeModel getDefaultModel() {
-    return PressingServiceTypeModel(
+  LaundryServiceTypeModel getDefaultModel() {
+    return LaundryServiceTypeModel(
       id: Uuid().v4(),
       name: 'default',
       description: 'default',
       pricingType: PricingType.fixed,
       createdAt: DateTime.now(),
       isActive: false,
-      iconName: null,
-      colorValue: null,
     );
   }
 
   @override
-  Future<PressingServiceTypeModel> getModel(
+  Future<LaundryServiceTypeModel> getModel(
     PressingServiceTypeFormController controller,
   ) async {
-    return PressingServiceTypeModel(
+    return LaundryServiceTypeModel(
       id: controller.id ?? Uuid().v4(),
       name: controller.name.text,
       description: controller.description.text,
       pricingType: controller.pricingType ?? PricingType.fixed,
       createdAt: controller.createdAt ?? DateTime.now(),
       isActive: controller.isActive ?? false,
-      iconName: controller.iconName,
-      colorValue: controller.colorValue,
       servicesCount: controller.servicesCount
     );
   }

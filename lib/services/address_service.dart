@@ -2,11 +2,11 @@ import 'dart:convert';
 
 import 'package:geolocator/geolocator.dart';
 import 'package:http/http.dart' as http;
-import 'package:movegui_admin_panel/models/adress_model.dart';
-import 'package:movegui_admin_panel/models/geo_cordinates_model.dart';
 import 'package:movegui_admin_panel/services/api_service.dart';
 import 'package:movegui_admin_panel/services/localisation_service.dart';
 import 'package:movegui_admin_panel/services/register_services.dart';
+import 'package:movegui_core/models/adress_model.dart';
+import 'package:movegui_core/models/geo_cordinates_model.dart';
 
 class AddressService {
   final ApiService api;
@@ -67,7 +67,6 @@ class AddressService {
       position?.longitude,
       currentAddress
     );
-    print('the place is: $place');
     return place;
 
   }

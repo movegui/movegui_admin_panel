@@ -1,10 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
 import 'package:movegui_admin_panel/consts/app_constants.dart';
-import 'package:movegui_admin_panel/models/user_model.dart';
 import 'package:movegui_admin_panel/responsive.dart';
 import 'package:movegui_admin_panel/widgets/util/display_widget.dart';
 import 'package:movegui_admin_panel/widgets/util/status_widget.dart';
+import 'package:movegui_core/models/user/user_model.dart';
 import '../widgets/text_widget.dart';
 
 class GlobalMethods {

@@ -1,8 +1,8 @@
-import 'package:movegui_admin_panel/models/user_model.dart';
 import 'package:movegui_admin_panel/services/form_services/form_service.dart';
 import 'package:movegui_admin_panel/services/form_services/person_form_service.dart';
-import 'package:movegui_admin_panel/services/interfaces/i_user_service.dart';
 import 'package:movegui_admin_panel/util/user_form_controller.dart';
+import 'package:movegui_core/enum/enum_user_role.dart';
+import 'package:movegui_core/models/user/user_model.dart';
 import 'package:uuid/uuid.dart';
 
 class UserFormService extends FormService<UserModel, UserFormController> {

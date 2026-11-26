@@ -1,12 +1,12 @@
 import 'package:movegui_admin_panel/consts/app_constants.dart';
-import 'package:movegui_admin_panel/models/pressing/pressing_model.dart';
-import 'package:movegui_admin_panel/models/pressing/pressing_service_model.dart';
-import 'package:movegui_admin_panel/models/pressing/pressing_service_type_model.dart';
 import 'package:movegui_admin_panel/services/establishment_service.dart';
 import 'package:movegui_admin_panel/services/interfaces/i_pressing_services.dart';
+import 'package:movegui_core/models/laundry/laundry_catalog_item_model.dart';
+import 'package:movegui_core/models/laundry/laundry_model.dart';
+import 'package:movegui_core/models/laundry/laundry_service_type_model.dart';
 
 class PressingService
-    extends EstablishmentService<PressingModel, PressingServiceModel>
+    extends EstablishmentService<LaundryModel, LaundryCatalogItemModel>
     implements IPressingServices {
   PressingService({
     required super.api,
@@ -21,9 +21,9 @@ class PressingService
     return MoveGuiCollections.COLLECTION_PRESSINGS;
   }
 
-  List<PressingServiceModel> getServicesByType(
-    List<PressingServiceModel> services,
-    PressingServiceTypeModel? selectedServiceType,
+  List<LaundryCatalogItemModel> getServicesByType(
+    List<LaundryCatalogItemModel> services,
+    LaundryServiceTypeModel? selectedServiceType,
   ) {
     return services
         .where((service) => service.serviceType.id == selectedServiceType?.id)

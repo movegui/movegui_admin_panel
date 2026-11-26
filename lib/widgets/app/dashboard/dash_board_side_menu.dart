@@ -6,18 +6,18 @@ import 'package:movegui_admin_panel/consts/app_colors.dart';
 import 'package:movegui_admin_panel/consts/route_constants.dart';
 import 'package:movegui_admin_panel/consts/widget_constants.dart';
 import 'package:movegui_admin_panel/l10n/app_localizations.dart';
-import 'package:movegui_admin_panel/models/user_model.dart';
 import 'package:movegui_admin_panel/providers/auth_provider.dart';
 import 'package:movegui_admin_panel/providers/dashboard_menu_provider.dart';
 import 'package:movegui_admin_panel/providers/providers.dart';
 import 'package:movegui_admin_panel/responsive.dart';
-import 'package:movegui_admin_panel/services/interfaces/i_user_service.dart';
 import 'package:movegui_admin_panel/services/register_services.dart';
 import 'package:movegui_admin_panel/services/user_service.dart';
 import 'package:movegui_admin_panel/widgets/app/menu/menu_item.dart';
 import 'package:movegui_admin_panel/widgets/app/menu/menu_item_widget.dart';
 import 'package:movegui_admin_panel/widgets/web/app_title_widget.dart';
 import 'package:movegui_admin_panel/widgets/web/menu_section_title.dart';
+import 'package:movegui_core/enum/enum_user_role.dart';
+import 'package:movegui_core/models/user/user_model.dart';
 
 class DashBoardSideMenu extends ConsumerWidget {
   DashBoardSideMenu({super.key});
@@ -678,6 +678,7 @@ class MoveGuiDrawer extends ConsumerWidget {
       case UserRole.Driver:
         return {};
     }
+    return null;
   }
 
   List<MenuItem> _filterMenus(

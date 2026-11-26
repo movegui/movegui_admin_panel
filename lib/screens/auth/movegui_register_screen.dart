@@ -2,11 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:movegui_admin_panel/consts/widget_constants.dart';
 import 'package:movegui_admin_panel/l10n/app_localizations.dart';
 import 'package:movegui_admin_panel/responsive.dart';
-import 'package:movegui_admin_panel/services/interfaces/i_user_service.dart';
 import 'package:movegui_admin_panel/widgets/app/app_image.dart';
 import 'package:movegui_admin_panel/widgets/app/separator_widget.dart';
 import 'package:movegui_admin_panel/widgets/auth/register_email_page.dart';
 import 'package:movegui_admin_panel/widgets/subtitle_text.dart';
+import 'package:movegui_core/enum/enum_user_role.dart';
 
 class MoveguiRegisterScreen extends StatefulWidget {
   const MoveguiRegisterScreen({super.key});

@@ -1,6 +1,6 @@
-import 'package:movegui_admin_panel/models/adress_model.dart';
-import 'package:movegui_admin_panel/models/geo_cordinates_model.dart';
-import 'package:movegui_admin_panel/models/person_model.dart';
+import 'package:movegui_core/models/adress_model.dart';
+import 'package:movegui_core/models/geo_cordinates_model.dart';
+import 'package:movegui_core/models/person_model.dart';
 import 'package:movegui_admin_panel/services/form_services/adress_form_service.dart';
 import 'package:movegui_admin_panel/services/form_services/form_service.dart';
 import 'package:movegui_admin_panel/util/person_form_controller.dart';

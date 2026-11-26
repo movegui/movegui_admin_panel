@@ -2,7 +2,7 @@ import 'dart:io';
 import 'package:firebase_storage/firebase_storage.dart';
 import 'package:flutter/foundation.dart';
 import 'package:movegui_admin_panel/config/env_dev.dart';
-import 'package:movegui_admin_panel/models/model.dart';
+import 'package:movegui_core/models/model.dart';
 import 'package:movegui_admin_panel/services/api_service.dart';
 import 'package:movegui_admin_panel/services/interfaces/i_form_service.dart';
 import 'package:movegui_admin_panel/services/register_services.dart';

@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:movegui_admin_panel/models/adress_model.dart';
-import 'package:movegui_admin_panel/models/user_model.dart';
+import 'package:movegui_core/enum/enum_user_role.dart';
+import 'package:movegui_core/models/adress_model.dart';
+import 'package:movegui_core/models/user/user_model.dart';
 
-// ignore: non_constant_identifier_names
-enum UserRole { Admin, User, Employe, Guest, SuperAdmin, Manager, Support, Driver, Owner }
+
+
 
 abstract class IUserService {
   Future<UserModel?> getByUsername(String username);

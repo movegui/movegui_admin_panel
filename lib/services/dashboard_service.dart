@@ -1,9 +1,9 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:movegui_admin_panel/consts/app_constants.dart';
-import 'package:movegui_admin_panel/models/dashboard/dashboard_model_data.dart';
-import 'package:movegui_admin_panel/models/order_model.dart';
 import 'package:movegui_admin_panel/services/api_service.dart';
 import 'package:movegui_admin_panel/services/interfaces/i_user_service.dart';
+import 'package:movegui_core/enum/enum_order_status.dart';
+import 'package:movegui_core/enum/enum_user_role.dart';
 
 
 class DashboardService {
@@ -19,7 +19,7 @@ class DashboardService {
       
       _count(firestore.collection(MoveGuiCollections.COLLECTION_ORDERS)),
       _count(firestore.collection(MoveGuiCollections.COLLECTION_ORDERS).where('status', isEqualTo: OrderStatus.pending.name)),
-      _count(firestore.collection(MoveGuiCollections.COLLECTION_ORDERS).where('status', isEqualTo: OrderStatus.in_progress.name)),
+      _count(firestore.collection(MoveGuiCollections.COLLECTION_ORDERS).where('status', isEqualTo: OrderStatus.inProgress.name)),
       _count(firestore.collection(MoveGuiCollections.COLLECTION_ORDERS).where('status', isEqualTo: OrderStatus.delivered.name)),
       _count(firestore.collection(MoveGuiCollections.COLLECTION_ORDERS).where('status', isEqualTo: OrderStatus.completed.name)),
       _count(firestore.collection(MoveGuiCollections.COLLECTION_ORDERS).where('status', isEqualTo: OrderStatus.cancelled.name)),

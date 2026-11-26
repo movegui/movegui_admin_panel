@@ -7,9 +7,9 @@ import 'package:movegui_admin_panel/config/env.dart';
 import 'package:movegui_admin_panel/config/env_dev.dart';
 import 'package:movegui_admin_panel/config/firebase_config.dart';
 import 'package:movegui_admin_panel/firebase_options.dart';
-import 'package:movegui_admin_panel/models/user_model.dart';
 import 'package:movegui_admin_panel/providers/dark_theme_provider.dart';
 import 'package:movegui_admin_panel/services/register_services.dart';
+import 'package:movegui_core/models/user/user_model.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -57,37 +57,6 @@ class _MyAppState extends State<MyApp> {
 
   @override
   Widget build(BuildContext context) {
-
     return Text('test');
-
-/*
-    return MultiProvider(
-      providers: [
-        ChangeNotifierProvider(create: (_) => themeChangeProvider),
-        ChangeNotifierProvider(create: (_) => AppbarTitleProvider()),
-      ],
-      child: Consumer<DarkThemeProvider>(
-        builder: (context, themeProvider, child) {
-          return MaterialApp.router(
-            debugShowCheckedModeBanner: false,
-            localizationsDelegates: const [
-              AppLocalizations.delegate,
-              GlobalMaterialLocalizations.delegate,
-              GlobalWidgetsLocalizations.delegate,
-              GlobalCupertinoLocalizations.delegate,
-            ],
-            locale: Locale('fr'),
-            supportedLocales: const [
-              Locale('en'), // English
-              Locale('fr'), // French
-            ],
-            title: 'Movegui Panel',
-            theme: Styles.themeData(themeProvider.getDarkTheme, context),
-            routerConfig: AppRouter.router,
-          );
-        },
-      ),
-    );
-    */
   }
 }

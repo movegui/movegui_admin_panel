@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
-import 'package:movegui_admin_panel/models/order_model.dart';
+import 'package:movegui_core/models/order/order_model.dart';
+
 
 class ShoppingProvider with ChangeNotifier {
   int _itemCount = 0;

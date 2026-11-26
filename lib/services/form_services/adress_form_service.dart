@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:movegui_admin_panel/l10n/app_localizations.dart';
-import 'package:movegui_admin_panel/models/adress_model.dart';
-import 'package:movegui_admin_panel/models/geo_cordinates_model.dart';
+import 'package:movegui_core/models/adress_model.dart';
+import 'package:movegui_core/models/geo_cordinates_model.dart';
 import 'package:movegui_admin_panel/services/form_services/form_service.dart';
 import 'package:movegui_admin_panel/util/address_form_controller.dart';
 import 'package:uuid/uuid.dart';

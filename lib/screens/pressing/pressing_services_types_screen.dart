@@ -1,11 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:movegui_admin_panel/l10n/app_localizations.dart';
-import 'package:movegui_admin_panel/models/dashboard/dashboard_model_data.dart';
-import 'package:movegui_admin_panel/models/dashboard/module_item.dart';
-import 'package:movegui_admin_panel/models/module_configuration_item_model.dart';
-import 'package:movegui_admin_panel/models/pressing/pressing_service_type_model.dart';
-import 'package:movegui_admin_panel/models/pressing/services_types_dashboard_model.dart';
-import 'package:movegui_admin_panel/models/pressing/services_types_dashboard_model_data.dart';
 import 'package:movegui_admin_panel/screens/dashboard_screen.dart';
 import 'package:movegui_admin_panel/services/dashboard_service.dart';
 import 'package:movegui_admin_panel/services/form_services/pressing_services_type_form_service.dart';
@@ -13,6 +7,12 @@ import 'package:movegui_admin_panel/services/pressing_services_types_service.dar
 import 'package:movegui_admin_panel/services/register_services.dart';
 import 'package:movegui_admin_panel/util/pressing_service_type_form_controller.dart';
 import 'package:movegui_admin_panel/widgets/app/pressing/dashboard/model_types_dahsboard_page.dart';
+import 'package:movegui_core/enum/enum_module_type.dart';
+import 'package:movegui_core/models/dashboard/module_item.dart';
+import 'package:movegui_core/models/laundry/laundry_service_type_model.dart';
+import 'package:movegui_core/models/module_configuration_item_model.dart';
+import 'package:movegui_core/models/services_types_dashboard_model.dart';
+import 'package:movegui_core/models/services_types_dashboard_model_data.dart';
 import 'package:uuid/uuid.dart';
 
 class PressingServicesTypesScreen extends DashboardScreen {
@@ -38,7 +38,7 @@ class _PressingDashboardLoaderState extends State<_PressingDashboardLoader> {
   late final Future<ServicesTypesDashboardModel> _dashboardData;
   bool _hasStartedDashboardLoad = false;
   late AppLocalizations _localizations;
-  late PressingServiceTypeModel selectedType;
+  late LaundryServiceTypeModel selectedType;
   String searchText = '';
   late PressingServicesTypesService pressingServicesTypesService;
   late PressingServicesTypeFormService pressingServicesTypeFormService;
@@ -84,14 +84,14 @@ class _PressingDashboardLoaderState extends State<_PressingDashboardLoader> {
           return matchesType && matchesSearch;
         }).toList();
 
-        return ModelTypesDahsboardPage<PressingServiceTypeModel>(
+        return ModelTypesDahsboardPage<LaundryServiceTypeModel>(
           stats: widget.stats,
           service: widget.service,
           staticsItems: data.staticsItems ?? [],
           modules: visibleModules,
           types: data.types,
           selectedType: selectedType,
-          onTypeChange: (PressingServiceTypeModel? value) {
+          onTypeChange: (LaundryServiceTypeModel? value) {
             if (value == null) return;
             setState(() {
               selectedType = value;
@@ -103,11 +103,11 @@ class _PressingDashboardLoaderState extends State<_PressingDashboardLoader> {
             });
           },
           onEdit:
-              (ModuleConfigurationItemModel<PressingServiceTypeModel> value) {},
+              (ModuleConfigurationItemModel<LaundryServiceTypeModel> value) {},
           onDelete:
-              (ModuleConfigurationItemModel<PressingServiceTypeModel> value) {},
+              (ModuleConfigurationItemModel<LaundryServiceTypeModel> value) {},
           onChangeStatus:
-              (ModuleConfigurationItemModel<PressingServiceTypeModel> module) {
+              (ModuleConfigurationItemModel<LaundryServiceTypeModel> module) {
                 setState(() {
                   module.item.model?.isActive =
                       !(module.item.model!.isActive ?? false);
@@ -135,7 +135,7 @@ class _PressingDashboardLoaderState extends State<_PressingDashboardLoader> {
                         in data.modules ??
                             <
                               ModuleConfigurationItemModel<
-                                PressingServiceTypeModel
+                                LaundryServiceTypeModel
                               >
                             >[])
                       module.item.id: module,
@@ -172,19 +172,21 @@ class _PressingDashboardLoaderState extends State<_PressingDashboardLoader> {
     );
   }
 
-  Future<List<PressingServiceTypeModel>> getServiceTypes() async {
-    List<PressingServiceTypeModel> types = [];
+  Future<List<LaundryServiceTypeModel>> getServiceTypes() async {
+    List<LaundryServiceTypeModel> types = [];
     final savedTypes = await pressingServicesTypesService.allModels();
     types.add(
-      PressingServiceTypeModel(
+      LaundryServiceTypeModel(
         id: '0999',
         name: _localizations.pressing_services_types_all_title,
         description: _localizations.pressing_services_types_all_descrip,
         pricingType: PricingType.fixed,
         createdAt: DateTime.now(),
         isActive: true,
+        /*
         colorValue: null,
         iconName: null,
+        */
         servicesCount: savedTypes.fold<int>(
           0,
           (total, typ) => total + (typ.servicesCount ?? 0),
@@ -201,21 +203,25 @@ class _PressingDashboardLoaderState extends State<_PressingDashboardLoader> {
     return types;
   }
 
-  Future<List<ModuleConfigurationItemModel<PressingServiceTypeModel>>>
-  getModules(List<PressingServiceTypeModel> servicesTypes) async {
+  Future<List<ModuleConfigurationItemModel<LaundryServiceTypeModel>>>
+  getModules(List<LaundryServiceTypeModel> servicesTypes) async {
     return servicesTypes
         .map(
-          (type) => ModuleConfigurationItemModel<PressingServiceTypeModel>(
+          (type) => ModuleConfigurationItemModel<LaundryServiceTypeModel>(
             item: ModuleItem(
-              value: '${type.servicesCount}',
-              icon: type.icon,
+        
               id: type.id,
               name: type.name,
               createdAt: type.createdAt,
               description: type.description,
               isActive: type.isActive,
               model: type,
+              /*
               color: type.color,
+                    value: '${type.servicesCount}',
+              icon: type.icon,
+              */
+              type: ModuleType.laundry
             ),
             valueLabel: AppLocalizations.of(context)!.store_services_title,
             buttonLabel: '',
@@ -247,13 +253,11 @@ class _PressingDashboardLoaderState extends State<_PressingDashboardLoader> {
         .toList();
   }
 
-  Future<List<ModuleItem<PressingServiceTypeModel>>> getStaticItems(
+  Future<List<ModuleItem<LaundryServiceTypeModel>>> getStaticItems(
     ServicesTypesDashboardModelData dashboardData,
   ) async {
     return [
-      ModuleItem<PressingServiceTypeModel>(
-        value: '${dashboardData.totalTypes}',
-        icon: Icons.category,
+      ModuleItem<LaundryServiceTypeModel>(
         id: Uuid().v4(),
         name: AppLocalizations.of(
           context,
@@ -263,37 +267,50 @@ class _PressingDashboardLoaderState extends State<_PressingDashboardLoader> {
           context,
         )!.static_module_item_pressing_services_types_subtitle,
         isActive: true,
-        color: Colors.blue,
+        /*
+        color: Colors.blue, 
+            value: '${dashboardData.totalTypes}',
+        icon: Icons.category,
+        */
+        type: ModuleType.laundry,
       ),
-      ModuleItem<PressingServiceTypeModel>(
+      ModuleItem<LaundryServiceTypeModel>(
         name: _localizations.static_module_item_pressing_actifs_title,
-        value: '${dashboardData.totalActiveTypes}',
+
         description: AppLocalizations.of(
           context,
         )!.static_module_item_pressing_services_types_actifs_subtitle,
+        /*
         icon: Icons.check_circle_rounded,
         color: const Color(0xFF16A34A),
+         value: '${dashboardData.totalActiveTypes}',
+         */
         id: Uuid().v4(),
         createdAt: DateTime.now(),
         isActive: true,
+        type: ModuleType.laundry,
       ),
-      ModuleItem<PressingServiceTypeModel>(
+      ModuleItem<LaundryServiceTypeModel>(
         name: _localizations.static_module_item_pressing_inactifs_title,
-        value: '${dashboardData.totalInactiveTypes}',
+
         description: AppLocalizations.of(
           context,
         )!.static_module_item_pressing_services_types_inactifs_subtitle,
+        /*
+          value: '${dashboardData.totalInactiveTypes}',
         icon: Icons.cancel_rounded,
         color: const Color(0xFFDC2626),
+        */
         id: Uuid().v4(),
         createdAt: DateTime.now(),
         isActive: true,
+        type: ModuleType.laundry,
       ),
     ];
   }
 
   Future<ServicesTypesDashboardModelData> _getDashboardData(
-    List<PressingServiceTypeModel> servicesTypes,
+    List<LaundryServiceTypeModel> servicesTypes,
   ) async {
     final actifs = servicesTypes.where((type) => type.isActive == true).length;
     return ServicesTypesDashboardModelData(

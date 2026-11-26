@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:movegui_admin_panel/consts/route_constants.dart';
-import 'package:movegui_admin_panel/inter_screen/all_products.dart';
 import 'package:movegui_admin_panel/l10n/app_localizations.dart';
 import 'package:movegui_admin_panel/providers/auth_provider.dart';
 import 'package:movegui_admin_panel/providers/providers.dart';
@@ -24,7 +23,6 @@ import 'package:movegui_admin_panel/screens/pressing/edit_pressing_screen.dart';
 import 'package:movegui_admin_panel/screens/pressing/pressing_details_screen.dart';
 import 'package:movegui_admin_panel/screens/pressing/pressing_screen.dart';
 import 'package:movegui_admin_panel/screens/pressing/pressing_services_types_screen.dart';
-import 'package:movegui_admin_panel/screens/recipes_screen.dart';
 import 'package:movegui_admin_panel/widgets/app/admin/add_admin_widget.dart';
 import 'package:movegui_admin_panel/widgets/app/admin/all_admin_widget.dart';
 import 'package:movegui_admin_panel/widgets/app/app_appbar.dart';
@@ -44,12 +42,9 @@ class AppRouter {
     return GoRouter(
       initialLocation: RouteConstants.SPLASH_ROUTE,
 
-      // ✅ GoRouter refreshes when FirebaseAuth changes
       refreshListenable: GoRouterRefreshStream(
         FirebaseAuth.instance.authStateChanges(),
       ),
-
-      // ✅ GLOBAL auth redirect (THIS IS THE KEY)
       redirect: (context, state) {
         if (authAsync.isLoading) {
           return RouteConstants.SPLASH_ROUTE; // ✅ DO NOTHING
@@ -111,11 +106,6 @@ class AppRouter {
                 } else {
                   title = getTitle(state.matchedLocation, context, ref);
                 }
-                /*
-                ref
-                    .read(AppbarTitleProvider.appbarTitleProvider)
-                    .title;
-                    */
                 return Scaffold(
                       appBar: Responsive.isDesktop(context)
                       ? WebAppBar(title: title)
@@ -137,196 +127,6 @@ class AppRouter {
                   const Center(child: CircularProgressIndicator()),
             ),
 
-/*
-            GoRoute(
-              path: RouteConstants.CATEGORY_ROUTE,
-              builder: (context, state) => CategoriesScreen(
-                pageScreen: CategoriesDashBordScreen()
-                ),
-              
-            ),
-            */
-            /*
-            GoRoute(
-              path: RouteConstants.SUPPLIER_ROUTE,
-              builder: (context, state) => SupplierScreen(
-                pageScreen: SupplierPage(
-                  addModelWidget: MainPageWidget(
-                    //               widget: SupplierAddWidgetPage(),
-                    buttonItem: ButtonInfo(
-                      title: AppLocalizations.of(context)!.add,
-                      enabled: true,
-                      routeName: RouteConstants.SUPPLIER_ADD_ROUTE,
-                    ),
-                  ),
-                  allModelWidget: MainPageWidget(
-                    //               widget: AllSuppliersWidgetPage(),
-                    buttonItem: ButtonInfo(
-                      title: AppLocalizations.of(context)!.add_all,
-                      enabled: true,
-                      routeName: RouteConstants.SUPPLIER_ALL_ROUTE,
-                    ),
-                  ),
-                ),
-              ),
-            ),
-            */
-            /*
-            GoRoute(
-              path: RouteConstants.INGREDIENT_ROUTE,
-              builder: (context, state) => IngredientsScreen(
-                pageScreen: IngredientsPage(
-                  addModelWidget: MainPageWidget(
-                    //              widget: IngredientsAddWidgetPage(),
-                    buttonItem: ButtonInfo(
-                      title: AppLocalizations.of(context)!.add,
-                      enabled: true,
-                      routeName: RouteConstants.INGREDIENT_ADD_ROUTE,
-                    ),
-                  ),
-                  allModelWidget: MainPageWidget(
-                    buttonItem: ButtonInfo(
-                      title: AppLocalizations.of(context)!.add_all,
-                      enabled: true,
-                      routeName: RouteConstants.INGREDIENT_ALL_ROUTE,
-                    ),
-                  ),
-                ),
-              ),
-            ),
-            */
-            GoRoute(
-              path: RouteConstants.RECIPE_ROUTER,
-              builder: (context, state) => CreateRecettePage(),
-            ),
-            GoRoute(
-              path: RouteConstants.PRODUCT_ROUTE,
-              builder: (context, state) => ProductScreen(),
-            ),
-            /*
-            GoRoute(
-              path: RouteConstants.RESTAURANT_ROUTE,
-              builder: (context, state) => RestaurantsScreen(
-                pageScreen: RestaurantsPage(
-                  addModelWidget: MainPageWidget(
-                    //           widget: RestaurantAddWidgetPage(),
-                    buttonItem: ButtonInfo(
-                      title: AppLocalizations.of(context)!.add,
-                      enabled: true,
-                      routeName: RouteConstants.RESTAURANT_ADD_ROUTE,
-                    ),
-                  ),
-                  allModelWidget: MainPageWidget(
-                    //              widget: AllRestaurantsWidget(),
-                    buttonItem: ButtonInfo(
-                      title: AppLocalizations.of(context)!.add_all,
-                      enabled: true,
-                      routeName: RouteConstants.RESTAURANT_ALL_ROUTE,
-                    ),
-                  ),
-                ),
-              ),
-            ),
-            */
-            /*
-            GoRoute(
-              path: RouteConstants.RESTAURANT_TYPE_ROUTE,
-              builder: (context, state) => RestaurantTypeScreen(
-                pageScreen: RestaurantTypePage(
-                  addModelWidget: MainPageWidget(
-                    //            widget: RestaurantTypeAddWidgetPage(),
-                    buttonItem: ButtonInfo(
-                      title: AppLocalizations.of(context)!.add,
-                      enabled: true,
-                      routeName: RouteConstants.RESTAURANT_TYPE_ADD_ROUTE,
-                    ),
-                  ),
-                  allModelWidget: MainPageWidget(
-                    //             widget: AllRestaurantTypeWidgetPage(),
-                    buttonItem: ButtonInfo(
-                      title: AppLocalizations.of(context)!.add_all,
-                      enabled: true,
-                      routeName: RouteConstants.RESTAURANT_TYPE_ALL_ROUTE,
-                    ),
-                  ),
-                ),
-              ),
-            ),
-            */
-            /*
-            GoRoute(
-              path: RouteConstants.STORE_CATEGORY_ROUTE,
-              builder: (context, state) => StoreCategoriesScreen(
-                pageScreen: StoreCategoriesPage(
-                  addModelWidget: MainPageWidget(
-                    //            widget: StoreCategoriesAddWidgetPage(),
-                    buttonItem: ButtonInfo(
-                      title: AppLocalizations.of(context)!.add,
-                      enabled: true,
-                      routeName: RouteConstants.STORE_CATEGORY_ADD_ROUTE,
-                    ),
-                  ),
-                  allModelWidget: MainPageWidget(
-                    //             widget: AllStoreCatgoriesWidgetPage(),
-                    buttonItem: ButtonInfo(
-                      title: AppLocalizations.of(context)!.add_all,
-                      enabled: true,
-                      routeName: RouteConstants.STORE_CATEGORY_ALL_ROUTE,
-                    ),
-                  ),
-                ),
-              ),
-            ),
-            */
-            /*
-            GoRoute(
-              path: RouteConstants.PASTRY_ROUTE,
-              builder: (context, state) => PatisserieScreen(
-                pageScreen: PatisseriePage(
-                  addModelWidget: MainPageWidget(
-                    //           widget: PatisserieAddWidgetPage(),
-                    buttonItem: ButtonInfo(
-                      title: AppLocalizations.of(context)!.add,
-                      enabled: true,
-                      routeName: RouteConstants.PASTRY_ADD_ROUTE,
-                    ),
-                  ),
-                  allModelWidget: MainPageWidget(
-                    buttonItem: ButtonInfo(
-                      title: AppLocalizations.of(context)!.add_all,
-                      enabled: true,
-                      routeName: RouteConstants.PASTRY_ALL_ROUTE,
-                    ),
-                  ),
-                ),
-              ),
-            ),
-            */
-/*
-            GoRoute(
-              path: RouteConstants.SUPER_MARKET_ROUTE,
-              builder: (context, state) => SuperMarktScreen(
-                pageScreen: SuperMarktPage(
-                  addModelWidget: MainPageWidget(
-                    //         widget: SuperMarktAddWidgetPage(),
-                    buttonItem: ButtonInfo(
-                      title: AppLocalizations.of(context)!.add,
-                      enabled: true,
-                      routeName: RouteConstants.CATEGORY_ADD_ROUTE,
-                    ),
-                  ),
-                  allModelWidget: MainPageWidget(
-                    //       widget: AllSuperMarktWidget(),
-                    buttonItem: ButtonInfo(
-                      title: AppLocalizations.of(context)!.add_all,
-                      enabled: true,
-                      routeName: RouteConstants.CATEGORY_ALL_ROUTE,
-                    ),
-                  ),
-                ),
-              ),
-            ),
-            */
             GoRoute(
               path: RouteConstants.PRESSING_ROUTE,
               builder: (context, state) => PressingScreen(),

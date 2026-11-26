@@ -1,7 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/legacy.dart';
 import 'package:movegui_admin_panel/consts/theme_provider.dart';
-import 'package:movegui_admin_panel/models/adress_model.dart';
+import 'package:movegui_core/models/adress_model.dart';
 import 'package:movegui_admin_panel/providers/address_provider.dart';
 import 'package:movegui_admin_panel/providers/appbar_title_provider.dart';
 import 'package:movegui_admin_panel/providers/shopping_provider.dart';

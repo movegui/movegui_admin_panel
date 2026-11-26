@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:movegui_admin_panel/models/product_model.dart';
 import 'package:movegui_admin_panel/util/form_controller.dart';
+import 'package:movegui_core/models/product_model.dart';
 
 class ProductFormController<M extends ProductModel> extends FormController<M> {
   final name = TextEditingController();

@@ -14,8 +14,6 @@ import 'package:movegui_admin_panel/consts/route_constants.dart';
 import 'package:movegui_admin_panel/consts/widget_constants.dart';
 import 'package:movegui_admin_panel/error/message_widget.dart';
 import 'package:movegui_admin_panel/l10n/app_localizations.dart';
-import 'package:movegui_admin_panel/models/person_model.dart';
-import 'package:movegui_admin_panel/models/user_model.dart';
 import 'package:movegui_admin_panel/screens/auth/login_screen.dart';
 import 'package:movegui_admin_panel/services/image_service.dart';
 import 'package:movegui_admin_panel/services/my_app_functions.dart';
@@ -23,6 +21,8 @@ import 'package:movegui_admin_panel/services/register_services.dart';
 import 'package:movegui_admin_panel/services/user_service.dart';
 import 'package:movegui_admin_panel/util/menu_tile.dart';
 import 'package:movegui_admin_panel/widgets/auth/movegui_profile_header_widget.dart';
+import 'package:movegui_core/models/person_model.dart';
+import 'package:movegui_core/models/user/user_model.dart';
 
 class MoveguiProfileScreen extends ConsumerStatefulWidget {
   const MoveguiProfileScreen({super.key});

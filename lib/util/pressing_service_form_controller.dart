@@ -1,13 +1,14 @@
 import 'package:flutter/material.dart';
-import 'package:movegui_admin_panel/models/pressing/pressing_article_model.dart';
-import 'package:movegui_admin_panel/models/pressing/pressing_service_model.dart';
-import 'package:movegui_admin_panel/models/pressing/pressing_service_type_model.dart';
 import 'package:movegui_admin_panel/util/form_controller.dart';
 import 'package:movegui_admin_panel/util/pressing_service_type_form_controller.dart';
 import 'package:movegui_admin_panel/util/product_form_controller.dart';
+import 'package:movegui_core/enum/enum_establishment_category.dart';
+import 'package:movegui_core/models/laundry/laundry_catalog_item_model.dart';
+import 'package:movegui_core/models/laundry/laundry_product_model.dart';
+import 'package:movegui_core/models/laundry/laundry_service_type_model.dart';
 
 class PressingServiceFormController
-    extends FormController<PressingServiceModel> {
+    extends FormController<LaundryCatalogItemModel> {
   final formKey = GlobalKey<FormState>();
   final description = TextEditingController();
   final processingTime = TextEditingController();
@@ -18,15 +19,17 @@ class PressingServiceFormController
   final minPriceFocusNode = FocusNode();
   final maxPrice = TextEditingController();
   final maxPriceFocusNode = FocusNode();
-  PressingServiceTypeModel? serviceType;
+ LaundryServiceTypeModel? serviceType;
   Duration? estimatedDuration;
   final serviceTypeFormController = PressingServiceTypeFormController();
-  final articleFormController = ProductFormController<PressingArticleModel>();
+  final articleFormController = ProductFormController<LaundryProductModel>();
   String? id;
   double? basePrice;
   DateTime? createdAt;
   bool? active ;
   String? currency = 'GNF';
+  String productId = '';
+  EstablishmentCategory establishmentCategory = EstablishmentCategory.laundry_etablishment;
 
   void dispose() {
     description.dispose();
@@ -49,13 +52,13 @@ class PressingServiceFormController
   }
 
   @override
-  Future<void> setData(PressingServiceModel model) async {
+  Future<void> setData(LaundryCatalogItemModel model) async {
     id = model.id;
     minPrice.text = model.minPrice.toString();
     maxPrice.text = model.maxPrice.toString();
     serviceTypeFormController.setData(model.serviceType);
     serviceType = model.serviceType;
-    articleFormController.setData(model.product);
+  //  articleFormController.setData(model.product);
     processingTime.text = model.estimatedDuration?.inHours.toString() ?? '';
     createdAt = model.createdAt;
     basePrice = model.basePrice;

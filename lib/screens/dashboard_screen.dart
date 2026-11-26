@@ -1,11 +1,11 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
-import 'package:movegui_admin_panel/models/dashboard/dashboard_model_data.dart';
 import 'package:movegui_admin_panel/services/dashboard_service.dart';
 import 'package:movegui_admin_panel/services/register_services.dart';
 import 'package:movegui_admin_panel/widgets/app/dashboard/dashboard_page.dart';
 import 'package:movegui_admin_panel/widgets/app/dashboard/dash_board_side_menu.dart';
 import 'package:movegui_admin_panel/widgets/web/main_page.dart';
+import 'package:movegui_core/models/dashboard/dashboard_model_data.dart';
 
 class DashboardScreen extends StatefulWidget {
   final Widget Function(DashboardModelData models, DashboardService service)? pageBuilder;

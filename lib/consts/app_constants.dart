@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:movegui_admin_panel/consts/constants.dart';
 import 'package:movegui_admin_panel/l10n/app_localizations.dart';
-import 'package:movegui_admin_panel/models/pressing/pressing_service_type_model.dart';
+import 'package:movegui_core/models/laundry/laundry_service_type_model.dart';
+
 
 import '../services/assets_manager.dart';
 
@@ -32,116 +33,134 @@ class AppConstants {
     ];
   }
 
-  static Future<List<PressingServiceTypeModel>> getPressingServices(
+  static Future<List<LaundryServiceTypeModel>> getPressingServices(
     BuildContext context,
   ) {
     return getPressingServicesTypes(context);
   }
 
-  static Future<List<PressingServiceTypeModel>> getPressingServicesTypes(
+  static Future<List<LaundryServiceTypeModel>> getPressingServicesTypes(
     BuildContext context, {
     AppLocalizations? localizations,
   }
   ) async {
     final strings = localizations ?? AppLocalizations.of(context)!;
     return [
-      PressingServiceTypeModel(
+      LaundryServiceTypeModel(
         id: '001',
         name: strings.pressing_service_delicate_fabrics,
         description: strings.pressing_service_delicate_fabrics_descrip,
         pricingType: PricingType.fixed,
         createdAt: DateTime.now(),
         isActive: true,
+        /*
         iconName: 'dry_cleaning',
         colorValue: 'purple',
+        */
       ),
 
-      PressingServiceTypeModel(
+      LaundryServiceTypeModel(
         id: '002',
         name: strings.pressing_service_folding,
         description: strings.pressing_service_folding_descrip,
         pricingType: PricingType.fixed,
         createdAt: DateTime.now(),
         isActive: true,
+        /*
         iconName: 'inventory_2',
         colorValue: 'indigo',
+        */
       ),
 
-      PressingServiceTypeModel(
+      LaundryServiceTypeModel(
         id: '003',
         name: strings.pressing_service_dry_cleaning,
         description: strings.pressing_service_dry_cleaning_descrip,
         pricingType: PricingType.fixed,
         createdAt: DateTime.now(),
         isActive: true,
+        /*
         iconName: 'local_laundry_service',
         colorValue: 'teal',
+        */
       ),
 
-      PressingServiceTypeModel(
+      LaundryServiceTypeModel(
         id: '004',
         name: strings.pressing_service_home_laundry,
         description: strings.pressing_service_home_laundry_descrip,
         pricingType: PricingType.fixed,
         createdAt: DateTime.now(),
         isActive: true,
+        /*
         iconName: 'home',
         colorValue: 'deepPurple',
+        */
       ),
 
-      PressingServiceTypeModel(
+      LaundryServiceTypeModel(
         id: '005',
         name: strings.pressing_service_ironing,
         description: strings.pressing_service_ironing_descrip,
         pricingType: PricingType.fixed,
         createdAt: DateTime.now(),
         isActive: true,
+        /*
         iconName: 'iron',
         colorValue: 'orange',
+        */
       ),
 
-      PressingServiceTypeModel(
+      LaundryServiceTypeModel(
         id: '006',
         name: strings.pressing_service_laundry,
         description: strings.pressing_service_laundry_descrip,
         pricingType: PricingType.fixed,
         createdAt: DateTime.now(),
         isActive: true,
+        /*
         iconName: 'local_laundry_service',
         colorValue: 'blue',
+        */
       ),
 
-      PressingServiceTypeModel(
+      LaundryServiceTypeModel(
         id: '007',
         name: strings.pressing_service_service_express,
         description: strings.pressing_service_service_express_descrip,
         pricingType: PricingType.fixed,
         createdAt: DateTime.now(),
         isActive: true,
+        /*
         iconName: 'bolt',
         colorValue: 'amber',
+        */
       ),
 
-      PressingServiceTypeModel(
+      LaundryServiceTypeModel(
         id: '008',
         name: strings.pressing_service_stain_removal,
         description: strings.pressing_service_stain_removal_descrip,
         pricingType: PricingType.fixed,
         createdAt: DateTime.now(),
         isActive: true,
+        /*
         iconName: 'cleaning_services',
         colorValue: 'red',
+        */
       ),
 
-      PressingServiceTypeModel(
+      LaundryServiceTypeModel(
         id: '009',
         name: strings.pressing_service_washing,
         description: strings.pressing_service_washing_descrip,
         pricingType: PricingType.fixed,
         createdAt: DateTime.now(),
         isActive: true,
+        /*
         iconName: 'water_drop',
         colorValue: 'cyan',
+        */
       ),
     ];
   }

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:movegui_admin_panel/models/model.dart';
 import 'package:movegui_admin_panel/services/model_service.dart';
+import 'package:movegui_core/models/model.dart';
 
 class CustomDropDown<M extends Model, S extends ModelService<M>>
     extends StatefulWidget {
@@ -65,7 +65,7 @@ class CustomDropDownState<M extends Model, S extends ModelService<M>>
               setState(() {
                 dropdownValue = newValue as M;
               });
-              widget.onChanged(newValue!);
+              widget.onChanged(newValue as M);
             },
             items: myList.map<DropdownMenuItem<M>>((M model) {
               return DropdownMenuItem<M>(value: model, child: Text(model.name));

@@ -1,6 +1,6 @@
 
 import 'package:flutter/material.dart';
-import 'package:movegui_admin_panel/models/establishment/establishment_model.dart';
+import 'package:movegui_core/models/establishment/establishment_model.dart';
  
 
 
