@@ -185,7 +185,7 @@ class _ConfigCard extends StatelessWidget {
         child: ListTile(
           contentPadding: const EdgeInsets.all(16),
           leading: CircleAvatar(
-            backgroundColor: color.withOpacity(.15),
+            backgroundColor: color.withValues(alpha:  .15),
             child: Icon(icon, color: color),
           ),
           title: Text(title),

@@ -12,14 +12,14 @@ class ToggleButtonExample extends StatefulWidget {
   final Function(int) onStateChanged;
 
   @override
-  _ToggleButtonExampleState createState() => _ToggleButtonExampleState();
+  State<StatefulWidget> createState() => _ToggleButtonExampleState();
+
+
 }
 
 class _ToggleButtonExampleState extends State<ToggleButtonExample> {
   List<bool> isSelected = [true, false];
   int _selectedIndex = 0;
-  final bool _isHoveringEmailText = false;
-  final bool _isHoveringPhoneText = false;
   late Color backgroundColor;
 
   @override

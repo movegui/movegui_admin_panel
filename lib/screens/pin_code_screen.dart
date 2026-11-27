@@ -78,7 +78,7 @@ class _LoginScreenState extends State<ForgetPasswordScreen> {
   @override
   Widget build(BuildContext context) {
     final size = MediaQuery.of(context).size;
-    double FontSize = size.width < 600 ? 24 : 28;
+    double fontSize = size.width < 600 ? 24 : 28;
 
     return Scaffold(
       body: Form(
@@ -106,7 +106,7 @@ class _LoginScreenState extends State<ForgetPasswordScreen> {
                   Text(
                     'Forget Password',
                     style: TextStyle(
-                        fontSize: FontSize,
+                        fontSize: fontSize,
                         fontWeight: FontWeight.bold,
                         color: Colors.black),
                   ),
@@ -138,7 +138,9 @@ class _LoginScreenState extends State<ForgetPasswordScreen> {
                     onChanged: (data) {
                       try {
                         pinCode= int.parse(data.trim());
-                      }catch (e){}
+                      }catch (e){
+                        return null;
+                      }
                     },
                     hintText: 'pin code',
                     isNumber: true,

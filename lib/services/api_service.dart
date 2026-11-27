@@ -14,10 +14,5 @@ class ApiService {
       ),
     );
 
-    if (env.enableLogs) {
-      print(
-        '🌍 API => ${env.apiUrl}',
-      );
-    }
   }
 }

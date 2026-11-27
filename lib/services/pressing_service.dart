@@ -1,6 +1,7 @@
-import 'package:movegui_admin_panel/consts/app_constants.dart';
+
 import 'package:movegui_admin_panel/services/establishment_service.dart';
 import 'package:movegui_admin_panel/services/interfaces/i_pressing_services.dart';
+import 'package:movegui_core/consts/movegui_collections.dart';
 import 'package:movegui_core/models/laundry/laundry_catalog_item_model.dart';
 import 'package:movegui_core/models/laundry/laundry_model.dart';
 import 'package:movegui_core/models/laundry/laundry_service_type_model.dart';

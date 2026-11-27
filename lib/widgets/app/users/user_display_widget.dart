@@ -5,7 +5,6 @@ import 'package:movegui_admin_panel/consts/app_colors.dart';
 import 'package:movegui_admin_panel/consts/widget_constants.dart';
 import 'package:movegui_admin_panel/l10n/app_localizations.dart';
 import 'package:movegui_admin_panel/services/form_services/user_form_service.dart';
-import 'package:movegui_admin_panel/services/interfaces/i_user_service.dart';
 import 'package:movegui_admin_panel/services/my_app_functions.dart';
 import 'package:movegui_admin_panel/services/register_services.dart';
 import 'package:movegui_admin_panel/services/seed_service.dart';
@@ -18,6 +17,7 @@ import 'package:movegui_admin_panel/widgets/app/users/user_tab_row_widget.dart';
 import 'package:movegui_admin_panel/widgets/util/button_widget.dart';
 import 'package:movegui_core/enum/enum_user_role.dart';
 import 'package:movegui_core/models/user/user_model.dart';
+import 'package:movegui_core/models/widget_info.dart';
 
 class UserDisplayWidget extends StatefulWidget {
   final List<UserModel> users;
@@ -309,9 +309,10 @@ class UserDisplayWidgetState extends State<UserDisplayWidget> {
 
         dialogContext.pop();
       },
-      buttonItem: ButtonInfo(
+      buttonItem: WidgetInfo(
         title: AppLocalizations.of(dialogContext)!.btn_register_label,
         enabled: true,
+        routeName: '',
       ),
       icon: Icon(Icons.save),
       textStyle: Theme.of(dialogContext).textTheme.displayMedium,
@@ -333,9 +334,10 @@ class UserDisplayWidgetState extends State<UserDisplayWidget> {
       onPressed: (item) async {
         //context.push(RouteConstants.LOGIN_ROUTE);
       },
-      buttonItem: ButtonInfo(
+      buttonItem: WidgetInfo(
         title: AppLocalizations.of(context)!.btn_cancel_label,
         enabled: true,
+        routeName: '',
       ),
       icon: Icon(Icons.cancel),
       textStyle: Theme.of(context).textTheme.displayMedium,

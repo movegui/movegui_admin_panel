@@ -8,7 +8,6 @@ import 'package:movegui_admin_panel/util/pressing_form_controller.dart';
 import 'package:movegui_admin_panel/util/store_submit_hadler.dart';
 import 'package:movegui_core/enum/enum_establishment_role.dart';
 import 'package:movegui_core/enum/enum_establishment_type.dart';
-import 'package:movegui_core/enum/enum_user_role.dart';
 import 'package:movegui_core/models/establishment/establishment_members_model.dart';
 import 'package:movegui_core/models/laundry/laundry_catalog_item_model.dart';
 import 'package:movegui_core/models/laundry/laundry_model.dart';
@@ -127,7 +126,7 @@ class PressingSubmitHandler
       if (!form.editMode) {
         final createUser = await userService.createUserWithoutPassword(
           userModel.personModel?.email ?? '',
-          userModel.role ?? UserRole.Guest,
+          userModel.role,
           userModel.personModel?.firstName ?? '',
           userModel.personModel?.lastName ?? '',
           userModel.personModel?.addresses ?? [],

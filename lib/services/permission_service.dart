@@ -19,8 +19,8 @@ class PermissionService {
             .user;
         if (currentUser == null) return false;
         if (user.uid != currentUser.id) return false;
-        if (user.role != currentUser.role) return false;
-        if (user.role == currentUser.role &&
+        if (user.role != currentUser.role.name) return false;
+        if (user.role == currentUser.role.name &&
             user.role != UserRole.SuperAdmin.name) {
           return false;
         }
@@ -34,17 +34,14 @@ class PermissionService {
 
   bool isAdmin() {
     final appuserProvider = ref.watch(authRoles);
-    print('user is ');
     appuserProvider.when(
       data: (user) {
-        print('user is ${user!.role}');
         final currentUser = ref
             .read(userProviderState)
             .user;
-        print('current is ${currentUser!.role}');
-        if (user.uid != currentUser.id) return false;
-        if (user.role != currentUser.role) return false;
-        if (user.role == currentUser.role && user.role != UserRole.Admin.name) {
+        if (user!.uid != currentUser!.id) return false;
+        if (user.role != currentUser.role.name) return false;
+        if (user.role == currentUser.role.name && user.role != UserRole.Admin.name) {
           return false;
         }
         return true;
@@ -65,8 +62,8 @@ class PermissionService {
             .user;
         if (currentUser == null) return false;
         if (user.uid != currentUser.id) return false;
-        if (user.role != currentUser.role) return false;
-        if (user.role == currentUser.role &&
+        if (user.role != currentUser.role.name) return false;
+        if (user.role == currentUser.role.name &&
             user.role != UserRole.Employe.name) {
           return false;
         }
@@ -90,7 +87,7 @@ bool isAuthorize() {
 
       if (currentUser == null) return false;
       if (user.uid != currentUser.id) return false;
-      if (user.role != currentUser.role) return false;
+      if (user.role != currentUser.role.name) return false;
 
       const allowedRoles = {
         'Employe',

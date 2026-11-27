@@ -25,7 +25,7 @@ class DashboardStatCard extends StatelessWidget {
           children: [
             CircleAvatar(
               radius: 26,
-              backgroundColor: color.withOpacity(.15),
+              backgroundColor: color.withValues(alpha:  .15),
               child: Icon(icon, color: color, size: _iconSize),
             ),
             const SizedBox(width: 12),

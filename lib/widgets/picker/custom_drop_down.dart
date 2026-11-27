@@ -7,7 +7,7 @@ class CustomDropDown<M extends Model, S extends ModelService<M>>
   const CustomDropDown({
     super.key,
     required this.service,
-    required this.onChanged, 
+    required this.onChanged,
     required this.title,
   });
 
@@ -50,30 +50,27 @@ class CustomDropDownState<M extends Model, S extends ModelService<M>>
       return const CircularProgressIndicator();
     }
 
-    return Container(
-      child: Row(
-        children: [
-          Expanded(
-            child: ListTile(
-              title: Text(widget.title, style: TextStyle( fontSize: 24),),
-             // subtitle: Text('Subtitle goes here'),
-            ),
+    return Row(
+      children: [
+        Expanded(
+          child: ListTile(
+            title: Text(widget.title, style: TextStyle(fontSize: 24)),
+            // subtitle: Text('Subtitle goes here'),
           ),
-          DropdownButton<M>(
-            value: dropdownValue,
-            onChanged: (M? newValue) {
-              setState(() {
-                dropdownValue = newValue as M;
-              });
-              widget.onChanged(newValue as M);
-            },
-            items: myList.map<DropdownMenuItem<M>>((M model) {
-              return DropdownMenuItem<M>(value: model, child: Text(model.name));
-            }).toList(),
-            
-          ),
-        ],
-      ),
+        ),
+        DropdownButton<M>(
+          value: dropdownValue,
+          onChanged: (M? newValue) {
+            setState(() {
+              dropdownValue = newValue as M;
+            });
+            widget.onChanged(newValue as M);
+          },
+          items: myList.map<DropdownMenuItem<M>>((M model) {
+            return DropdownMenuItem<M>(value: model, child: Text(model.name));
+          }).toList(),
+        ),
+      ],
     );
   }
 }

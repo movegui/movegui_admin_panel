@@ -35,7 +35,6 @@ class _RegisterScreenState extends State<MoveguiRegisterScreen> {
 
   @override
   Widget build(BuildContext context) {
-    Size size = MediaQuery.of(context).size;
     return Scaffold(
       /*
       appBar: AdminPanelAppBar(
@@ -47,7 +46,6 @@ class _RegisterScreenState extends State<MoveguiRegisterScreen> {
   }
 
   Widget buildMobil() {
-    var Size = MediaQuery.of(context).size;
     return Padding(
       padding: const EdgeInsets.all(0.0),
       child: SingleChildScrollView(

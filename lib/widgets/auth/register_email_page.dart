@@ -14,11 +14,10 @@ import 'package:movegui_admin_panel/consts/validator.dart';
 import 'package:movegui_admin_panel/consts/widget_constants.dart';
 import 'package:movegui_admin_panel/error/message_widget.dart';
 import 'package:movegui_admin_panel/l10n/app_localizations.dart';
-import 'package:movegui_admin_panel/methods/showBtmAlert.dart';
+import 'package:movegui_admin_panel/methods/show_btm_alert.dart';
 import 'package:movegui_admin_panel/providers/auth_provider.dart';
 import 'package:movegui_admin_panel/responsive.dart';
 import 'package:movegui_admin_panel/services/address_service.dart';
-import 'package:movegui_admin_panel/services/interfaces/i_user_service.dart';
 import 'package:movegui_admin_panel/services/my_app_functions.dart';
 import 'package:movegui_admin_panel/services/register_services.dart';
 import 'package:movegui_admin_panel/services/user_service.dart';
@@ -219,11 +218,10 @@ class RegisterEmailPageState extends ConsumerState<RegisterEmailPage> {
               }
             }
           } on FirebaseException catch (e) {
-            print(e);
             MessageWidget.errorMessage(
               context,
               AppLocalizations.of(context)!.error_register_title,
-              AppLocalizations.of(context)!.error_register_with_email_message,
+              e.toString(),
               Icon(Icons.error, color: AppColors.error),
               FlushbarPosition.TOP,
             );

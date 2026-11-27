@@ -152,7 +152,7 @@ class PressingServiceDisplayWidgetState
     }
   }
 
-  List<PressingServiceModel> _servicesForType(PressingServiceTypeModel type) {
+  List<LaundryCatalogItemModel> _servicesForType(LaundryServiceTypeModel type) {
     final normalizedSearch = searchText.trim().toLowerCase();
 
     return widget.services.where((service) {

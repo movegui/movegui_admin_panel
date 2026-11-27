@@ -62,7 +62,7 @@ class UserTabRowWidget extends StatelessWidget {
 
               Expanded(
                 flex: 2,
-                child: DisplayWidget(text: user.role.name ?? ''),
+                child: DisplayWidget(text: user.role.name),
               ),
 
               Expanded(

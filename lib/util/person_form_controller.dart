@@ -81,8 +81,6 @@ class PersonFormController extends FormController<PersonModel> {
     email.text = model.email!;
     phone.text = model.phone!;
     gender = model.gender;
-    print('Setting birthDate: ${model.birthDate}');
-  //  birthDate = model.birthDate;
   }
 
   @override

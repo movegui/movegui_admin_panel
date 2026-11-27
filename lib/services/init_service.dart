@@ -9,10 +9,10 @@ import 'package:movegui_admin_panel/consts/validator.dart';
 import 'package:movegui_admin_panel/error/message_widget.dart';
 import 'package:movegui_admin_panel/exception/app_exception.dart';
 import 'package:movegui_admin_panel/l10n/app_localizations.dart';
-import 'package:movegui_admin_panel/services/interfaces/i_user_service.dart';
 import 'package:movegui_admin_panel/services/register_services.dart';
 import 'package:movegui_admin_panel/services/user_service.dart';
 import 'package:movegui_core/enum/enum_user_role.dart';
+import 'package:movegui_core/models/user/user_model.dart';
 
 // firebase emulators:start --export-on-exit=./emulator-data
 // firebase emulators:start --import=./emulator-data

@@ -5,13 +5,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:http/http.dart' as http;
 import 'package:movegui_admin_panel/consts/app_colors.dart';
-import 'package:movegui_admin_panel/consts/app_constants.dart';
 import 'package:movegui_admin_panel/error/message_widget.dart';
 import 'package:movegui_admin_panel/exception/app_exception.dart';
 import 'package:movegui_admin_panel/l10n/app_localizations.dart';
 import 'package:movegui_admin_panel/providers/providers.dart';
 import 'package:movegui_admin_panel/services/interfaces/i_user_service.dart';
 import 'package:movegui_admin_panel/services/model_service.dart';
+import 'package:movegui_core/consts/movegui_collections.dart';
 import 'package:movegui_core/enum/enum_user_role.dart';
 import 'package:movegui_core/models/adress_model.dart';
 import 'package:movegui_core/models/person_model.dart';
@@ -98,12 +98,11 @@ class UserService extends ModelService<UserModel> implements IUserService {
         return model;
       }
     } on FirebaseException catch (e) {
-      print(e);
       await credential!.user!.delete();
       MessageWidget.errorMessage(
         context,
         AppLocalizations.of(context)!.error_register_title,
-        AppLocalizations.of(context)!.error_register_with_email_message,
+        '${AppLocalizations.of(context)!.error_register_with_email_message} ${e.message}',
         Icon(Icons.error, color: AppColors.error),
         FlushbarPosition.TOP,
       );
@@ -282,7 +281,6 @@ class UserService extends ModelService<UserModel> implements IUserService {
         );
       }
     } on Exception catch (e) {
-      print(e);
       await FirebaseAuth.instance.currentUser?.delete();
 
       if (e is AuthenticationException) {
@@ -333,7 +331,7 @@ class UserService extends ModelService<UserModel> implements IUserService {
   Future<bool> isSuperUser(BuildContext context, WidgetRef ref) async {
     final currentUser = ref.read(userProviderState).user;
     if (currentUser == null) return false;
-    if (currentUser.role != UserRole.SuperAdmin.name) return false;
+    if (currentUser.role != UserRole.SuperAdmin) return false;
     return true;
   }
 
@@ -341,7 +339,7 @@ class UserService extends ModelService<UserModel> implements IUserService {
   Future<bool> isAdmin(BuildContext context, WidgetRef ref) async {
     final currentUser = ref.read(userProviderState).user;
     if (currentUser == null) return false;
-    if (currentUser.role != UserRole.Admin.name) return false;
+    if (currentUser.role != UserRole.Admin) return false;
     return true;
   }
 
@@ -352,7 +350,6 @@ class UserService extends ModelService<UserModel> implements IUserService {
     final notifier = ref.read(userProviderState);
     final newCurrentUser = await getByEmail(email);
     if (newCurrentUser != null) {
-      print('current user in loggin is: ${newCurrentUser.username}');
       notifier.setUser(newCurrentUser);
     }
     return newCurrentUser;

@@ -43,7 +43,6 @@ class MoveguiProfileScreenState extends ConsumerState<MoveguiProfileScreen> {
   late ImageService imageService;
   late TextEditingController nameController;
   late FocusNode nameFocusNode;
-  XFile? _pickedImage;
   late bool isNew;
   late int loginMode = -1;
   late bool isEditing;

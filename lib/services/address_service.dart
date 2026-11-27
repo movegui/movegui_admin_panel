@@ -52,8 +52,6 @@ class AddressService {
       return null;
     }
 
-    const settings = LocationSettings(accuracy: LocationAccuracy.high);
-
     final position = await locationService.getCurrentPosition();
 
     /*

@@ -1,17 +1,17 @@
 
 
 import 'package:flutter/material.dart';
-import 'package:movegui_admin_panel/models/pressing/pressing_service_model.dart';
 import 'package:movegui_admin_panel/responsive.dart';
 import 'package:movegui_admin_panel/widgets/util/action_tab_widget.dart';
 import 'package:movegui_admin_panel/widgets/util/display_widget.dart';
 import 'package:movegui_admin_panel/widgets/util/status_widget.dart';
+import 'package:movegui_core/models/laundry/laundry_catalog_item_model.dart';
 
 class PressingServiceTabRowWidget extends StatelessWidget {
-  final PressingServiceModel service;
-  final ValueChanged<PressingServiceModel> onEdit;
-  final ValueChanged<PressingServiceModel> onDelete;
-  final ValueChanged<PressingServiceModel> onChangeStatus;
+  final LaundryCatalogItemModel service;
+  final ValueChanged<LaundryCatalogItemModel> onEdit;
+  final ValueChanged<LaundryCatalogItemModel> onDelete;
+  final ValueChanged<LaundryCatalogItemModel> onChangeStatus;
 
   const PressingServiceTabRowWidget({
     super.key,
@@ -47,7 +47,7 @@ class PressingServiceTabRowWidget extends StatelessWidget {
               Expanded(
                 flex: 4,
                 child: DisplayWidget(
-                  text: service.product.name ?? '',
+                  text: '', // service.product.name ?? '',
                   textAlign: TextAlign.left,
                 ),
               ),
@@ -83,7 +83,7 @@ class PressingServiceTabRowWidget extends StatelessWidget {
 
               Expanded(
                 flex: 2,
-                child: ActionTabWidget<PressingServiceModel>(
+                child: ActionTabWidget<LaundryCatalogItemModel>(
                   model: service,
                   onEdit: onEdit,
                   onDelete: onDelete,
@@ -110,7 +110,7 @@ class PressingServiceTabRowWidget extends StatelessWidget {
               Expanded(
                 flex: 3,
                 child: DisplayWidget(
-                  text: service.product.name ?? '',
+                  text: '' , //service.product.name ?? '',
                   textAlign: TextAlign.left,
                 ),
               ),

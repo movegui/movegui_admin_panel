@@ -6,7 +6,7 @@ import 'package:movegui_admin_panel/config/env_dev.dart';
 import 'package:movegui_admin_panel/consts/app_constants.dart';
 import 'package:movegui_admin_panel/consts/widget_constants.dart';
 import 'package:movegui_admin_panel/l10n/app_localizations.dart';
-import 'package:movegui_admin_panel/methods/showBtmAlert.dart';
+import 'package:movegui_admin_panel/methods/show_btm_alert.dart';
 import 'package:movegui_admin_panel/services/register_services.dart';
 import 'package:movegui_admin_panel/services/seed_service.dart';
 import 'package:movegui_admin_panel/util/user_form_controller.dart';
@@ -182,7 +182,6 @@ class AddContactWidgetState extends State<AddContactWidget> {
       if (image != null) {
         var selected = File(image.path);
         setState(() {
-           print('jo ich bin da !');
           widget.formControllers[index].personForm.pickedImage = selected;
         });
       } else {
@@ -194,7 +193,6 @@ class AddContactWidgetState extends State<AddContactWidget> {
       if (image != null) {
         var f = await image.readAsBytes();
         setState(() {
-          print('jo ich bin da dada !');
           widget.formControllers[index].personForm.webImage = f;
           widget.formControllers[index].personForm.pickedImage = File('a');
         });

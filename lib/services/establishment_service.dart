@@ -1,9 +1,9 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:movegui_admin_panel/consts/app_constants.dart';
 import 'package:movegui_admin_panel/exception/app_exception.dart';
 import 'package:movegui_admin_panel/services/establishment_members_service.dart';
 import 'package:movegui_admin_panel/services/model_service.dart';
 import 'package:movegui_admin_panel/services/user_service.dart';
+import 'package:movegui_core/consts/movegui_collections.dart';
 import 'package:movegui_core/models/catalog_item_model.dart';
 import 'package:movegui_core/models/establishment/establishment_model.dart';
 import 'package:movegui_core/models/user/user_model.dart';
@@ -66,10 +66,6 @@ abstract class EstablishmentService<
         try {
           return await userService.getModelById(member.userId);
         } on NotDataFoundException {
-          print(
-            'Skipping establishment member ${member.id}: '
-            'user ${member.userId} was not found.',
-          );
           return null;
         }
       }),

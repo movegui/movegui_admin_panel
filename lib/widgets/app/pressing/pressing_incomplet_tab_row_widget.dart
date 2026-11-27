@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:movegui_admin_panel/consts/route_constants.dart';
 import 'package:movegui_admin_panel/l10n/app_localizations.dart';
+import 'package:movegui_admin_panel/models/incomplete_module_configuration_model.dart';
 import 'package:movegui_admin_panel/responsive.dart';
 import 'package:movegui_admin_panel/widgets/util/button_widget.dart';
 import 'package:movegui_admin_panel/widgets/util/display_widget.dart';
@@ -38,7 +39,7 @@ class PressingIncompletTabRowWidget extends StatelessWidget {
                 Expanded(
                   flex: 3,
                   child: DisplayWidget(
-                    text: moduleItem.store.name ?? '',
+                    text: moduleItem.store.name,
                     textAlign: TextAlign.left,
                   ),
                 ),
@@ -51,7 +52,7 @@ class PressingIncompletTabRowWidget extends StatelessWidget {
                 Expanded(
                   flex: 2,
                   child: DisplayWidget(
-                    text: (moduleItem.store.isComplete == true ?? false)
+                    text: (moduleItem.store.isComplete == true)
                         ? AppLocalizations.of(context)!.complete
                         : AppLocalizations.of(context)!.incomplete,
                   ),
@@ -67,8 +68,8 @@ class PressingIncompletTabRowWidget extends StatelessWidget {
                     },
                     buttonItem: WidgetInfo(
                       title: AppLocalizations.of(context)!.btn_configure,
-                      enabled: true,
-                      routeName: '',
+                      enabled: true, routeName: '',
+                  
                     ),
                   ),
                 ),
@@ -99,7 +100,7 @@ class PressingIncompletTabRowWidget extends StatelessWidget {
                 Expanded(
                   flex: 3,
                   child: DisplayWidget(
-                    text: moduleItem.store.name ?? '',
+                    text: moduleItem.store.name,
                     textAlign: TextAlign.left,
                   ),
                 ),

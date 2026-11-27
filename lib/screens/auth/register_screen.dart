@@ -16,7 +16,6 @@ class RegisterScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    Size size = MediaQuery.of(context).size;
     return Scaffold(
       body: Responsive.isDesktop(context) ? buildDesktop(context) : buildMobil(context),
     );
@@ -38,7 +37,6 @@ class RegisterScreen extends ConsumerWidget {
   }
 
   Widget buildDesktop(BuildContext context) {
-    Size size = MediaQuery.of(context).size;
     return Center(
       child: SingleChildScrollView(
         child: Padding(

@@ -26,7 +26,7 @@ class InputNameWidget extends StatelessWidget {
     return InputWidget(
       controller: nameController,
       focusNode: nameFocusNode,
-      prefixIcon: Icon(icon) ?? Icon(Icons.person),
+      prefixIcon: Icon(icon ?? Icons.person),
       nextFocusNode: nextFocusNode,
       textInputType: TextInputType.name,
       hintText: hinterText ?? '',

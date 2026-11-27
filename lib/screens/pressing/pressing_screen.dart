@@ -2,8 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:movegui_admin_panel/consts/route_constants.dart';
 import 'package:movegui_admin_panel/l10n/app_localizations.dart';
-import 'package:movegui_admin_panel/models/establishment/pressing/pressing_dahboard_model.dart';
-import 'package:movegui_admin_panel/models/establishment/pressing/pressing_dashboard_model_data.dart';
+import 'package:movegui_admin_panel/models/incomplete_module_configuration_model.dart';
+import 'package:movegui_admin_panel/models/pressing/pressing_dahboard_model.dart';
+import 'package:movegui_admin_panel/models/pressing/pressing_dashboard_model_data.dart';
 import 'package:movegui_admin_panel/screens/dashboard_screen.dart';
 import 'package:movegui_admin_panel/services/dashboard_service.dart';
 import 'package:movegui_admin_panel/services/pressing_service.dart';
@@ -257,7 +258,7 @@ class _PressingDashboardLoaderState extends State<_PressingDashboardLoader> {
     List<List<LaundryCatalogItemModel>> servicesByPressing,
     List<List<UserModel>> staffs
   ) async {
-    List<IncompleteModuleConfigurationModel<LaundryCatalogItemModel>>
+    List<IncompleteModuleConfigurationModel<LaundryModel>>
     incompletePressings = [];
     for (var index = 0; index < pressings.length; index++) {
       final pressing = pressings[index];

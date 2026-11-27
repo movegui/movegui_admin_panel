@@ -38,7 +38,6 @@ class DashBoardSideMenu extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final authState = ref.watch(authRoles);
-    final theme = ref.read(themeProvider).getTheme();
     final themeState = ref.read(themeProvider);
 
     return FutureBuilder<UserModel?>(
@@ -678,7 +677,7 @@ class MoveGuiDrawer extends ConsumerWidget {
       case UserRole.Driver:
         return {};
     }
-    return null;
+  
   }
 
   List<MenuItem> _filterMenus(

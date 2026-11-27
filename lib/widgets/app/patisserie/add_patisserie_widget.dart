@@ -13,7 +13,6 @@ class PatisserieAddWidgetPage extends StatefulWidget {
 class PatisserieAddWidgetPageState extends State<PatisserieAddWidgetPage> {
   @override
   Widget build(BuildContext context) {
-    // TODO: implement build
     throw UnimplementedError();
   }
 

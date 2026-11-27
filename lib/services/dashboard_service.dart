@@ -1,6 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:movegui_admin_panel/consts/app_constants.dart';
 import 'package:movegui_admin_panel/services/api_service.dart';
+import 'package:movegui_core/consts/movegui_collections.dart';
 import 'package:movegui_core/enum/enum_order_status.dart';
 import 'package:movegui_core/enum/enum_user_role.dart';
 import 'package:movegui_core/models/dashboard/dashboard_model_data.dart';
@@ -53,7 +53,6 @@ class DashboardService {
       totalRevenue: revenue,
     );
     } catch (e) {
-      print('Error loading dashboard items: $e');
       return DashboardModelData.empty();
     }
 

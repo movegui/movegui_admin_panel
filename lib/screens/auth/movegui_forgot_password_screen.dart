@@ -16,7 +16,6 @@ class MoveguiForgotPasswordScreen extends StatefulWidget {
 
 class _ForgotPasswordScreenState extends State<MoveguiForgotPasswordScreen> {
   late final TextEditingController _emailController;
-  late final _formKey = GlobalKey<FormState>();
 
   @override
   void initState() {
@@ -31,12 +30,6 @@ class _ForgotPasswordScreenState extends State<MoveguiForgotPasswordScreen> {
       _emailController.dispose();
     }
     super.dispose();
-  }
-
-  Future<void> _forgetPassFCT() async {
-    final isValid = _formKey.currentState!.validate();
-    FocusScope.of(context).unfocus();
-    if (isValid) {}
   }
 
 

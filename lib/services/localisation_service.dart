@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:math';
 import 'package:flutter/foundation.dart';
+import 'package:geocoding/geocoding.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:http/http.dart' as http;
 import 'package:movegui_admin_panel/my_platform.dart';
@@ -55,9 +56,6 @@ class LocalisationService {
 
     if (MyPlatform.getCurrentPlatform() == PlatformEnum.sdk &&
         Platform.isIOS) {
-      final AppleSettings appleSettings = AppleSettings(
-        accuracy: LocationAccuracy.high,
-      );
 
           return Geolocator.getCurrentPosition(
         desiredAccuracy: LocationAccuracy.high,
@@ -78,7 +76,6 @@ class LocalisationService {
 
     try {
       if (latitude == null || longitude == null) {
-        print('Latitude ou Longitude null');
         return null;
       }
       if (currentAdress != null) {
@@ -94,7 +91,7 @@ class LocalisationService {
         return myplace ?? AdressModel.getDaulftObject();
       }
 
-      final placemarks = await placemarkFromCoordinates(
+      final placemarks = await Geocoding().placemarkFromCoordinates(
         latitude,
         longitude,
       );
@@ -105,8 +102,6 @@ class LocalisationService {
       }
 
       final place = placemarks.first;
-
-      print(place.toJson());
 
       return AdressModel(
         address: place.street!,
@@ -119,9 +114,7 @@ class LocalisationService {
         ville: place.administrativeArea,
       );
 
-    } catch (e, stack) {
-      print('Geocoding error: $e');
-      print(stack);
+    } catch (e) {
       return null;
     }
   }
@@ -157,13 +150,8 @@ class LocalisationService {
         );
         currentAdress = addressModel;
       }
-      print('la place est: ${data.toString()}');
       return currentAdress;
-    } else {
-      print('il ya eu une erreur');
-      print(response.body);
     }
-
     return null;
   }
 

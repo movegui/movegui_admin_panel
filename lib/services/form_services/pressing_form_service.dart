@@ -18,7 +18,6 @@ class PressingFormService
 
   @override
   LaundryModel getDefaultModel() {
-    // TODO: implement getDefaultModel
     throw UnimplementedError();
   }
 
@@ -29,7 +28,6 @@ class PressingFormService
   
   @override
   Future<LaundryModel> getModel(PressingFormController controller) {
-    // TODO: implement getModel
     throw UnimplementedError();
   }
 }

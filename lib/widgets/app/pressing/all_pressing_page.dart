@@ -8,7 +8,6 @@ import 'package:movegui_admin_panel/consts/widget_constants.dart';
 import 'package:movegui_admin_panel/error/message_widget.dart';
 import 'package:movegui_admin_panel/l10n/app_localizations.dart';
 import 'package:movegui_admin_panel/providers/establishment_model_provider.dart';
-import 'package:movegui_admin_panel/services/my_app_functions.dart';
 import 'package:movegui_admin_panel/services/pressing_service.dart';
 import 'package:movegui_admin_panel/services/register_services.dart';
 import 'package:movegui_admin_panel/widgets/app/dashboard/dashboard_header.dart';
@@ -135,6 +134,7 @@ class AllPressingPageState extends ConsumerState<AllPressingPage> {
     );
   }
 
+/*
   Future<void> _deletePressing(
     BuildContext dialogContext,
     LaundryModel pressing,
@@ -155,4 +155,5 @@ class AllPressingPageState extends ConsumerState<AllPressingPage> {
       setState(() {});
     }
   }
+  */
 }

@@ -45,11 +45,6 @@ class AddressWidget extends StatefulWidget {
 class AddressWidgetState extends State<AddressWidget> {
 
 
-  late bool _readOnly = widget.addressForm.isValid()
-      ? widget.toEdit!
-            ? false
-            : true
-      : false;
 
   @override
   Widget build(BuildContext context) {
@@ -145,7 +140,6 @@ class AddressWidgetState extends State<AddressWidget> {
     return ButtonWidget(
       onPressed: (item) async {
         setState(() {
-          _readOnly = false;
         });
         widget.onUpdateAdresse?.call();
       },

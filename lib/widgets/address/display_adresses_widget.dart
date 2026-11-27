@@ -302,7 +302,6 @@ class DisplayAdressesWidgetState extends ConsumerState<DisplayAdressesWidget> {
   @override
   Widget build(BuildContext context) {
     var size = MediaQuery.of(context).size;
-    final theme = Theme.of(context);
 
     if (widget.currentAddress == null) {
       return const Center(child: CircularProgressIndicator());

@@ -14,7 +14,7 @@ import 'package:movegui_admin_panel/consts/route_constants.dart';
 import 'package:movegui_admin_panel/consts/widget_constants.dart';
 import 'package:movegui_admin_panel/error/message_widget.dart';
 import 'package:movegui_admin_panel/l10n/app_localizations.dart';
-import 'package:movegui_admin_panel/methods/showBtmAlert.dart';
+import 'package:movegui_admin_panel/methods/show_btm_alert.dart';
 import 'package:movegui_admin_panel/methods/show_alert.dart';
 import 'package:movegui_admin_panel/responsive.dart';
 import 'package:movegui_admin_panel/responsive_grid.dart';
@@ -72,7 +72,6 @@ class PressingFormPageState extends State<PressingFormPage> {
   late EstablishmentMembersService establishmentMembersService;
   late final DashboardService dashboardService;
   DashboardModelData stats = DashboardModelData.empty();
-  final bool _isLoadingDashboard = false;
   late LaundryModel pressingModel;
 
   @override
