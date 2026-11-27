@@ -67,10 +67,6 @@ class AppConstants {
         pricingType: PricingType.fixed,
         createdAt: DateTime.now(),
         isActive: true,
-        /*
-        iconName: 'inventory_2',
-        colorValue: 'indigo',
-        */
       ),
 
       LaundryServiceTypeModel(
@@ -80,10 +76,6 @@ class AppConstants {
         pricingType: PricingType.fixed,
         createdAt: DateTime.now(),
         isActive: true,
-        /*
-        iconName: 'local_laundry_service',
-        colorValue: 'teal',
-        */
       ),
 
       LaundryServiceTypeModel(
@@ -93,10 +85,6 @@ class AppConstants {
         pricingType: PricingType.fixed,
         createdAt: DateTime.now(),
         isActive: true,
-        /*
-        iconName: 'home',
-        colorValue: 'deepPurple',
-        */
       ),
 
       LaundryServiceTypeModel(
@@ -106,10 +94,6 @@ class AppConstants {
         pricingType: PricingType.fixed,
         createdAt: DateTime.now(),
         isActive: true,
-        /*
-        iconName: 'iron',
-        colorValue: 'orange',
-        */
       ),
 
       LaundryServiceTypeModel(
@@ -119,10 +103,6 @@ class AppConstants {
         pricingType: PricingType.fixed,
         createdAt: DateTime.now(),
         isActive: true,
-        /*
-        iconName: 'local_laundry_service',
-        colorValue: 'blue',
-        */
       ),
 
       LaundryServiceTypeModel(
@@ -132,10 +112,6 @@ class AppConstants {
         pricingType: PricingType.fixed,
         createdAt: DateTime.now(),
         isActive: true,
-        /*
-        iconName: 'bolt',
-        colorValue: 'amber',
-        */
       ),
 
       LaundryServiceTypeModel(
@@ -145,10 +121,6 @@ class AppConstants {
         pricingType: PricingType.fixed,
         createdAt: DateTime.now(),
         isActive: true,
-        /*
-        iconName: 'cleaning_services',
-        colorValue: 'red',
-        */
       ),
 
       LaundryServiceTypeModel(
@@ -158,10 +130,6 @@ class AppConstants {
         pricingType: PricingType.fixed,
         createdAt: DateTime.now(),
         isActive: true,
-        /*
-        iconName: 'water_drop',
-        colorValue: 'cyan',
-        */
       ),
     ];
   }
@@ -819,3 +787,5 @@ class StoreCategoriesConstants extends CategoriesConstants {
     return "Novelle Categorie Ajouter avec succes!";
   }
 }
+
+

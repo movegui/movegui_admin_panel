@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_iconly/flutter_iconly.dart';
+
+import 'package:material_ui/material_ui.dart';
 import 'package:movegui_admin_panel/l10n/app_localizations.dart';
 import 'package:movegui_admin_panel/widgets/input/input_name_widget.dart';
 
@@ -39,7 +39,7 @@ class MoveguiProfileHeaderUpdateName extends StatelessWidget{
                         radius: 16,
                       
                         child: Icon(
-                          IconlyLight.send,
+                          Icons.send_outlined,
                           size: 12,
                           color: Colors.white,
                         ),

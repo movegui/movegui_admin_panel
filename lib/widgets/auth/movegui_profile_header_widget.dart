@@ -1,7 +1,6 @@
 import 'dart:io';
 import 'dart:typed_data';
-import 'package:flutter/material.dart';
-import 'package:flutter_iconly/flutter_iconly.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:movegui_admin_panel/consts/widget_constants.dart';
 import 'package:movegui_admin_panel/widgets/auth/movegui_profile_default_image.dart';
 import 'package:movegui_admin_panel/widgets/auth/movegui_profile_header_update_name.dart';
@@ -118,7 +117,7 @@ class MoveguiProfileHeaderWidgetState
                     radius: 16,
                   
                     child: Icon(
-                      IconlyLight.edit,
+                      Icons.edit_outlined,
                       size: 12,
                       color: Colors.white,
                     ),

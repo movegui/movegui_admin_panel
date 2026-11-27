@@ -1,7 +1,6 @@
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_iconly/flutter_iconly.dart';
 import 'package:fluttertoast/fluttertoast.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:movegui_admin_panel/consts/route_constants.dart';
 import 'package:movegui_admin_panel/consts/validator.dart';
 import 'package:movegui_admin_panel/consts/widget_constants.dart';
@@ -117,7 +116,7 @@ class LoginForgetPasswordPageState extends State<LoginForgetPasswordPage> {
                   decoration: InputDecoration(
                     hintText:
                         AppLocalizations.of(context)!.input_hint_adress_email,
-                    prefixIcon: const Icon(IconlyLight.message),
+                    prefixIcon: const Icon(Icons.message_outlined),
                   ),
                   onFieldSubmitted: (value) {
                     FocusScope.of(context).requestFocus(_emailFocusNode);
