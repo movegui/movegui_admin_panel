@@ -7,10 +7,10 @@ import 'package:movegui_admin_panel/consts/app_colors.dart';
 import 'package:movegui_admin_panel/consts/route_constants.dart';
 import 'package:movegui_admin_panel/error/message_widget.dart';
 import 'package:movegui_admin_panel/l10n/app_localizations.dart';
-import 'package:movegui_admin_panel/models/user_model.dart';
 import 'package:movegui_admin_panel/providers/providers.dart';
 import 'package:movegui_admin_panel/services/assets_manager.dart';
 import 'package:movegui_admin_panel/widgets/util/profile_menu_title.dart';
+import 'package:movegui_core/models/user/user_model.dart';
 
 class ProfileMenuWidget extends ConsumerWidget {
   final UserModel? user;

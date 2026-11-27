@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:movegui_admin_panel/providers/auth_provider.dart';
 import 'package:movegui_admin_panel/providers/providers.dart';
-import 'package:movegui_admin_panel/services/interfaces/i_user_service.dart';
+import 'package:movegui_core/enum/enum_user_role.dart';
 
 class PermissionService {
   final Ref ref;

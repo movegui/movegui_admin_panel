@@ -1,9 +1,9 @@
 import 'dart:io';
 import 'dart:typed_data';
 import 'package:flutter/material.dart';
-import 'package:movegui_admin_panel/models/person_model.dart';
 import 'package:movegui_admin_panel/util/address_form_controller.dart';
 import 'package:movegui_admin_panel/util/form_controller.dart';
+import 'package:movegui_core/models/person_model.dart';
 
 class PersonFormController extends FormController<PersonModel> {
  //  final formKey = GlobalKey<FormState>();
@@ -76,7 +76,7 @@ class PersonFormController extends FormController<PersonModel> {
     adressesForms.asMap().entries.map((entry) async {
       final index = entry.key;
       final addressForm = entry.value;
-      await addressForm.setData(model.addresses[index]!);
+      await addressForm.setData(model.addresses![index]!);
     }).toList();
     email.text = model.email!;
     phone.text = model.phone!;

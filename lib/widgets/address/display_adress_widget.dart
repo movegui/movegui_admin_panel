@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:movegui_admin_panel/l10n/app_localizations.dart';
-import 'package:movegui_admin_panel/models/adress_model.dart';
 import 'package:movegui_admin_panel/services/form_services/adress_form_service.dart';
 import 'package:movegui_admin_panel/services/register_services.dart';
 import 'package:movegui_admin_panel/util/address_form_controller.dart';
 import 'package:movegui_admin_panel/widgets/address/default_address_widget.dart';
 import 'package:movegui_admin_panel/widgets/address/default_selection_widget.dart';
+import 'package:movegui_core/models/adress_model.dart';
 
 
 class DisplayAdressWidget extends StatefulWidget {
@@ -55,10 +55,10 @@ class DisplayAdressWidgetState extends State<DisplayAdressWidget> {
                 CircleAvatar(
                   radius: 20,
                   child: Icon(
-                    widget.formController?.selectedType == AddressType.HOME
+                    widget.formController?.selectedType == AdressType.home
                         ? Icons.home
                         : widget.formController?.selectedType ==
-                            AddressType.OFFICE
+                            AdressType.office
                         ? Icons.work
                         : Icons.location_on,
                   ),
@@ -68,7 +68,7 @@ class DisplayAdressWidgetState extends State<DisplayAdressWidget> {
                 Expanded(
                   child: Text(
                     addressFormService.getAdressType(
-                      widget.formController?.selectedType ?? '',
+                      widget.formController?.selectedType.name ?? '',
                       context,
                     ),
                     style: theme.textTheme.titleMedium?.copyWith(

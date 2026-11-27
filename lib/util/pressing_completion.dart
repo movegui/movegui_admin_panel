@@ -1,12 +1,13 @@
-import 'package:movegui_admin_panel/models/open_hours_model.dart';
-import 'package:movegui_admin_panel/models/pressing/pressing_service_model.dart';
-import 'package:movegui_admin_panel/models/user_model.dart';
-import 'package:movegui_admin_panel/services/interfaces/i_user_service.dart';
+
+import 'package:movegui_core/enum/enum_user_role.dart';
+import 'package:movegui_core/models/laundry/laundry_catalog_item_model.dart';
+import 'package:movegui_core/models/open_hours_model.dart';
+import 'package:movegui_core/models/user/user_model.dart';
 
 abstract final class PressingCompletion {
   static bool isComplete({
     required List<UserModel>? staff,
-    required List<PressingServiceModel>? services,
+    required List<LaundryCatalogItemModel>? services,
     required List<OpenHoursModel> weeklyHours,
   }) =>
       hasConfiguredStaff(staff) &&
@@ -18,7 +19,7 @@ abstract final class PressingCompletion {
       hasRole(staff, UserRole.Manager) &&
       hasRole(staff, UserRole.Employe);
 
-  static bool hasActiveService(List<PressingServiceModel>? services) =>
+  static bool hasActiveService(List<LaundryCatalogItemModel>? services) =>
       services?.any((service) => service.isActive == true) ?? false;
 
   static bool hasOpenHours(List<OpenHoursModel> weeklyHours) =>

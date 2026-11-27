@@ -2,8 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:movegui_admin_panel/consts/validator.dart';
 import 'package:movegui_admin_panel/consts/widget_constants.dart';
 import 'package:movegui_admin_panel/l10n/app_localizations.dart';
-import 'package:movegui_admin_panel/models/adress_model.dart';
-import 'package:movegui_admin_panel/models/button_info.dart';
 import 'package:movegui_admin_panel/responsive.dart';
 import 'package:movegui_admin_panel/util/address_form_controller.dart';
 import 'package:movegui_admin_panel/widgets/app/separator_widget.dart';
@@ -11,6 +9,8 @@ import 'package:movegui_admin_panel/widgets/input/input_widget.dart';
 import 'package:movegui_admin_panel/widgets/picker/address_type_picker.dart';
 import 'package:movegui_admin_panel/widgets/picker/commune_widget_picker.dart';
 import 'package:movegui_admin_panel/widgets/util/button_widget.dart';
+import 'package:movegui_core/models/adress_model.dart';
+import 'package:movegui_core/models/widget_info.dart';
 
 class AddressWidget extends StatefulWidget {
   final AddressFormController addressForm;
@@ -149,7 +149,7 @@ class AddressWidgetState extends State<AddressWidget> {
         });
         widget.onUpdateAdresse?.call();
       },
-      buttonItem: ButtonInfo(
+      buttonItem: WidgetInfo(
         title: AppLocalizations.of(context)!.btn_update_adress,
         enabled: widget.addressForm.isValid(),
         routeName: '',
@@ -187,7 +187,7 @@ class AddressWidgetState extends State<AddressWidget> {
       onPressed: (item) async {
         widget.onRemoveAdress?.call();
       },
-      buttonItem: ButtonInfo(
+      buttonItem: WidgetInfo(
         title: AppLocalizations.of(context)!.btn_delete_adress,
         enabled: widget.addressForm.isValid(),
         routeName: '',

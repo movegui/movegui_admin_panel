@@ -1,7 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:movegui_admin_panel/consts/constants.dart';
-import 'package:movegui_admin_panel/models/adress_model.dart';
 import 'package:movegui_admin_panel/util/form_controller.dart';
+import 'package:movegui_core/models/adress_model.dart';
 import 'package:uuid/uuid.dart';
 
 class AddressFormController extends FormController<AdressModel> {

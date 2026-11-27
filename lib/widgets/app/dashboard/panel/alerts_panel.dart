@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:movegui_admin_panel/models/dashboard/module_item.dart';
 import 'package:movegui_admin_panel/widgets/app/dashboard/dashbord_cards.dart';
 import 'package:movegui_admin_panel/widgets/app/dashboard/panel/empty_panel.dart';
 import 'package:movegui_admin_panel/widgets/app/dashboard/panel/panel_item_widget.dart';
+import 'package:movegui_core/models/dashboard/module_item.dart';
 
 class AlertsPanel extends StatelessWidget {
   final List<ModuleItem> modules;
@@ -39,20 +39,21 @@ class AlertTile extends StatelessWidget {
       margin: const EdgeInsets.only(bottom: 12),
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: moduleItem.color!.withValues(alpha: 0.08),
+      //  color: // moduleItem.color!.withValues(alpha: 0.08),
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: moduleItem.color!.withValues(alpha: 0.2)),
+      //  border: Border.all(color: moduleItem.color!.withValues(alpha: 0.2)),
       ),
       child: Row(
         children: [
-          Icon(moduleItem.icon, color: moduleItem.color),
+      //    Icon(moduleItem.icon, color: moduleItem.color),
           const SizedBox(width: 12),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  moduleItem.value,
+                  '',
+             //     moduleItem.value,
                   style: const TextStyle(fontWeight: FontWeight.w800),
                 ),
 

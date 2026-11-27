@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:movegui_admin_panel/widgets/app/dashboard/kpi_card.dart';
-import 'package:movegui_admin_panel/widgets/util/icon_badge_widget.dart';
 
 class PressingKpiCard extends KpiCard {
   const PressingKpiCard({super.key, required super.item});
@@ -16,11 +15,13 @@ class PressingKpiCard extends KpiCard {
         padding: const EdgeInsets.all(8),
         child: Row(
           children: [
+            /**
             IconBadgeWidget(
               icon: item.icon,
               color: item.color ?? Theme.of(context).primaryColor.withValues(alpha: 0.13),
            //   iconColor: item.color,
             ),
+            */
             const SizedBox(width: 14),
             Expanded(
               child: Column(
@@ -38,7 +39,7 @@ class PressingKpiCard extends KpiCard {
                   ),
                   const SizedBox(height: 5),
                   Text(
-                    item.value,
+                '', //    item.value,
                     style: const TextStyle(
                       color: Color(0xFF172554),
                       fontSize: 25,

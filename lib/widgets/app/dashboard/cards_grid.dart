@@ -1,7 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:movegui_admin_panel/l10n/app_localizations.dart';
-import 'package:movegui_admin_panel/widgets/app/dashboard/dashbord_cards.dart';
 
 import '../../../responsive.dart';
 
@@ -219,7 +218,8 @@ class _CardsGridState extends State<CardsGrid> {
             : 2,
       ),
       itemBuilder: (context, index) {
-        return DashBordCards(title: titles[index], value: values[index]);
+        return SizedBox();
+     //   return DashBordCards(title: titles[index], icon: null, child: null,);
       },
     );
   }

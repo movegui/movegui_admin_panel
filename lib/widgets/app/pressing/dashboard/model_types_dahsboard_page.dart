@@ -6,12 +6,6 @@ import 'package:movegui_admin_panel/consts/app_colors.dart';
 import 'package:movegui_admin_panel/consts/widget_constants.dart';
 import 'package:movegui_admin_panel/error/message_widget.dart';
 import 'package:movegui_admin_panel/l10n/app_localizations.dart';
-import 'package:movegui_admin_panel/models/button_info.dart';
-import 'package:movegui_admin_panel/models/dashboard/dashboard_model_data.dart';
-import 'package:movegui_admin_panel/models/dashboard/module_item.dart';
-import 'package:movegui_admin_panel/models/module_configuration_item_model.dart';
-import 'package:movegui_admin_panel/models/pressing/pressing_service_type_model.dart';
-import 'package:movegui_admin_panel/models/types_model.dart';
 import 'package:movegui_admin_panel/responsive.dart';
 import 'package:movegui_admin_panel/services/dashboard_service.dart';
 import 'package:movegui_admin_panel/services/form_services/pressing_services_type_form_service.dart';
@@ -28,6 +22,12 @@ import 'package:movegui_admin_panel/widgets/picker/model_picker.dart';
 import 'package:movegui_admin_panel/widgets/util/button_widget.dart';
 import 'package:movegui_admin_panel/widgets/util/form_card_widget.dart';
 import 'package:movegui_admin_panel/widgets/util/search_filter_row.dart';
+import 'package:movegui_core/models/dashboard/dashboard_model_data.dart';
+import 'package:movegui_core/models/dashboard/module_item.dart';
+import 'package:movegui_core/models/laundry/laundry_service_type_model.dart';
+import 'package:movegui_core/models/module_configuration_item_model.dart';
+import 'package:movegui_core/models/types_model.dart';
+import 'package:movegui_core/models/widget_info.dart';
 
 class ModelTypesDahsboardPage<M extends TypesModel> extends DashboardPage {
   const ModelTypesDahsboardPage({
@@ -69,7 +69,7 @@ class ModelTypesDahsboardPage<M extends TypesModel> extends DashboardPage {
           onPressed: (item) async {
             final seedService = getIt<SeedService>();
             final formController = PressingServiceTypeFormController();
-            PressingServiceTypeModel? serviceTypeDataTest;
+            LaundryServiceTypeModel? serviceTypeDataTest;
 
             if (seedService.api.env is EnvDev) {
               serviceTypeDataTest = await seedService
@@ -99,7 +99,7 @@ class ModelTypesDahsboardPage<M extends TypesModel> extends DashboardPage {
                   getIt<PressingServicesTypeFormService>();
               final formController = await pressingServicesTypeFormService
                   .getFormController(
-                    value.item.model! as PressingServiceTypeModel,
+                    value.item.model! as LaundryServiceTypeModel,
                   );
               showPressingServicTypeeWidget(
                 controllers: [formController],
@@ -124,7 +124,7 @@ class ModelTypesDahsboardPage<M extends TypesModel> extends DashboardPage {
 
   Future<void> showPressingServicTypeeWidget({
     required List<PressingServiceTypeFormController> controllers,
-    PressingServiceTypeModel? type,
+    LaundryServiceTypeModel? type,
     required BuildContext dialogContext,
   }) async {
     MyAppFunctions.showMoveguiDialog(
@@ -168,9 +168,10 @@ class ModelTypesDahsboardPage<M extends TypesModel> extends DashboardPage {
         onRegister.call(controllers);
         dialogContext.pop();
       },
-      buttonItem: ButtonInfo(
+      buttonItem: WidgetInfo(
         title: AppLocalizations.of(dialogContext)!.btn_register_label,
         enabled: true,
+        routeName: '',
       ),
       icon: Icon(Icons.save),
       textStyle: Theme.of(dialogContext).textTheme.displayMedium,
@@ -194,9 +195,10 @@ class ModelTypesDahsboardPage<M extends TypesModel> extends DashboardPage {
       onPressed: (item) async {
         dialogContext.pop();
       },
-      buttonItem: ButtonInfo(
+      buttonItem: WidgetInfo(
         title: AppLocalizations.of(dialogContext)!.btn_cancel_label,
         enabled: true,
+        routeName: '',
       ),
       icon: Icon(Icons.cancel),
       textStyle: Theme.of(dialogContext).textTheme.displayMedium,
@@ -221,7 +223,7 @@ class TypesConfigurationPage<M extends TypesModel> extends StatelessWidget {
     required this.onChangeStatus,
   });
 
-  final List<PressingServiceTypeModel>? selectedTypes;
+  final List<LaundryServiceTypeModel>? selectedTypes;
   final List<ModuleItem> staticsItems;
   final List<ModuleConfigurationItemModel<M>> modules;
   final List<M> types;

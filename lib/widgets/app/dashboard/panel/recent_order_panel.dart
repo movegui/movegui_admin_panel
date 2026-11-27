@@ -1,7 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
-import 'package:movegui_admin_panel/models/establishment/establishment_order_model.dart';
 import 'package:movegui_admin_panel/widgets/app/dashboard/dashbord_cards.dart';
+import 'package:movegui_core/models/establishment/establishment_order_model.dart';
 
 String resolveCustomerDisplayName(Map<String, dynamic>? data, {required String fallback}) {
   if (data == null) return fallback;

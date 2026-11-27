@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:movegui_admin_panel/models/adress_model.dart';
 import 'package:movegui_admin_panel/widgets/address/default_address_widget.dart';
 import 'package:movegui_admin_panel/widgets/address/default_selection_widget.dart';
+import 'package:movegui_core/models/adress_model.dart';
 
 
 class DefaultStoreOrPositionAddressWidget extends StatelessWidget {

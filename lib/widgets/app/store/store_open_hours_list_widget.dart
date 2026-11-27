@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:movegui_admin_panel/models/open_hours_model.dart';
 import 'package:movegui_admin_panel/widgets/app/store/store_open_hours_widget.dart';
+import 'package:movegui_core/models/open_hours_model.dart';
 
 class StoreOpenHoursListWidget extends StatelessWidget {
   const StoreOpenHoursListWidget({

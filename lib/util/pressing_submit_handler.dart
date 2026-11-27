@@ -1,23 +1,24 @@
 import 'package:movegui_admin_panel/l10n/app_localizations.dart';
-import 'package:movegui_admin_panel/models/establishment/establishment_members_model.dart';
-import 'package:movegui_admin_panel/models/establishment/establishment_model.dart';
-import 'package:movegui_admin_panel/models/pressing/pressing_model.dart';
-import 'package:movegui_admin_panel/models/pressing/pressing_service_model.dart';
-import 'package:movegui_admin_panel/models/pressing/pressing_service_type_model.dart';
 import 'package:movegui_admin_panel/services/form_services/pressing_form_service.dart';
-import 'package:movegui_admin_panel/services/interfaces/i_user_service.dart';
 import 'package:movegui_admin_panel/services/message_service.dart';
 import 'package:movegui_admin_panel/services/pressing_service.dart';
 import 'package:movegui_admin_panel/services/pressing_services_types_service.dart';
 import 'package:movegui_admin_panel/services/register_services.dart';
 import 'package:movegui_admin_panel/util/pressing_form_controller.dart';
 import 'package:movegui_admin_panel/util/store_submit_hadler.dart';
+import 'package:movegui_core/enum/enum_establishment_role.dart';
+import 'package:movegui_core/enum/enum_establishment_type.dart';
+import 'package:movegui_core/enum/enum_user_role.dart';
+import 'package:movegui_core/models/establishment/establishment_members_model.dart';
+import 'package:movegui_core/models/laundry/laundry_catalog_item_model.dart';
+import 'package:movegui_core/models/laundry/laundry_model.dart';
+import 'package:movegui_core/models/laundry/laundry_service_type_model.dart';
 import 'package:uuid/uuid.dart';
 
 class PressingSubmitHandler
     extends
         StoreSubmitHadler<
-          PressingModel,
+          LaundryModel,
           PressingService,
           PressingFormController,
           PressingFormService
@@ -53,7 +54,7 @@ class PressingSubmitHandler
         .adressFormService
         .getModel(form.addressForm);
 
-    final pressing = PressingModel(
+    final pressing = LaundryModel(
       id: form.id ?? Uuid().v4(),
       name: form.name.text,
       description: form.description.text,
@@ -61,19 +62,20 @@ class PressingSubmitHandler
       phone: form.phone.text,
       email: form.email.text,
       weeklyHours: form.weeklyHours,
-      establishmentType: form.establishmentType ?? EstablishmentType.pressing,
+      establishmentType: form.establishmentType ?? EstablishmentType.laundry,
       createdAt: DateTime.now(),
       imageUrl: imageUrl,
       rating: form.rating,
       reviewCount: form.reviewCount,
       isActive: form.isActive,
       isComplete: form.isCompleted,
-      establishmentCategory: form.establishmentCategory,
+      establishmentCategory: form.establishmentCategory, 
+      suppliers: [],
     );
 
     final previousServices = form.editMode && form.id != null
         ? await service.getAllServices(form.id!)
-        : <PressingServiceModel>[];
+        : <LaundryCatalogItemModel>[];
     final currentServices = form.services ?? [];
     final savedPressing = await service.addModel(pressing);
     final currentServicesById = {
@@ -93,7 +95,7 @@ class PressingSubmitHandler
     final previousCounts = _countServicesByTypeId(previousServices);
     final currentCounts = _countServicesByTypeId(currentServices);
     final affectedTypeIds = {...previousCounts.keys, ...currentCounts.keys};
-    final typesById = <String, PressingServiceTypeModel>{
+    final typesById = <String, LaundryServiceTypeModel>{
       for (final pressingService in previousServices)
         pressingService.serviceType.id: pressingService.serviceType,
       for (final pressingService in currentServices)
@@ -186,7 +188,7 @@ class PressingSubmitHandler
   }
 
   Map<String, int> _countServicesByTypeId(
-    Iterable<PressingServiceModel> services,
+    Iterable<LaundryCatalogItemModel> services,
   ) {
     final counts = <String, int>{};
     for (final pressingService in services) {

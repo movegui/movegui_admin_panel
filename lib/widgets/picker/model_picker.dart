@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:movegui_admin_panel/consts/app_constants.dart';
 import 'package:movegui_admin_panel/l10n/app_localizations.dart';
-import 'package:movegui_admin_panel/models/types_model.dart';
 import 'package:movegui_admin_panel/responsive.dart';
+import 'package:movegui_core/models/types_model.dart';
 
 class ModelPicker<M extends TypesModel> extends StatefulWidget {
   final M? selectedModel;
@@ -41,10 +41,9 @@ class ModelPickerState<M extends TypesModel> extends State<ModelPicker<M>> {
     if (!mounted) return;
 
     allServiceTypes = loadedTypes as List<M>;
-    if (_selectedService == null && allServiceTypes.isNotEmpty) {
-      _selectedService = allServiceTypes.first;
-    } else if (_selectedService != null &&
-        !allServiceTypes.any((service) => service.id == _selectedService!.id)) {
+    final currentSelection = _selectedService;
+    if (currentSelection == null ||
+        !allServiceTypes.any((service) => service.id == currentSelection.id)) {
       _selectedService = allServiceTypes.isNotEmpty ? allServiceTypes.first : null;
     }
 

@@ -6,8 +6,6 @@ import 'package:movegui_admin_panel/consts/app_constants.dart';
 import 'package:movegui_admin_panel/consts/widget_constants.dart';
 import 'package:movegui_admin_panel/error/message_widget.dart';
 import 'package:movegui_admin_panel/l10n/app_localizations.dart';
-import 'package:movegui_admin_panel/models/adress_model.dart';
-import 'package:movegui_admin_panel/models/button_info.dart';
 import 'package:movegui_admin_panel/responsive.dart';
 import 'package:movegui_admin_panel/services/form_services/adress_form_service.dart';
 import 'package:movegui_admin_panel/services/localisation_service.dart';
@@ -20,6 +18,8 @@ import 'package:movegui_admin_panel/widgets/address/default_store_or_position_ad
 import 'package:movegui_admin_panel/widgets/address/display_adress_widget.dart';
 import 'package:movegui_admin_panel/widgets/util/btn_register_cancel_widget.dart';
 import 'package:movegui_admin_panel/widgets/util/button_widget.dart';
+import 'package:movegui_core/models/adress_model.dart';
+import 'package:movegui_core/models/widget_info.dart';
 
 class DisplayAdressesWidget extends ConsumerStatefulWidget {
   final AdressModel? storeAddress;
@@ -106,7 +106,7 @@ class DisplayAdressesWidgetState extends ConsumerState<DisplayAdressesWidget> {
     super.dispose();
   }
 
-  Future<void> _cancelFct(BuildContext dialogContext, ButtonInfo item) async {
+  Future<void> _cancelFct(BuildContext dialogContext, WidgetInfo item) async {
     if (!item.enabled) {
       MessageWidget.errorMessage(
         dialogContext,
@@ -122,7 +122,7 @@ class DisplayAdressesWidgetState extends ConsumerState<DisplayAdressesWidget> {
 
   Future<void> _registerFct(
     BuildContext dialogContext,
-    ButtonInfo item,
+    WidgetInfo item,
     AddressFormController addressForm,
   ) async {
     if (!item.enabled) {
@@ -139,7 +139,7 @@ class DisplayAdressesWidgetState extends ConsumerState<DisplayAdressesWidget> {
     }
   }
 
-  Future<void> _addAdress(BuildContext dialogContext, ButtonInfo item) async {
+  Future<void> _addAdress(BuildContext dialogContext, WidgetInfo item) async {
     final addressForm = AddressFormController();
     if (!item.enabled) {
       MessageWidget.errorMessage(
@@ -254,7 +254,7 @@ class DisplayAdressesWidgetState extends ConsumerState<DisplayAdressesWidget> {
   }
 
   Future<void> addNewAdresse(
-    ButtonInfo item,
+    WidgetInfo item,
     AddressFormController adressForm,
     String defaultId,
   ) async {
@@ -386,7 +386,7 @@ class DisplayAdressesWidgetState extends ConsumerState<DisplayAdressesWidget> {
                       onPressed: ( item) async {
                         _addAdress(context, item);
                       },
-                      buttonItem: ButtonInfo(
+                      buttonItem: WidgetInfo(
                         title: AppLocalizations.of(context)!.btn_add_adress,
                         enabled: true,
                         routeName: '',

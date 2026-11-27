@@ -8,6 +8,7 @@ import 'package:movegui_admin_panel/services/register_services.dart';
 import 'package:movegui_admin_panel/util/pressing_service_type_form_controller.dart';
 import 'package:movegui_admin_panel/widgets/app/pressing/dashboard/model_types_dahsboard_page.dart';
 import 'package:movegui_core/enum/enum_module_type.dart';
+import 'package:movegui_core/models/dashboard/dashboard_model_data.dart';
 import 'package:movegui_core/models/dashboard/module_item.dart';
 import 'package:movegui_core/models/laundry/laundry_service_type_model.dart';
 import 'package:movegui_core/models/module_configuration_item_model.dart';

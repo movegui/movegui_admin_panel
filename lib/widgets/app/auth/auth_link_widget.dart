@@ -7,8 +7,8 @@ import 'package:movegui_admin_panel/consts/route_constants.dart';
 import 'package:movegui_admin_panel/consts/widget_constants.dart';
 import 'package:movegui_admin_panel/error/message_widget.dart';
 import 'package:movegui_admin_panel/l10n/app_localizations.dart';
-import 'package:movegui_admin_panel/models/button_info.dart';
 import 'package:movegui_admin_panel/widgets/util/button_widget.dart';
+import 'package:movegui_core/models/widget_info.dart';
 
 
 class AuthLinkWidget extends StatefulWidget {
@@ -20,7 +20,7 @@ class AuthLinkWidget extends StatefulWidget {
 }
 
 class AuthLinkWidgetState extends State<AuthLinkWidget> {
-  void _onPressed(BuildContext context, ButtonInfo item) {
+  void _onPressed(BuildContext context, WidgetInfo item) {
     if (!item.enabled) {
       MessageWidget.errorMessage(
         context,
@@ -46,7 +46,7 @@ class AuthLinkWidgetState extends State<AuthLinkWidget> {
               onPressed: (buttomItem) async {
                 _onPressed(context, buttomItem);
               },
-              buttonItem: ButtonInfo(
+              buttonItem: WidgetInfo(
                 title: AppLocalizations.of(context)!.label_login_forget_password,
                 enabled: true,
                 routeName: RouteConstants.FORGET_PASSWORD_ROUTE,
@@ -63,7 +63,7 @@ class AuthLinkWidgetState extends State<AuthLinkWidget> {
                 _onPressed(context, buttomItem);
                null;
               },
-              buttonItem: ButtonInfo(
+              buttonItem: WidgetInfo(
                 title: AppLocalizations.of(context)!.label_registration,
                enabled:  false,
                 routeName: RouteConstants.REGISTER_ROUTE,

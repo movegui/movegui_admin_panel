@@ -1,15 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:movegui_admin_panel/consts/widget_constants.dart';
 import 'package:movegui_admin_panel/l10n/app_localizations.dart';
-import 'package:movegui_admin_panel/models/button_info.dart';
 import 'package:movegui_admin_panel/responsive.dart';
 import 'package:movegui_admin_panel/widgets/util/button_widget.dart';
+import 'package:movegui_core/models/widget_info.dart';
 
 class DashboardHeader extends StatelessWidget {
   final String title;
   final String subtitle;
   final String? buttonText;
-  final Future<void> Function(ButtonInfo item) onPressed;
+  final Future<void> Function(WidgetInfo item) onPressed;
   final List<Widget>? actions;
 
   const DashboardHeader({
@@ -63,9 +63,10 @@ class DashboardHeader extends StatelessWidget {
         const SizedBox(width: 6),
         ButtonWidget(
           onPressed: onPressed,
-          buttonItem: ButtonInfo(
+          buttonItem: WidgetInfo(
             title: buttonText ?? AppLocalizations.of(context)!.btn_create,
             enabled: true,
+            routeName: '',
           ),
           icon: Icon(Icons.add),
           textStyle: Theme.of(context).textTheme.bodyMedium,
@@ -112,9 +113,10 @@ class DashboardHeader extends StatelessWidget {
               const SizedBox(width: 6),
               ButtonWidget(
                 onPressed: onPressed,
-                buttonItem: ButtonInfo(
+                buttonItem: WidgetInfo(
                   title: buttonText ?? AppLocalizations.of(context)!.btn_create,
                   enabled: true,
+                  routeName: '',
                 ),
                 icon: const Icon(Icons.add),
                 textStyle: Theme.of(context).textTheme.bodySmall,

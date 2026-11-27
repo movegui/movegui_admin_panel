@@ -1,9 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:movegui_admin_panel/consts/app_colors.dart';
 import 'package:movegui_admin_panel/consts/widget_constants.dart';
-import 'package:movegui_admin_panel/models/module_configuration_item_model.dart';
-import 'package:movegui_admin_panel/widgets/util/icon_badge_widget.dart';
 import 'package:movegui_admin_panel/widgets/util/status_chip_widget.dart';
+import 'package:movegui_core/models/module_configuration_item_model.dart';
 
 class ModuleConfigurationCard extends StatelessWidget {
   const ModuleConfigurationCard({
@@ -41,7 +40,7 @@ class ModuleConfigurationCard extends StatelessWidget {
         children: [
           Row(
             children: [
-              IconBadgeWidget(icon: module.item.icon, color: module.item.color),
+          //    IconBadgeWidget(icon: module.item.icon, color: module.item.color),
               const SizedBox(width: 13),
 
               Expanded(
@@ -96,7 +95,7 @@ class ModuleConfigurationCard extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        module.item.value,
+                    '', //    module.item.value,
                         style: const TextStyle(
                           color: Color(0xFF172554),
                           fontSize: 19,

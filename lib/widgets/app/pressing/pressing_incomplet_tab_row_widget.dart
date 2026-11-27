@@ -2,11 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:movegui_admin_panel/consts/route_constants.dart';
 import 'package:movegui_admin_panel/l10n/app_localizations.dart';
-import 'package:movegui_admin_panel/models/button_info.dart';
-import 'package:movegui_admin_panel/models/incomplete_module_configuration_model.dart';
 import 'package:movegui_admin_panel/responsive.dart';
 import 'package:movegui_admin_panel/widgets/util/button_widget.dart';
 import 'package:movegui_admin_panel/widgets/util/display_widget.dart';
+import 'package:movegui_core/models/widget_info.dart';
 
 class PressingIncompletTabRowWidget extends StatelessWidget {
   final IncompleteModuleConfigurationModel moduleItem;
@@ -66,9 +65,10 @@ class PressingIncompletTabRowWidget extends StatelessWidget {
                         '${RouteConstants.PRESSING_EDIT_ROUTE}/${moduleItem.store.id}',
                       );
                     },
-                    buttonItem: ButtonInfo(
+                    buttonItem: WidgetInfo(
                       title: AppLocalizations.of(context)!.btn_configure,
                       enabled: true,
+                      routeName: '',
                     ),
                   ),
                 ),

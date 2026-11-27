@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:movegui_admin_panel/models/patisserie_model.dart';
 import 'package:movegui_admin_panel/services/patisseries_service.dart';
 import 'package:movegui_admin_panel/services/register_services.dart';
+import 'package:movegui_core/models/patisserie_model.dart';
 
 class AllPatisserieWidget extends StatefulWidget {
   const AllPatisserieWidget({super.key});

@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:movegui_admin_panel/consts/app_colors.dart';
-import 'package:movegui_admin_panel/models/pressing/pressing_service_type_model.dart';
 import 'package:movegui_admin_panel/util/form_controller.dart';
+import 'package:movegui_core/models/laundry/laundry_service_type_model.dart';
 import 'package:uuid/uuid.dart';
 
 class PressingServiceTypeFormController
-    extends FormController<PressingServiceTypeModel> {
+    extends FormController<LaundryServiceTypeModel> {
   final formKey = GlobalKey<FormState>();
   final name = TextEditingController();
   final description = TextEditingController();
@@ -44,17 +44,19 @@ class PressingServiceTypeFormController
   }
 
   @override
-  Future<void> setData(PressingServiceTypeModel model) async {
+  Future<void> setData(LaundryServiceTypeModel model) async {
     name.text = model.name;
     description.text = model.description ?? '';
     pricingType = model.pricingType ?? PricingType.perItem;
     id = model.id;
     createdAt = model.createdAt;
     isActive = model.isActive ?? false;
+    /*
     iconName = model.iconName;
     colorValue = model.colorValue;
     icon = model.icon;
     color = model.color;
+    */
     servicesCount = model.servicesCount;
 
 

@@ -1,21 +1,21 @@
 import 'package:flutter/material.dart';
 import 'package:movegui_admin_panel/consts/widget_constants.dart';
 import 'package:movegui_admin_panel/l10n/app_localizations.dart';
-import 'package:movegui_admin_panel/models/button_info.dart';
-import 'package:movegui_admin_panel/models/pressing/pressing_service_model.dart';
-import 'package:movegui_admin_panel/models/pressing/pressing_service_type_model.dart';
 import 'package:movegui_admin_panel/widgets/app/pressing/pressing_service_tab_header_widget.dart';
 import 'package:movegui_admin_panel/widgets/app/pressing/pressing_service_tab_row_widget.dart';
 import 'package:movegui_admin_panel/widgets/util/button_widget.dart';
+import 'package:movegui_core/models/laundry/laundry_catalog_item_model.dart';
+import 'package:movegui_core/models/laundry/laundry_service_type_model.dart';
+import 'package:movegui_core/models/widget_info.dart';
 
 class PressingServiceTypeDisplayWidget extends StatelessWidget {
-  final PressingServiceTypeModel serviceType;
-  final List<PressingServiceModel> services;
+  final LaundryServiceTypeModel serviceType;
+  final List<LaundryCatalogItemModel> services;
   final Color primaryColor;
   final VoidCallback onAdd;
-  final ValueChanged<PressingServiceModel> onEdit;
-  final ValueChanged<PressingServiceModel> onDelete;
-  final ValueChanged<PressingServiceModel> onChangeStatus;
+  final ValueChanged<LaundryCatalogItemModel> onEdit;
+  final ValueChanged<LaundryCatalogItemModel> onDelete;
+  final ValueChanged<LaundryCatalogItemModel> onChangeStatus;
 
   const PressingServiceTypeDisplayWidget({
     super.key,
@@ -114,9 +114,10 @@ class PressingServiceTypeDisplayWidget extends StatelessWidget {
                   onPressed: (item) async {
                     onAdd.call();
                   },
-                  buttonItem: ButtonInfo(
+                  buttonItem: WidgetInfo(
                     title: AppLocalizations.of(context)!.btn_create,
                     enabled: true,
+                    routeName: '',
                   ),
                   icon: Icon(Icons.add),
                   textStyle: Theme.of(context).textTheme.bodyMedium,
@@ -128,9 +129,4 @@ class PressingServiceTypeDisplayWidget extends StatelessWidget {
       ),
     );
   }
-
-
-
-
-
 }

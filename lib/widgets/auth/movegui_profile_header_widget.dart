@@ -3,10 +3,10 @@ import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:flutter_iconly/flutter_iconly.dart';
 import 'package:movegui_admin_panel/consts/widget_constants.dart';
-import 'package:movegui_admin_panel/models/user_model.dart';
 import 'package:movegui_admin_panel/widgets/auth/movegui_profile_default_image.dart';
 import 'package:movegui_admin_panel/widgets/auth/movegui_profile_header_update_name.dart';
 import 'package:movegui_admin_panel/widgets/subtitle_text.dart';
+import 'package:movegui_core/models/user/user_model.dart';
 
 class MoveguiProfileHeaderWidget extends StatefulWidget {
   final UserModel? currentUser;

@@ -2,7 +2,6 @@
 import 'package:flutter/material.dart';
 import 'package:movegui_admin_panel/consts/widget_constants.dart';
 import 'package:movegui_admin_panel/l10n/app_localizations.dart';
-import 'package:movegui_admin_panel/models/adress_model.dart';
 import 'package:movegui_admin_panel/responsive.dart';
 import 'package:movegui_admin_panel/util/person_form_controller.dart';
 import 'package:movegui_admin_panel/widgets/address/address_list_widget.dart';
@@ -13,6 +12,7 @@ import 'package:movegui_admin_panel/widgets/picker/gender_picker.dart';
 import 'package:movegui_admin_panel/widgets/image_picker_widget.dart';
 import 'package:movegui_admin_panel/widgets/input/input_name_widget.dart';
 import 'package:movegui_admin_panel/widgets/input/input_phone_widget.dart';
+import 'package:movegui_core/models/adress_model.dart';
 
 class AddPersonWidget extends StatelessWidget {
   final PersonFormController personForm;

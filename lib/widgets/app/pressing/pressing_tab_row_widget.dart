@@ -1,15 +1,15 @@
 import 'package:flutter/material.dart';
-import 'package:movegui_admin_panel/models/pressing/pressing_model.dart';
 import 'package:movegui_admin_panel/responsive.dart';
 import 'package:movegui_admin_panel/widgets/util/action_tab_widget.dart';
 import 'package:movegui_admin_panel/widgets/util/display_widget.dart';
 import 'package:movegui_admin_panel/widgets/util/status_widget.dart';
+import 'package:movegui_core/models/laundry/laundry_model.dart';
 
 class PressingTabRowWidget extends StatelessWidget {
-  final PressingModel pressing;
-  final ValueChanged<PressingModel> onEdit;
-  final ValueChanged<PressingModel> onDelete;
-  final ValueChanged<PressingModel> onChangeStatus;
+  final LaundryModel pressing;
+  final ValueChanged<LaundryModel> onEdit;
+  final ValueChanged<LaundryModel> onDelete;
+  final ValueChanged<LaundryModel> onChangeStatus;
 
   const PressingTabRowWidget({
     super.key,
@@ -75,7 +75,7 @@ class PressingTabRowWidget extends StatelessWidget {
 
               Expanded(
                 flex: 2,
-                child: ActionTabWidget<PressingModel>(
+                child: ActionTabWidget<LaundryModel>(
                   model: pressing,
                   onEdit: onEdit,
                   onDelete: onDelete,

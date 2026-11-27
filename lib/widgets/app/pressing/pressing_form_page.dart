@@ -16,21 +16,12 @@ import 'package:movegui_admin_panel/error/message_widget.dart';
 import 'package:movegui_admin_panel/l10n/app_localizations.dart';
 import 'package:movegui_admin_panel/methods/showBtmAlert.dart';
 import 'package:movegui_admin_panel/methods/show_alert.dart';
-import 'package:movegui_admin_panel/models/adress_model.dart';
-import 'package:movegui_admin_panel/models/button_info.dart';
-import 'package:movegui_admin_panel/models/dashboard/dashboard_model_data.dart';
-import 'package:movegui_admin_panel/models/dashboard/module_item.dart';
-import 'package:movegui_admin_panel/models/open_hours_model.dart';
-import 'package:movegui_admin_panel/models/pressing/pressing_model.dart';
-import 'package:movegui_admin_panel/models/pressing/pressing_service_model.dart';
-import 'package:movegui_admin_panel/models/user_model.dart';
 import 'package:movegui_admin_panel/responsive.dart';
 import 'package:movegui_admin_panel/responsive_grid.dart';
 import 'package:movegui_admin_panel/services/dashboard_service.dart';
 import 'package:movegui_admin_panel/services/establishment_members_service.dart';
 import 'package:movegui_admin_panel/services/form_services/pressing_form_service.dart';
 import 'package:movegui_admin_panel/services/image_service.dart';
-import 'package:movegui_admin_panel/services/interfaces/i_user_service.dart';
 import 'package:movegui_admin_panel/services/my_app_functions.dart';
 import 'package:movegui_admin_panel/services/pressing_service.dart';
 import 'package:movegui_admin_panel/services/register_services.dart';
@@ -47,6 +38,16 @@ import 'package:movegui_admin_panel/widgets/app/store/store_open_hours_display_w
 import 'package:movegui_admin_panel/widgets/app/store/store_widget.dart';
 import 'package:movegui_admin_panel/widgets/app/dashboard/kpi_card.dart';
 import 'package:movegui_admin_panel/widgets/app/users/user_display_widget.dart';
+import 'package:movegui_core/enum/enum_module_type.dart';
+import 'package:movegui_core/enum/enum_user_role.dart';
+import 'package:movegui_core/models/adress_model.dart';
+import 'package:movegui_core/models/dashboard/dashboard_model_data.dart';
+import 'package:movegui_core/models/dashboard/module_item.dart';
+import 'package:movegui_core/models/laundry/laundry_catalog_item_model.dart';
+import 'package:movegui_core/models/laundry/laundry_model.dart';
+import 'package:movegui_core/models/open_hours_model.dart';
+import 'package:movegui_core/models/user/user_model.dart';
+import 'package:movegui_core/models/widget_info.dart';
 import 'package:uuid/uuid.dart';
 
 class PressingFormPage extends StatefulWidget {
@@ -72,7 +73,7 @@ class PressingFormPageState extends State<PressingFormPage> {
   late final DashboardService dashboardService;
   DashboardModelData stats = DashboardModelData.empty();
   final bool _isLoadingDashboard = false;
-  late PressingModel pressingModel;
+  late LaundryModel pressingModel;
 
   @override
   void initState() {
@@ -359,10 +360,10 @@ class PressingFormPageState extends State<PressingFormPage> {
                 ),
                 const SizedBox(height: WidgetConstants.sepWidget),
                 ValidateAndCancelButton(
-                  onValidate: (ButtonInfo item) async {
+                  onValidate: (WidgetInfo item) async {
                     await _onSubmit();
                   },
-                  onCancel: (ButtonInfo item) async {
+                  onCancel: (WidgetInfo item) async {
                     if (context.canPop()) {
                       context.pop();
                     } else {
@@ -386,7 +387,7 @@ class PressingFormPageState extends State<PressingFormPage> {
   Widget _buildServiceCard(
     BuildContext context,
     List<UserModel> users,
-    List<PressingServiceModel> servicesModels,
+    List<LaundryCatalogItemModel> servicesModels,
   ) {
     final owners = users.where((elem) => elem.role == UserRole.Owner).toList();
     final managers = users
@@ -520,7 +521,7 @@ class PressingFormPageState extends State<PressingFormPage> {
               subTitle: AppLocalizations.of(
                 context,
               )!.pressing_services_dashboard_sub_title,
-              onRegister: (List<PressingServiceModel>? newServices) {
+              onRegister: (List<LaundryCatalogItemModel>? newServices) {
                 setState(() {
                   for (final newService in newServices ?? []) {
                     final index = servicesModels.indexWhere(
@@ -596,12 +597,16 @@ class PressingFormPageState extends State<PressingFormPage> {
           child: KpiCard(
             item: ModuleItem(
               name: 'Commandes',
+              /*
               value: stats.totalOrders.toString(),
+                icon: Icons.receipt_long_rounded,
+                */
               description: '${stats.pendingOrders} en attente',
-              icon: Icons.receipt_long_rounded,
+
               id: Uuid().v4(),
               createdAt: DateTime.now(),
               isActive: true,
+              type: ModuleType.laundry,
             ),
             //      color: AppColors.moveGuiRed,
           ),
@@ -611,12 +616,16 @@ class PressingFormPageState extends State<PressingFormPage> {
           child: KpiCard(
             item: ModuleItem(
               name: 'Clients',
+              /*
               value: stats.totalCustomers.toString(),
+               icon: Icons.people_alt_rounded,
+               */
               description: 'Utilisateurs clients',
-              icon: Icons.people_alt_rounded,
+
               id: Uuid().v4(),
               createdAt: DateTime.now(),
               isActive: true,
+              type: ModuleType.laundry,
             ),
             //  color: const Color(0xFF6A1B9A),
           ),
@@ -626,12 +635,16 @@ class PressingFormPageState extends State<PressingFormPage> {
           child: KpiCard(
             item: ModuleItem(
               name: 'Livreurs',
+              /*
               value: stats.totalDrivers.toString(),
+                 icon: Icons.delivery_dining_rounded,
+                 */
               description: '${stats.onlineDrivers} connectés',
-              icon: Icons.delivery_dining_rounded,
+
               id: Uuid().v4(),
               createdAt: DateTime.now(),
               isActive: true,
+              type: ModuleType.laundry,
             ),
             //   color: AppColors.infoBlue,
           ),
@@ -641,12 +654,16 @@ class PressingFormPageState extends State<PressingFormPage> {
           child: KpiCard(
             item: ModuleItem(
               name: 'Revenus',
+              /*
               value: service.formatGnf(stats.totalRevenue),
+                icon: Icons.payments_rounded,
+                */
               description: 'Total commandes payées',
-              icon: Icons.payments_rounded,
+
               id: Uuid().v4(),
               createdAt: DateTime.now(),
               isActive: true,
+              type: ModuleType.laundry,
             ),
             //  color: AppColors.successGreen,
           ),

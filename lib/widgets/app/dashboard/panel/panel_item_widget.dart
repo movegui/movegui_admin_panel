@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:movegui_admin_panel/consts/app_colors.dart';
-import 'package:movegui_admin_panel/models/dashboard/module_item.dart';
+import 'package:movegui_core/models/dashboard/module_item.dart';
 
 class PanelItemWidget extends StatelessWidget {
   final ModuleItem moduleItem;
@@ -14,10 +14,10 @@ class PanelItemWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
         children: [
-          Container(
+          SizedBox(
             width: 12,
             height: 12,
-            decoration: BoxDecoration(color: moduleItem.isActive == true ? moduleItem.color : AppColors.disabled, shape: BoxShape.circle),
+      //      decoration: BoxDecoration(color: moduleItem.isActive == true ? moduleItem.color : AppColors.disabled, shape: BoxShape.circle),
           ),
           const SizedBox(width: 12),
           Expanded(
@@ -27,10 +27,10 @@ class PanelItemWidget extends StatelessWidget {
             ),
           ),
           Text(
-            moduleItem.value,
+          '', //  moduleItem.value,
             style: TextStyle(
               fontWeight: FontWeight.w900,
-              color: moduleItem.isActive == true ? moduleItem.color : AppColors.disabled,
+      //        color: moduleItem.isActive == true ? moduleItem.color : AppColors.disabled,
               fontSize: 18,
             ),
           ),

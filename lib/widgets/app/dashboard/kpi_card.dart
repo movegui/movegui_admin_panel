@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:movegui_admin_panel/consts/app_colors.dart';
 import 'package:movegui_admin_panel/consts/widget_constants.dart';
-import 'package:movegui_admin_panel/models/dashboard/module_item.dart';
 import 'package:movegui_admin_panel/widgets/util/icon_badge_widget.dart';
 import 'package:movegui_admin_panel/widgets/util/section_container_widget.dart';
+import 'package:movegui_core/models/dashboard/module_item.dart';
 
 class KpiCard extends StatelessWidget {
   final ModuleItem item;
@@ -19,10 +19,11 @@ class KpiCard extends StatelessWidget {
       child: Row(
         children: [
           IconBadgeWidget(
-            icon: item.icon,
+            icon: Icons.abc, //   item.icon,
             color:
-                item.color ??
+              //  item.color ??
                 Theme.of(context).primaryColor.withValues(alpha: 0.13),
+
             //   iconColor: item.color,
           ),
           const SizedBox(width: WidgetConstants.sepWidget),
@@ -56,7 +57,7 @@ class KpiCard extends StatelessWidget {
                 const SizedBox(height: 5),
 
                 Text(
-                  item.value,
+                'test', //  item.value,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: Theme.of(context).textTheme.headlineMedium?.copyWith(

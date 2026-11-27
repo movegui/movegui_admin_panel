@@ -3,12 +3,12 @@ import 'package:flutter/material.dart';
 import 'package:movegui_admin_panel/consts/app_colors.dart';
 import 'package:movegui_admin_panel/error/message_widget.dart';
 import 'package:movegui_admin_panel/l10n/app_localizations.dart';
-import 'package:movegui_admin_panel/models/button_info.dart';
+import 'package:movegui_core/models/widget_info.dart';
 
 class ButtonWidget extends StatelessWidget {
-  final ButtonInfo buttonItem;
+  final WidgetInfo buttonItem;
   final Widget? icon;
-  final Future<void> Function(ButtonInfo item) onPressed;
+  final Future<void> Function(WidgetInfo item) onPressed;
   final TextStyle? textStyle;
 
   const ButtonWidget({

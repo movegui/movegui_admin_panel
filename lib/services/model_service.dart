@@ -1,6 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:movegui_admin_panel/models/model.dart';
 import 'package:movegui_admin_panel/services/api_service.dart';
+import 'package:movegui_core/models/model.dart';
 
 abstract class ModelService<M extends Model> {
   final ApiService api;

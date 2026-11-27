@@ -4,9 +4,6 @@ import 'package:movegui_admin_panel/config/env_dev.dart';
 import 'package:movegui_admin_panel/consts/app_constants.dart';
 import 'package:movegui_admin_panel/consts/widget_constants.dart';
 import 'package:movegui_admin_panel/l10n/app_localizations.dart';
-import 'package:movegui_admin_panel/models/button_info.dart';
-import 'package:movegui_admin_panel/models/pressing/pressing_service_model.dart';
-import 'package:movegui_admin_panel/models/pressing/pressing_service_type_model.dart';
 import 'package:movegui_admin_panel/services/form_services/pressing_services_form_service.dart';
 import 'package:movegui_admin_panel/services/form_services/pressing_services_type_form_service.dart';
 import 'package:movegui_admin_panel/services/my_app_functions.dart';
@@ -20,6 +17,9 @@ import 'package:movegui_admin_panel/widgets/app/pressing/pressing_service_list_w
 import 'package:movegui_admin_panel/widgets/picker/model_picker.dart';
 import 'package:movegui_admin_panel/widgets/util/button_widget.dart';
 import 'package:movegui_admin_panel/widgets/util/search_filter_row.dart';
+import 'package:movegui_core/models/laundry/laundry_catalog_item_model.dart';
+import 'package:movegui_core/models/laundry/laundry_service_type_model.dart';
+import 'package:movegui_core/models/widget_info.dart';
 
 class PressingServiceDisplayWidget extends StatefulWidget {
   const PressingServiceDisplayWidget({
@@ -31,10 +31,10 @@ class PressingServiceDisplayWidget extends StatefulWidget {
     required this.onDelete,
     required this.onChangeStatus,
   });
-  final List<PressingServiceModel> services;
+  final List<LaundryCatalogItemModel> services;
   final String title;
   final String subTitle;
-  final void Function(List<PressingServiceModel>? newServices) onRegister;
+  final void Function(List<LaundryCatalogItemModel>? newServices) onRegister;
   final void Function(int index) onDelete;
   final void Function(int index) onChangeStatus;
 
@@ -46,13 +46,13 @@ class PressingServiceDisplayWidget extends StatefulWidget {
 class PressingServiceDisplayWidgetState
     extends State<PressingServiceDisplayWidget> {
   String searchText = '';
-  PressingServiceTypeModel? selectedType;
+  LaundryServiceTypeModel? selectedType;
 
   late List<PressingServiceFormController> formControllers = [];
   late SeedService seedService;
   late PressingServicesFormService servicesFormService;
   late PressingServicesTypeFormService servicesTypeFormService;
-  late List<PressingServiceTypeModel> allServiceTypes = [];
+  late List<LaundryServiceTypeModel> allServiceTypes = [];
   late PressingServiceFormController defaultController;
   final addServicesKey = GlobalKey<PressingServiceListWidgetState>();
 
@@ -70,7 +70,7 @@ class PressingServiceDisplayWidgetState
   }
 
   Future<PressingServiceFormController> _addEmptyFormController({
-    PressingServiceTypeModel? type,
+    LaundryServiceTypeModel? type,
   }) async {
     final formController = seedService.api.env is EnvDev
         ? await servicesFormService.getFormController(
@@ -82,7 +82,7 @@ class PressingServiceDisplayWidgetState
         type ??
         (selectedType?.id != '0999'
             ? selectedType ??
-                  PressingServiceTypeModel(
+                  LaundryServiceTypeModel(
                     id: '003',
                     name: AppLocalizations.of(
                       context,
@@ -93,10 +93,12 @@ class PressingServiceDisplayWidgetState
                     pricingType: PricingType.fixed,
                     createdAt: DateTime.now(),
                     isActive: true,
+                    /*
                     iconName: 'local_laundry_service',
                     colorValue: 'teal',
+                    */
                   )
-            : PressingServiceTypeModel(
+            : LaundryServiceTypeModel(
                 id: '003',
                 name: AppLocalizations.of(
                   context,
@@ -107,8 +109,10 @@ class PressingServiceDisplayWidgetState
                 pricingType: PricingType.fixed,
                 createdAt: DateTime.now(),
                 isActive: true,
+                /*
                 iconName: 'local_laundry_service',
                 colorValue: 'teal',
+                */
               ));
     _trackFormController(formController);
     return formController;
@@ -122,7 +126,7 @@ class PressingServiceDisplayWidgetState
 
   Future<void> _loadServiceTypes() async {
     allServiceTypes.add(
-      PressingServiceTypeModel(
+      LaundryServiceTypeModel(
         id: '0999',
         name: AppLocalizations.of(context)!.pressing_services_types_all_title,
         description: AppLocalizations.of(
@@ -131,8 +135,10 @@ class PressingServiceDisplayWidgetState
         pricingType: PricingType.fixed,
         createdAt: DateTime.now(),
         isActive: true,
+        /*
         colorValue: null,
         iconName: null,
+        */
       ),
     );
     allServiceTypes.addAll(
@@ -218,9 +224,10 @@ class PressingServiceDisplayWidgetState
         setState(() {});
         dialogContext.pop();
       },
-      buttonItem: ButtonInfo(
+      buttonItem: WidgetInfo(
         title: AppLocalizations.of(dialogContext)!.btn_register_label,
         enabled: true,
+        routeName: '',
       ),
       icon: Icon(Icons.save),
       textStyle: Theme.of(dialogContext).textTheme.displayMedium,
@@ -242,9 +249,9 @@ class PressingServiceDisplayWidgetState
       onPressed: (item) async {
         dialogContext.pop();
       },
-      buttonItem: ButtonInfo(
+      buttonItem: WidgetInfo(
         title: AppLocalizations.of(context)!.btn_cancel_label,
-        enabled: true,
+        enabled: true, routeName: '',
       ),
       icon: Icon(Icons.cancel),
       textStyle: Theme.of(context).textTheme.displayMedium,
@@ -261,10 +268,10 @@ class PressingServiceDisplayWidgetState
           searchText = value;
         });
       },
-      filter: ModelPicker<PressingServiceTypeModel>(
+      filter: ModelPicker<LaundryServiceTypeModel>(
         selectedModel: selectedType,
         models: allServiceTypes,
-        onSelectedModelChange: (PressingServiceTypeModel? value) {
+        onSelectedModelChange: (LaundryServiceTypeModel? value) {
           setState(() {
             selectedType = value!;
           });
@@ -316,7 +323,7 @@ class PressingServiceDisplayWidgetState
 
   Future<void> showPressingServiceWidget({
     required List<PressingServiceFormController> controllers,
-    PressingServiceTypeModel? type,
+    LaundryServiceTypeModel? type,
     required BuildContext dialogContext,
   }) async {
     MyAppFunctions.showMoveguiDialog(
@@ -347,7 +354,7 @@ class PressingServiceDisplayWidgetState
   }
 
   Future<void> _createService({
-    PressingServiceTypeModel? serviceType,
+    LaundryServiceTypeModel? serviceType,
     required BuildContext context,
   }) async {
     showPressingServiceWidget(
@@ -357,7 +364,7 @@ class PressingServiceDisplayWidgetState
     );
   }
 
-  Future<void> _editService(PressingServiceModel service) async {
+  Future<void> _editService(LaundryCatalogItemModel service) async {
     showPressingServiceWidget(
       controllers: [await servicesFormService.getFormController(service)],
       type: service.serviceType,
@@ -367,7 +374,7 @@ class PressingServiceDisplayWidgetState
 
   Future<void> _deleteService(
     BuildContext dialogContext,
-    PressingServiceModel service,
+    LaundryCatalogItemModel service,
   ) async {
     final result = await MyAppFunctions.showConfirmationDialog(
       context: context,
@@ -386,7 +393,7 @@ class PressingServiceDisplayWidgetState
     }
   }
 
-  void _changeServiceStatus(PressingServiceModel service) {
+  void _changeServiceStatus(LaundryCatalogItemModel service) {
     final index = widget.services
         .indexWhere((serv) => serv.id == service.id)
         .toInt();

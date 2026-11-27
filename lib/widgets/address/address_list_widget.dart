@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:movegui_admin_panel/config/env_dev.dart';
 import 'package:movegui_admin_panel/consts/widget_constants.dart';
 import 'package:movegui_admin_panel/l10n/app_localizations.dart';
-import 'package:movegui_admin_panel/models/button_info.dart';
 import 'package:movegui_admin_panel/services/register_services.dart';
 import 'package:movegui_admin_panel/services/seed_service.dart';
 import 'package:movegui_admin_panel/responsive.dart';
@@ -10,6 +9,7 @@ import 'package:movegui_admin_panel/util/person_form_controller.dart';
 import 'package:movegui_admin_panel/widgets/address/address_widget.dart';
 import 'package:movegui_admin_panel/widgets/app/separator_widget.dart';
 import 'package:movegui_admin_panel/widgets/util/button_widget.dart';
+import 'package:movegui_core/models/widget_info.dart';
 
 class AddressListWidget extends StatefulWidget {
   final PersonFormController personForm;
@@ -109,7 +109,7 @@ class _AddressListWidgetState extends State<AddressListWidget> {
                   onPressed: (item) async {
                     await _addAddress();
                   },
-                  buttonItem: ButtonInfo(
+                  buttonItem: WidgetInfo(
                     title: AppLocalizations.of(context)!.btn_add_adress,
                     enabled: true,
                     routeName: '',

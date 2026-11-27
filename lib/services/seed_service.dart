@@ -1,19 +1,19 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:faker/faker.dart';
 import 'package:flutter/material.dart';
-import 'package:movegui_admin_panel/models/adress_model.dart';
-import 'package:movegui_admin_panel/models/establishment/establishment_model.dart';
-import 'package:movegui_admin_panel/models/establishment/establishment_category_model.dart';
-import 'package:movegui_admin_panel/models/geo_cordinates_model.dart';
-import 'package:movegui_admin_panel/models/open_hours_model.dart';
-import 'package:movegui_admin_panel/models/person_model.dart';
-import 'package:movegui_admin_panel/models/pressing/pressing_article_model.dart';
-import 'package:movegui_admin_panel/models/pressing/pressing_model.dart';
-import 'package:movegui_admin_panel/models/pressing/pressing_service_model.dart';
-import 'package:movegui_admin_panel/models/pressing/pressing_service_type_model.dart';
-import 'package:movegui_admin_panel/models/user_model.dart';
 import 'package:movegui_admin_panel/services/api_service.dart';
-import 'package:movegui_admin_panel/services/interfaces/i_user_service.dart';
+import 'package:movegui_core/enum/enum_establishment_category.dart';
+import 'package:movegui_core/enum/enum_establishment_type.dart';
+import 'package:movegui_core/enum/enum_user_role.dart';
+import 'package:movegui_core/models/adress_model.dart';
+import 'package:movegui_core/models/geo_cordinates_model.dart';
+import 'package:movegui_core/models/laundry/laundry_catalog_item_model.dart';
+import 'package:movegui_core/models/laundry/laundry_model.dart';
+import 'package:movegui_core/models/laundry/laundry_product_model.dart';
+import 'package:movegui_core/models/laundry/laundry_service_type_model.dart';
+import 'package:movegui_core/models/open_hours_model.dart';
+import 'package:movegui_core/models/person_model.dart';
+import 'package:movegui_core/models/user/user_model.dart';
 import 'package:uuid/uuid.dart';
 
 class SeedService {
@@ -23,7 +23,7 @@ class SeedService {
 
   SeedService({required this.api, required this.faker});
 
-  Future<PressingModel> generatePressing() async => PressingModel(
+  Future<LaundryModel> generatePressing() async => LaundryModel(
     id: Uuid().v4(),
     name: faker.company.name(),
     createdAt: DateTime.now(),
@@ -105,23 +105,25 @@ class SeedService {
 
     rating: 0,
     reviewCount: 0,
-    establishmentType: EstablishmentType.pressing,
-    establishmentCategory: EstablishmentCategory.pressing_etablishment,
+    establishmentType: EstablishmentType.laundry,
+    establishmentCategory: EstablishmentCategory.laundry_etablishment, suppliers: [],
   );
 
-  Future<PressingServiceModel> getGeneratedPressingService() async =>
-      PressingServiceModel(
+  Future<LaundryCatalogItemModel> getGeneratedPressingService() async =>
+      LaundryCatalogItemModel(
         id: Uuid().v4(),
-        product: await generatePressingArticle(),
-        serviceType: PressingServiceTypeModel(
+        serviceType: LaundryServiceTypeModel(
           id: '003',
           name: 'Nettoyage à sec',
           description: 'Nettoyage spécial pour tissus délicats',
           pricingType: PricingType.fixed,
           createdAt: DateTime.now(),
+          /*
           iconName: 'checkroom',
           colorValue: 'blue',
+          */
           isActive: true,
+          
         ),
         minPrice: 1000,
         maxPrice: 5000,
@@ -131,6 +133,8 @@ class SeedService {
         createdAt: DateTime.now(),
         description: faker.person.name(),
         isActive: true,
+         productId: '', 
+         establishmentCategory: EstablishmentCategory.laundry_etablishment,
       );
 
   Future<PersonModel> getGeneratedPerson() async => PersonModel(
@@ -188,8 +192,8 @@ class SeedService {
     isActive: true,
   );
 
-  Future<PressingServiceTypeModel>
-  generatePressingTypeModel() async => PressingServiceTypeModel(
+  Future<LaundryServiceTypeModel>
+  generatePressingTypeModel() async => LaundryServiceTypeModel(
     id: Uuid().v4(),
     name: faker.company.name(),
     description: faker.randomGenerator.fromPattern([
@@ -198,13 +202,15 @@ class SeedService {
 
     pricingType: PricingType.fixed,
     createdAt: DateTime.now(),
+    /*
     iconName: 'checkroom',
     colorValue: 'blue',
+    */
     isActive: true,
   );
 
-  Future<PressingArticleModel> generatePressingArticle() async =>
-      PressingArticleModel(
+  Future<LaundryProductModel> generatePressingArticle() async =>
+      LaundryProductModel(
         id: Uuid().v4(),
         name: faker.lorem.word(),
         createdAt: DateTime.now(),
@@ -214,6 +220,7 @@ class SeedService {
         category: faker.company.name(),
         isAvailable: true,
         currency: 'GNF',
-        description: faker.company.name(),
+        description: faker.company.name(), 
+        establishmentCategory: EstablishmentCategory.laundry_etablishment,
       );
 }

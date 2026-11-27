@@ -1,4 +1,6 @@
-import 'package:movegui_admin_panel/models/model.dart';
+
+
+import 'package:movegui_core/models/model.dart';
 
 abstract class FormController<T extends Model> {
 

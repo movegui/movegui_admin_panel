@@ -3,10 +3,6 @@ import 'package:go_router/go_router.dart';
 import 'package:movegui_admin_panel/consts/route_constants.dart';
 import 'package:movegui_admin_panel/consts/widget_constants.dart';
 import 'package:movegui_admin_panel/l10n/app_localizations.dart';
-import 'package:movegui_admin_panel/models/dashboard/module_item.dart';
-import 'package:movegui_admin_panel/models/incomplete_module_configuration_model.dart';
-import 'package:movegui_admin_panel/models/module_configuration_item_model.dart';
-import 'package:movegui_admin_panel/models/pressing/pressing_model.dart';
 import 'package:movegui_admin_panel/responsive.dart';
 import 'package:movegui_admin_panel/widgets/app/dashboard/dashboard_header.dart';
 import 'package:movegui_admin_panel/widgets/app/dashboard/dashboard_page.dart';
@@ -16,6 +12,9 @@ import 'package:movegui_admin_panel/widgets/app/pressing/dashboard/pressing_kpi_
 import 'package:movegui_admin_panel/widgets/app/pressing/pressing_incomplete_display_widget.dart';
 import 'package:movegui_admin_panel/widgets/section_header_widget.dart';
 import 'package:movegui_admin_panel/widgets/util/section_container_widget.dart';
+import 'package:movegui_core/models/dashboard/module_item.dart';
+import 'package:movegui_core/models/laundry/laundry_model.dart';
+import 'package:movegui_core/models/module_configuration_item_model.dart';
 
 class PressingDashboardPage extends DashboardPage {
   const PressingDashboardPage({
@@ -27,7 +26,7 @@ class PressingDashboardPage extends DashboardPage {
     required this.staticsItems,
   });
   final List<ModuleConfigurationItemModel> configurationModules;
-  final List<IncompleteModuleConfigurationModel<PressingModel>>
+  final List<IncompleteModuleConfigurationModel<LaundryModel>>
   incompletesPressings;
   final List<ModuleItem> staticsItems;
 
@@ -71,7 +70,7 @@ class PressingConfigurationPage extends StatelessWidget {
     required this.staticsItems,
   });
 
-  final List<IncompleteModuleConfigurationModel<PressingModel>>
+  final List<IncompleteModuleConfigurationModel<LaundryModel>>
   incompletePressings;
   final List<ModuleConfigurationItemModel> modules;
   final VoidCallback? onAddPressing;
@@ -79,7 +78,7 @@ class PressingConfigurationPage extends StatelessWidget {
   final VoidCallback? onConfigureServices;
   final VoidCallback? onConfigureOpeningHours;
   final VoidCallback? onConfigureDelivery;
-  final ValueChanged<IncompleteModuleConfigurationModel<PressingModel>>?
+  final ValueChanged<IncompleteModuleConfigurationModel<LaundryModel>>?
   onConfigurePressing;
   final List<ModuleItem> staticsItems;
 
@@ -155,7 +154,7 @@ class PressingConfigurationPage extends StatelessWidget {
   }
 
   Widget _buildIcompleteSection(
-    List<IncompleteModuleConfigurationModel<PressingModel>> items,
+    List<IncompleteModuleConfigurationModel<LaundryModel>> items,
     BuildContext context,
   ) {
     return Column(

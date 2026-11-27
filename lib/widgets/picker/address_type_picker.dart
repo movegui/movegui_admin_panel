@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:movegui_admin_panel/consts/validator.dart';
 import 'package:movegui_admin_panel/l10n/app_localizations.dart';
-import 'package:movegui_admin_panel/models/adress_model.dart';
 import 'package:movegui_admin_panel/responsive.dart';
 import 'package:movegui_admin_panel/widgets/util/form_card_widget.dart';
+import 'package:movegui_core/models/adress_model.dart';
 
 class AddressTypePicker extends StatefulWidget {
   final AdressType? adresseType;

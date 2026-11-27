@@ -6,12 +6,12 @@ import 'package:movegui_admin_panel/consts/route_constants.dart';
 import 'package:movegui_admin_panel/consts/validator.dart';
 import 'package:movegui_admin_panel/consts/widget_constants.dart';
 import 'package:movegui_admin_panel/l10n/app_localizations.dart';
-import 'package:movegui_admin_panel/models/button_info.dart';
 import 'package:movegui_admin_panel/services/my_app_functions.dart';
 import 'package:movegui_admin_panel/widgets/app/auth/validation_button.dart';
 import 'package:movegui_admin_panel/widgets/app/separator_widget.dart';
 import 'package:movegui_admin_panel/widgets/subtitle_text.dart';
 import 'package:movegui_admin_panel/widgets/title_text.dart';
+import 'package:movegui_core/models/widget_info.dart';
 
 class LoginForgetPasswordPage extends StatefulWidget {
 
@@ -31,7 +31,7 @@ class LoginForgetPasswordPageState extends State<LoginForgetPasswordPage> {
   bool isloading = false;
   FirebaseAuth? auth;
 
-  Future<void> _resetFct( ButtonInfo item) async {
+  Future<void> _resetFct( WidgetInfo item) async {
     final isValid = _formkey.currentState!.validate();
     FocusScope.of(context).unfocus();
 
@@ -133,7 +133,7 @@ class LoginForgetPasswordPageState extends State<LoginForgetPasswordPage> {
                 ValidationButton(
                   fn: _resetFct,
 
-                  buttonItem: ButtonInfo(
+                  buttonItem: WidgetInfo(
                     title: AppLocalizations.of(context)!.label_login,
                     enabled: true,
                     routeName: RouteConstants.LOGIN_ROUTE,

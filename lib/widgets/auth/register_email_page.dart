@@ -15,10 +15,6 @@ import 'package:movegui_admin_panel/consts/widget_constants.dart';
 import 'package:movegui_admin_panel/error/message_widget.dart';
 import 'package:movegui_admin_panel/l10n/app_localizations.dart';
 import 'package:movegui_admin_panel/methods/showBtmAlert.dart';
-import 'package:movegui_admin_panel/models/adress_model.dart';
-import 'package:movegui_admin_panel/models/button_info.dart';
-import 'package:movegui_admin_panel/models/geo_cordinates_model.dart';
-import 'package:movegui_admin_panel/models/user_model.dart';
 import 'package:movegui_admin_panel/providers/auth_provider.dart';
 import 'package:movegui_admin_panel/responsive.dart';
 import 'package:movegui_admin_panel/services/address_service.dart';
@@ -31,6 +27,11 @@ import 'package:movegui_admin_panel/widgets/add_person_widget.dart';
 import 'package:movegui_admin_panel/widgets/app/auth/validation_button.dart';
 import 'package:movegui_admin_panel/widgets/app/separator_widget.dart';
 import 'package:movegui_admin_panel/widgets/auth/repeat_password_widget.dart';
+import 'package:movegui_core/enum/enum_user_role.dart';
+import 'package:movegui_core/models/adress_model.dart';
+import 'package:movegui_core/models/geo_cordinates_model.dart';
+import 'package:movegui_core/models/user/user_model.dart';
+import 'package:movegui_core/models/widget_info.dart';
 import 'package:uuid/uuid.dart';
 
 class RegisterEmailPage extends ConsumerStatefulWidget {
@@ -112,7 +113,7 @@ class RegisterEmailPageState extends ConsumerState<RegisterEmailPage> {
     super.dispose();
   }
 
-  Future<void> _registerFCT(ButtonInfo item) async {
+  Future<void> _registerFCT(WidgetInfo item) async {
     final isValid =
         _formkey.currentState!.validate() && formController.birthDate != null;
     final authProvider = ref.read(authStateProvider);
@@ -323,7 +324,7 @@ class RegisterEmailPageState extends ConsumerState<RegisterEmailPage> {
             padding: const EdgeInsets.all(WidgetConstants.sepWidget),
             child: ValidationButton(
               fn: _registerFCT,
-              buttonItem: ButtonInfo(
+              buttonItem: WidgetInfo(
                 title: AppLocalizations.of(context)!.btn_register_label,
                 enabled: true,
                 routeName: RouteConstants.HOME_ROUTE,

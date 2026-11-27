@@ -1,15 +1,13 @@
 import 'dart:convert';
 import 'dart:io';
 import 'dart:math';
-
 import 'package:flutter/foundation.dart';
-import 'package:geocoding/geocoding.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:http/http.dart' as http;
-import 'package:movegui_admin_panel/models/adress_model.dart';
-import 'package:movegui_admin_panel/models/geo_cordinates_model.dart';
 import 'package:movegui_admin_panel/my_platform.dart';
 import 'package:movegui_admin_panel/services/api_service.dart';
+import 'package:movegui_core/models/adress_model.dart';
+import 'package:movegui_core/models/geo_cordinates_model.dart';
 
 
 import 'package:uuid/uuid.dart';
@@ -49,12 +47,10 @@ class LocalisationService {
 
     if (MyPlatform.getCurrentPlatform() == PlatformEnum.sdk &&
         Platform.isAndroid) {
-      final AndroidSettings androidSettings = AndroidSettings(
-        accuracy: LocationAccuracy.high,
-        forceLocationManager: false,
+      return Geolocator.getCurrentPosition(
+        desiredAccuracy: LocationAccuracy.high,
+        forceAndroidLocationManager: false,
       );
-
-      return Geolocator.getCurrentPosition(locationSettings: androidSettings);
     }
 
     if (MyPlatform.getCurrentPlatform() == PlatformEnum.sdk &&
@@ -63,11 +59,14 @@ class LocalisationService {
         accuracy: LocationAccuracy.high,
       );
 
-      return Geolocator.getCurrentPosition(locationSettings: appleSettings);
+          return Geolocator.getCurrentPosition(
+        desiredAccuracy: LocationAccuracy.high,
+        forceAndroidLocationManager: false,
+      );
     }
 
     return Geolocator.getCurrentPosition(
-      locationSettings: const LocationSettings(accuracy: LocationAccuracy.high),
+   //   locationSettings: const LocationSettings(accuracy: LocationAccuracy.high),
     );
   }
 
@@ -95,7 +94,10 @@ class LocalisationService {
         return myplace ?? AdressModel.getDaulftObject();
       }
 
-      final placemarks = await placemarkFromCoordinates(latitude, longitude);
+      final placemarks = await placemarkFromCoordinates(
+        latitude,
+        longitude,
+      );
 
       if (placemarks.isEmpty) {
         final myplace = getAdressFromGeoCordinates(latitude, longitude);

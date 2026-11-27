@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:movegui_admin_panel/consts/widget_constants.dart';
 import 'package:movegui_admin_panel/l10n/app_localizations.dart';
-import 'package:movegui_admin_panel/models/model.dart';
+import 'package:movegui_core/models/model.dart';
 
 
 class ActionTabWidget<M extends Model> extends StatelessWidget {

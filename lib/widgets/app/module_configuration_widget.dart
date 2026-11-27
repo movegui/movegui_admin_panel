@@ -1,15 +1,12 @@
-
-
 import 'package:flutter/material.dart';
 import 'package:movegui_admin_panel/consts/widget_constants.dart';
 import 'package:movegui_admin_panel/l10n/app_localizations.dart';
-import 'package:movegui_admin_panel/models/model.dart';
-import 'package:movegui_admin_panel/models/module_configuration_item_model.dart';
-import 'package:movegui_admin_panel/models/types_model.dart';
 import 'package:movegui_admin_panel/responsive.dart';
 import 'package:movegui_admin_panel/widgets/app/module_configuration_card.dart';
 import 'package:movegui_admin_panel/widgets/section_header_widget.dart';
 import 'package:movegui_admin_panel/widgets/util/action_tab_widget.dart';
+import 'package:movegui_core/models/model.dart';
+import 'package:movegui_core/models/module_configuration_item_model.dart';
 
 class ModuleConfigurationWidget<M extends Model> extends StatelessWidget {
   const ModuleConfigurationWidget({
@@ -63,11 +60,11 @@ class ModuleConfigurationWidget<M extends Model> extends StatelessWidget {
                     width: width,
                     child: ModuleConfigurationCard(
                       module: module,
-                      actions: withAction == true && module.item.model?.id != '0999'
+                      actions:
+                          withAction == true && module.item.model?.id != '0999'
                           ? ActionTabWidget<M>(
-                              model:
-                                  module.item.model as M ??
-                                  TypesModel.empty() as M,
+                              model: module.item.model as M,
+
                               onEdit: (value) {
                                 onEdit?.call(module);
                               },
@@ -76,7 +73,9 @@ class ModuleConfigurationWidget<M extends Model> extends StatelessWidget {
                                   onChangeStatus?.call(module),
                             )
                           : null,
-                          options:module.item.model?.id != '0999'? module.options ?? [] : [],
+                      options: module.item.model?.id != '0999'
+                          ? module.options ?? []
+                          : [],
                     ),
                   ),
               ],

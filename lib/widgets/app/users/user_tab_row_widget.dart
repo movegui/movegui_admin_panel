@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:movegui_admin_panel/models/user_model.dart';
 import 'package:movegui_admin_panel/responsive.dart';
 import 'package:movegui_admin_panel/widgets/util/action_tab_widget.dart';
 import 'package:movegui_admin_panel/widgets/util/display_widget.dart';
 import 'package:movegui_admin_panel/widgets/util/status_widget.dart';
+import 'package:movegui_core/models/user/user_model.dart';
 
 class UserTabRowWidget extends StatelessWidget {
   final UserModel user;

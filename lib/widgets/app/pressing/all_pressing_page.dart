@@ -7,7 +7,6 @@ import 'package:movegui_admin_panel/consts/route_constants.dart';
 import 'package:movegui_admin_panel/consts/widget_constants.dart';
 import 'package:movegui_admin_panel/error/message_widget.dart';
 import 'package:movegui_admin_panel/l10n/app_localizations.dart';
-import 'package:movegui_admin_panel/models/pressing/pressing_model.dart';
 import 'package:movegui_admin_panel/providers/establishment_model_provider.dart';
 import 'package:movegui_admin_panel/services/my_app_functions.dart';
 import 'package:movegui_admin_panel/services/pressing_service.dart';
@@ -15,6 +14,7 @@ import 'package:movegui_admin_panel/services/register_services.dart';
 import 'package:movegui_admin_panel/widgets/app/dashboard/dashboard_header.dart';
 import 'package:movegui_admin_panel/widgets/app/pressing/pressing_tab_header_widget.dart';
 import 'package:movegui_admin_panel/widgets/app/pressing/pressing_tab_row_widget.dart';
+import 'package:movegui_core/models/laundry/laundry_model.dart';
 
 class AllPressingPage extends ConsumerStatefulWidget {
   const AllPressingPage({super.key});
@@ -24,7 +24,7 @@ class AllPressingPage extends ConsumerStatefulWidget {
 }
 
 class AllPressingPageState extends ConsumerState<AllPressingPage> {
-  List<PressingModel> pressings = [];
+  List<LaundryModel> pressings = [];
   late PressingService pressingService;
   bool isloading = false;
 
@@ -92,12 +92,12 @@ class AllPressingPageState extends ConsumerState<AllPressingPage> {
                             ),
                             child: PressingTabRowWidget(
                               pressing: press,
-                              onEdit: (PressingModel value) {
+                              onEdit: (LaundryModel value) {
                                 context.push(
                                   '${RouteConstants.PRESSING_EDIT_ROUTE}/${value.id}',
                                 );
                               },
-                              onDelete: (PressingModel value) async {
+                              onDelete: (LaundryModel value) async {
                                 // await _deletePressing(context, value);
                                 MessageWidget.errorMessage(
                                   context,
@@ -111,7 +111,7 @@ class AllPressingPageState extends ConsumerState<AllPressingPage> {
                                   FlushbarPosition.TOP,
                                 );
                               },
-                              onChangeStatus: (PressingModel value) {
+                              onChangeStatus: (LaundryModel value) {
                                 setState(() {
                                   final pressing = pressings.firstWhere(
                                     (pressing) => pressing.id == value.id,
@@ -137,7 +137,7 @@ class AllPressingPageState extends ConsumerState<AllPressingPage> {
 
   Future<void> _deletePressing(
     BuildContext dialogContext,
-    PressingModel pressing,
+    LaundryModel pressing,
   ) async {
     final result = await MyAppFunctions.showConfirmationDialog(
       context: context,

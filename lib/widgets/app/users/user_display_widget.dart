@@ -4,8 +4,6 @@ import 'package:movegui_admin_panel/config/env_dev.dart';
 import 'package:movegui_admin_panel/consts/app_colors.dart';
 import 'package:movegui_admin_panel/consts/widget_constants.dart';
 import 'package:movegui_admin_panel/l10n/app_localizations.dart';
-import 'package:movegui_admin_panel/models/button_info.dart';
-import 'package:movegui_admin_panel/models/user_model.dart';
 import 'package:movegui_admin_panel/services/form_services/user_form_service.dart';
 import 'package:movegui_admin_panel/services/interfaces/i_user_service.dart';
 import 'package:movegui_admin_panel/services/my_app_functions.dart';
@@ -18,6 +16,8 @@ import 'package:movegui_admin_panel/widgets/app/dashboard/dashboard_header.dart'
 import 'package:movegui_admin_panel/widgets/app/users/user_tab_header_widget.dart';
 import 'package:movegui_admin_panel/widgets/app/users/user_tab_row_widget.dart';
 import 'package:movegui_admin_panel/widgets/util/button_widget.dart';
+import 'package:movegui_core/enum/enum_user_role.dart';
+import 'package:movegui_core/models/user/user_model.dart';
 
 class UserDisplayWidget extends StatefulWidget {
   final List<UserModel> users;

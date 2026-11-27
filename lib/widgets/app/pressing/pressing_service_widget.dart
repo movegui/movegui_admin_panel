@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:movegui_admin_panel/consts/validator.dart';
 import 'package:movegui_admin_panel/consts/widget_constants.dart';
 import 'package:movegui_admin_panel/l10n/app_localizations.dart';
-import 'package:movegui_admin_panel/models/pressing/pressing_service_type_model.dart';
 import 'package:movegui_admin_panel/responsive.dart';
 import 'package:movegui_admin_panel/util/pressing_service_form_controller.dart';
 import 'package:movegui_admin_panel/widgets/input/input_widget.dart';
@@ -10,13 +9,14 @@ import 'package:movegui_admin_panel/widgets/picker/model_picker.dart';
 import 'package:movegui_admin_panel/widgets/picker/price_type_picker.dart';
 import 'package:movegui_admin_panel/widgets/util/section_title_widget.dart';
 import 'package:movegui_admin_panel/widgets/util/status_toggle_widget.dart';
+import 'package:movegui_core/models/laundry/laundry_service_type_model.dart';
 
 class PressingServiceWidget extends StatelessWidget {
   final PressingServiceFormController controller;
-  final ValueChanged<PressingServiceTypeModel?> onServiceTypeChange;
+  final ValueChanged<LaundryServiceTypeModel?> onServiceTypeChange;
   final ValueChanged<PricingType?> onPricingTypeChange;
   final ValueChanged<bool> onStatusChange;
-  final PressingServiceTypeModel? selectedServiceType;
+  final LaundryServiceTypeModel? selectedServiceType;
 
   const PressingServiceWidget({
     super.key,
@@ -47,10 +47,10 @@ class PressingServiceWidget extends StatelessWidget {
                 children: [
                   Expanded(
                     flex: 1,
-                    child: ModelPicker<PressingServiceTypeModel>(
+                    child: ModelPicker<LaundryServiceTypeModel>(
                       selectedModel:
                           selectedServiceType ??
-                          PressingServiceTypeModel(
+                          LaundryServiceTypeModel(
                             id: '003',
                             name: AppLocalizations.of(
                               context,
@@ -61,8 +61,10 @@ class PressingServiceWidget extends StatelessWidget {
                             pricingType: PricingType.fixed,
                             createdAt: DateTime.now(),
                             isActive: true,
+                            /*
                             iconName: 'local_laundry_service',
                             colorValue: 'teal',
+                            */
                           ),
                       onSelectedModelChange: onServiceTypeChange,
                       models: selectedServiceType != null
@@ -219,7 +221,7 @@ class PressingServiceWidget extends StatelessWidget {
                 )!.pressing_service_info_title,
               ),
               const SizedBox(height: WidgetConstants.sepWidget),
-              ModelPicker<PressingServiceTypeModel>(
+              ModelPicker<LaundryServiceTypeModel>(
                 selectedModel: selectedServiceType,
                 onSelectedModelChange: onServiceTypeChange,
                 models: selectedServiceType != null

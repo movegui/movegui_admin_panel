@@ -7,7 +7,6 @@ import 'package:go_router/go_router.dart';
 import 'package:movegui_admin_panel/consts/route_constants.dart';
 import 'package:movegui_admin_panel/consts/widget_constants.dart';
 import 'package:movegui_admin_panel/l10n/app_localizations.dart';
-import 'package:movegui_admin_panel/models/button_info.dart';
 import 'package:movegui_admin_panel/services/my_app_functions.dart';
 import 'package:movegui_admin_panel/services/register_services.dart';
 import 'package:movegui_admin_panel/services/user_service.dart';
@@ -15,6 +14,7 @@ import 'package:movegui_admin_panel/widgets/app/auth/validation_button.dart';
 import 'package:movegui_admin_panel/widgets/app/separator_widget.dart';
 import 'package:movegui_admin_panel/widgets/input/input_email_widget.dart';
 import 'package:movegui_admin_panel/widgets/input/password_widget.dart';
+import 'package:movegui_core/models/widget_info.dart';
 
 class LoginEmailPage extends ConsumerStatefulWidget {
   const LoginEmailPage({super.key});
@@ -69,7 +69,7 @@ class LoginEmailPageState extends ConsumerState<LoginEmailPage> {
     super.dispose();
   }
 
-  Future<void> _loginFct(ButtonInfo item) async {
+  Future<void> _loginFct(WidgetInfo item) async {
     final isValid = _formkey.currentState!.validate();
     FocusScope.of(context).unfocus();
 
@@ -172,7 +172,7 @@ class LoginEmailPageState extends ConsumerState<LoginEmailPage> {
                   ),
                   child: ValidationButton(
                     fn: _loginFct,
-                    buttonItem: ButtonInfo(
+                    buttonItem: WidgetInfo(
                       title: AppLocalizations.of(context)!.label_login,
                       enabled: true,
                       routeName: RouteConstants.HOME_ROUTE,

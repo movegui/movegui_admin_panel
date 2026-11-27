@@ -1,11 +1,11 @@
 import 'package:flutter/widgets.dart';
-import 'package:movegui_admin_panel/models/establishment/establishment_model.dart';
 import 'package:movegui_admin_panel/services/establishment_members_service.dart';
 import 'package:movegui_admin_panel/services/form_services/form_service.dart';
 import 'package:movegui_admin_panel/services/image_service.dart';
 import 'package:movegui_admin_panel/services/model_service.dart';
 import 'package:movegui_admin_panel/services/user_service.dart';
 import 'package:movegui_admin_panel/util/store_form_controller.dart';
+import 'package:movegui_core/models/establishment/establishment_model.dart';
 
 abstract class StoreSubmitHadler<
   M extends EstablishmentModel,

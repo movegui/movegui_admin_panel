@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:movegui_admin_panel/l10n/app_localizations.dart';
-import 'package:movegui_admin_panel/models/open_hours_model.dart';
 import 'package:movegui_admin_panel/widgets/app/dashboard/dashboard_header.dart';
 import 'package:movegui_admin_panel/widgets/app/store/store_open_hours_list_widget.dart';
+import 'package:movegui_core/models/open_hours_model.dart';
 
 class StoreOpenHoursDisplayWidget extends StatefulWidget {
   const StoreOpenHoursDisplayWidget({

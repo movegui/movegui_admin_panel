@@ -1,14 +1,13 @@
 import 'dart:io';
 import 'dart:typed_data';
-
 import 'package:flutter/material.dart';
-import 'package:movegui_admin_panel/models/adress_model.dart';
-import 'package:movegui_admin_panel/models/categories_model.dart';
-import 'package:movegui_admin_panel/models/establishment/establishment_model.dart';
-import 'package:movegui_admin_panel/models/open_hours_model.dart';
-import 'package:movegui_admin_panel/models/user_model.dart';
 import 'package:movegui_admin_panel/util/address_form_controller.dart';
 import 'package:movegui_admin_panel/util/form_controller.dart';
+import 'package:movegui_core/enum/enum_establishment_type.dart';
+import 'package:movegui_core/models/adress_model.dart';
+import 'package:movegui_core/models/establishment/establishment_model.dart';
+import 'package:movegui_core/models/open_hours_model.dart';
+import 'package:movegui_core/models/user/user_model.dart';
 import 'package:uuid/uuid.dart';
 
 abstract class StoreFormController<T extends EstablishmentModel>
@@ -28,7 +27,6 @@ abstract class StoreFormController<T extends EstablishmentModel>
   File? pickedImage;
   Uint8List? webImage;
   EstablishmentType? establishmentType = EstablishmentType.other;
-  CategoriesModel? categoriesModel;
   AdressModel? adressModel;
   double? rating;
   int? reviewCount;
@@ -62,7 +60,6 @@ abstract class StoreFormController<T extends EstablishmentModel>
     staff!.clear();
     weeklyHours.clear();
     establishmentType = EstablishmentType.other;
-    categoriesModel = null;
     adressModel = null;
     rating = null;
     reviewCount = null;

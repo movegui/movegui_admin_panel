@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:movegui_admin_panel/consts/app_colors.dart';
 import 'package:movegui_admin_panel/l10n/app_localizations.dart';
-import 'package:movegui_admin_panel/models/open_hours_model.dart';
+import 'package:movegui_core/models/open_hours_model.dart';
 
 class StoreOpenHoursWidget extends StatelessWidget {
   final OpenHoursModel openingDay;

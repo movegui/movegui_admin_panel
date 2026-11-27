@@ -4,8 +4,6 @@ import 'package:movegui_admin_panel/consts/app_colors.dart';
 import 'package:movegui_admin_panel/consts/route_constants.dart';
 import 'package:movegui_admin_panel/consts/widget_constants.dart';
 import 'package:movegui_admin_panel/l10n/app_localizations.dart';
-import 'package:movegui_admin_panel/models/dashboard/dashboard_model_data.dart';
-import 'package:movegui_admin_panel/models/dashboard/module_item.dart';
 import 'package:movegui_admin_panel/movegui_colors.dart';
 import 'package:movegui_admin_panel/responsive_grid.dart';
 import 'package:movegui_admin_panel/services/dashboard_service.dart';
@@ -21,6 +19,9 @@ import 'package:movegui_admin_panel/widgets/app/dashboard/panel/recent_order_pan
 import 'package:movegui_admin_panel/widgets/app/dashboard/panel/services_panel.dart';
 import 'package:movegui_admin_panel/widgets/util/section_container_widget.dart';
 import 'package:movegui_admin_panel/widgets/util/section_title_widget.dart';
+import 'package:movegui_core/enum/enum_module_type.dart';
+import 'package:movegui_core/models/dashboard/dashboard_model_data.dart';
+import 'package:movegui_core/models/dashboard/module_item.dart';
 import 'package:uuid/uuid.dart';
 
 enum ServiceType { restaurant, pressing, supermarket, pharmacy, delivery }
@@ -121,45 +122,61 @@ Widget itemsWidget(DashboardModelData stats, DashboardService service) {
       KpiCard(
         item: ModuleItem(
           name: 'Commandes',
+          /*
           value: stats.totalOrders.toString(),
+           icon: Icons.receipt_long_rounded,
+           */
           description: '${stats.pendingOrders} en attente',
-          icon: Icons.receipt_long_rounded,
+
           id: Uuid().v4(),
           createdAt: DateTime.now(),
           isActive: true,
+          type: ModuleType.laundry,
         ),
       ),
       KpiCard(
         item: ModuleItem(
           name: 'Clients',
+          /*
           value: stats.totalCustomers.toString(),
+                 icon: Icons.people_alt_rounded,
+                 */
           description: 'Utilisateurs clients',
-          icon: Icons.people_alt_rounded,
+
           id: Uuid().v4(),
           createdAt: DateTime.now(),
           isActive: true,
+          type: ModuleType.laundry,
         ),
       ),
       KpiCard(
         item: ModuleItem(
           name: 'Livreurs',
+          /*
           value: stats.totalDrivers.toString(),
+                    icon: Icons.delivery_dining_rounded,
+                    */
           description: '${stats.onlineDrivers} connectés',
-          icon: Icons.delivery_dining_rounded,
+
           id: Uuid().v4(),
           createdAt: DateTime.now(),
           isActive: true,
+          type: ModuleType.laundry,
         ),
       ),
       KpiCard(
         item: ModuleItem(
           name: 'Revenus',
+          /*
           value: service.formatGnf(stats.totalRevenue),
+                    icon: Icons.payments_rounded,
+                    */
           description: 'Total commandes payées',
-          icon: Icons.payments_rounded,
+
           id: Uuid().v4(),
           createdAt: DateTime.now(),
           isActive: true,
+          type: ModuleType.laundry,
         ),
       ),
     ],
@@ -176,7 +193,6 @@ class MoveGuiOverviewPage extends StatelessWidget {
   final DashboardModelData stats;
   final DashboardService service;
   final VoidCallback? onShowCreateMenu;
-
 
   @override
   Widget build(BuildContext context) {
@@ -256,53 +272,69 @@ class _Dashboard extends StatelessWidget {
                 KpiCard(
                   item: ModuleItem(
                     name: 'Commandes',
+                    /*
                     value: '142',
-                    description: '+12% vs. hier',
-                    icon: Icons.receipt_long,
+                             icon: Icons.receipt_long,
                     color: Color(0xFFA3171F),
+                    */
+                    description: '+12% vs. hier',
+
                     //  iconBackground: Color(0xFFFCE8E8),
                     id: '001',
                     createdAt: DateTime.now(),
                     isActive: false,
+                    type: ModuleType.laundry,
                   ),
                 ),
                 KpiCard(
                   item: ModuleItem(
                     name: 'Clients',
-                    value: '98',
+
                     description: '+8% vs. hier',
+                    /*
                     icon: Icons.people_alt_rounded,
                     color: Color(0xFF2196F3),
+                     value: '98',
+                     */
                     //   iconBackground: Color(0xFFE3F2FD),
                     id: '002',
                     createdAt: DateTime.now(),
                     isActive: true,
+                    type: ModuleType.laundry,
                   ),
                 ),
                 KpiCard(
                   item: ModuleItem(
                     name: 'Établissements',
-                    value: '24',
+
                     description: '+2 actifs',
+                    /*
                     icon: Icons.store_rounded,
                     color: Color(0xFF22A447),
+                        value: '24',
+                        */
                     //      iconBackground: Color(0xFFE5F7EA),
                     id: '003',
                     createdAt: DateTime.now(),
                     isActive: true,
+                    type: ModuleType.laundry,
                   ),
                 ),
                 KpiCard(
                   item: ModuleItem(
                     name: 'Revenus',
-                    value: '256 400 GNF',
+
                     description: '+15% vs. hier',
+                    /*
                     icon: Icons.monetization_on_rounded,
                     color: Color(0xFFF28C18),
+                      value: '256 400 GNF',
+                      */
                     //     iconBackground: Color(0xFFFFF2DE),
                     id: '004',
                     createdAt: DateTime.now(),
                     isActive: true,
+                    type: ModuleType.laundry,
                   ),
                 ),
               ],
