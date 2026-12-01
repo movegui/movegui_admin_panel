@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:movegui_admin_panel/consts/app_colors.dart';
 import 'package:movegui_admin_panel/l10n/app_localizations.dart';
 
@@ -7,22 +7,24 @@ class LoadingWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-return  Center(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                SizedBox(
-                  width: 50,
-                  height: 50,
-                //  color: AppColors.backgroundColor,
-                  child: CircularProgressIndicator(strokeWidth: 3, color: AppColors.selectionColor),
-                ),
-                SizedBox(height: 12),
-                Text(AppLocalizations.of(context)!.is_loding_text),
-              ],
+    return Center(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          SizedBox(
+            width: 50,
+            height: 50,
+            //  color: AppColors.backgroundColor,
+            child: CircularProgressIndicator(
+              strokeWidth: 3,
+              color: AppColors.selectionColor,
             ),
-          
-        );
+          ),
+          SizedBox(height: 12),
+          Text(AppLocalizations.of(context)!.is_loding_text),
+        ],
+      ),
+    );
 
     /*
     return Container(

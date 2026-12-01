@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class TextWidget extends StatelessWidget {
   const TextWidget({
@@ -20,10 +20,11 @@ class TextWidget extends StatelessWidget {
       text,
       maxLines: maxLines,
       style: TextStyle(
-          fontSize: textSize,
-          color: color,
-          overflow: TextOverflow.ellipsis,
-          fontWeight: isTitle ? FontWeight.w600 : FontWeight.w400),
+        fontSize: textSize,
+        color: color,
+        overflow: TextOverflow.ellipsis,
+        fontWeight: isTitle ? FontWeight.w600 : FontWeight.w400,
+      ),
     );
   }
 }

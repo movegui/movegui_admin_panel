@@ -24,7 +24,6 @@ abstract class EstablishmentService<
   final EstablishmentMembersService establishmentMembersService;
   final UserService userService;
 
-
   Future<M> addServices(M model, List<S>? services) async {
     for (final service in services!) {
       await FirebaseFirestore.instance

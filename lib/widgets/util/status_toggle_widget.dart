@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:movegui_admin_panel/consts/app_colors.dart';
 import 'package:movegui_admin_panel/l10n/app_localizations.dart';
 
@@ -50,7 +50,10 @@ class StatusToggleWidget extends StatelessWidget {
                       ),
                       SizedBox(height: 2),
                       Text(
-                        activeDescription ?? AppLocalizations.of(context)!.service_active_descrip,
+                        activeDescription ??
+                            AppLocalizations.of(
+                              context,
+                            )!.service_active_descrip,
                         style: TextStyle(color: AppColors.info),
                       ),
                     ],
@@ -61,7 +64,10 @@ class StatusToggleWidget extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                       deactiveDescription ?? AppLocalizations.of(context)!.service_deactive_title,
+                        deactiveDescription ??
+                            AppLocalizations.of(
+                              context,
+                            )!.service_deactive_title,
                         style: TextStyle(color: AppColors.disabled),
                       ),
                       SizedBox(height: 2),
@@ -75,7 +81,7 @@ class StatusToggleWidget extends StatelessWidget {
           Switch(
             value: isActive,
             onChanged: onChanged,
-            activeColor: AppColors.active,
+            activeThumbColor: AppColors.active,
             inactiveThumbColor: AppColors.disabled,
           ),
         ],

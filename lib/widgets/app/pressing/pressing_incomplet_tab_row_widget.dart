@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 import 'package:movegui_admin_panel/consts/route_constants.dart';
 import 'package:movegui_admin_panel/l10n/app_localizations.dart';
@@ -68,8 +68,8 @@ class PressingIncompletTabRowWidget extends StatelessWidget {
                     },
                     buttonItem: WidgetInfo(
                       title: AppLocalizations.of(context)!.btn_configure,
-                      enabled: true, routeName: '',
-                  
+                      enabled: true,
+                      routeName: '',
                     ),
                   ),
                 ),

@@ -43,7 +43,7 @@ class PressingServicesTypeFormService
       pricingType: controller.pricingType ?? PricingType.fixed,
       createdAt: controller.createdAt ?? DateTime.now(),
       isActive: controller.isActive ?? false,
-      servicesCount: controller.servicesCount
+      servicesCount: controller.servicesCount,
     );
   }
 }

@@ -1,5 +1,5 @@
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:movegui_admin_panel/providers/providers.dart';
 import 'package:movegui_admin_panel/services/register_services.dart';
@@ -132,7 +132,8 @@ class MyMenu extends ConsumerWidget {
                       routeName: RouteConstants.FAVORITES_ROUTE,
                     ),
                   ),
-                  *//*
+                  */
+                  /*
                   HoverListTile(
                     icon: Icons.shopping_cart_outlined,
                     item: ButtonInfo(
@@ -207,14 +208,12 @@ class MyMenu extends ConsumerWidget {
                   */
                 ],
               ),
-              
             ),
           ],
         ),
       ),
     );
   }
-
 }
 
 class SocialMenu extends StatelessWidget {

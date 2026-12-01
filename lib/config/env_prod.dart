@@ -6,11 +6,10 @@ class EnvProd extends Env {
 
   @override
   bool get enableLogs => true;
-  
+
   @override
   AppEnv get currentEnv => AppEnv.prod;
-  
+
   @override
   String get port => "5000";
-  
 }

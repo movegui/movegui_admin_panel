@@ -4,8 +4,8 @@ import 'package:movegui_core/models/model.dart';
 
 abstract class ModelService<M extends Model> {
   final ApiService api;
-  ModelService({ required this.fromJson, required this.api});
-   final M Function(Map<String, dynamic> json) fromJson;
+  ModelService({required this.fromJson, required this.api});
+  final M Function(Map<String, dynamic> json) fromJson;
 
   String getCollectionName();
 

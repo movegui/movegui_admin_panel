@@ -1,4 +1,3 @@
-
 import 'package:movegui_core/models/dashboard/dashboard_model_data.dart';
 
 class PressingDetailsModelData extends DashboardModelData {

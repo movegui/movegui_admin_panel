@@ -1,6 +1,6 @@
 import 'dart:io';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:movegui_admin_panel/config/env_dev.dart';
 import 'package:movegui_admin_panel/consts/app_constants.dart';
@@ -133,14 +133,13 @@ class AddContactWidgetState extends State<AddContactWidget> {
                         onBirthDateChanged: (value) {
                           setState(() => user.personForm.birthDate = value!);
                         },
-                        onPickImage: () async{
-                         await pickAnImage(index);
+                        onPickImage: () async {
+                          await pickAnImage(index);
                         },
                         onRemoveImage: () {
                           setState(() {
                             user.personForm.pickedImage = null;
-                            user.personForm.webImage =
-                                null;
+                            user.personForm.webImage = null;
                           });
                         },
                         onAdressTypeChange: (AdressType? selectedValue) {

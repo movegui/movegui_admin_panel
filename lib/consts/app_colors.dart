@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class AppColors {
   /*
@@ -32,17 +32,17 @@ class AppColors {
   static const Color burgundy = Color(0xFF8F191D);
   static const Color selectedColor = Color(0xFFAD3A3F);
 
+  static const Color darkBackground = Color(0xFF171522);
+  static const Color darkPrimary = Color(0xFFA99ACB);
+  static const Color darkCard = Color(0xFF211E2D);
+  static const Color darkOnSurface = Color(0xFFF2EFF8);
+  static const Color darkOnPrimary = Color(0xFF211E2D);
+  static const Color darkError = Color(0xFFEF6B78);
+  static const Color descriptionColor = Color(0xFF645A7D);
 
-static const Color darkBackground = Color(0xFF171522);
-static const Color darkPrimary = Color(0xFFA99ACB);
-static const Color darkCard = Color(0xFF211E2D);
-static const Color darkOnSurface = Color(0xFFF2EFF8);
-static const Color darkOnPrimary = Color(0xFF211E2D);
-static const Color darkError = Color(0xFFEF6B78);
-static const Color descriptionColor =  Color(0xFF645A7D);
-
- // static const burgundy = Color(0xFFA3171F);
+  // static const burgundy = Color(0xFFA3171F);
   static const navy = Color(0xFF14244A);
   static const background = Color(0xFFF5F7FB);
- // static const border = Color(0xFFE4E8F0);
+  // static const border = Color(0xFFE4E8F0);
+  static const violet = Color(0xFF7C3AED);
 }

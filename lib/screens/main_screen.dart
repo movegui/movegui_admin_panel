@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:movegui_admin_panel/exception/app_exception.dart';
 import 'package:movegui_admin_panel/l10n/app_localizations.dart';
@@ -27,20 +27,20 @@ class MainScreenState extends ConsumerState<MainScreen> {
   @override
   void initState() {
     try {
-          userService = getIt<UserService>();
-    WidgetsBinding.instance.addPostFrameCallback((_) async {
-      if (mounted) {
-        if (AppLocalizations.of(context) != null) {
-          final user = await userService.getCurrentUser(context, ref);
-          final autorization = await userService.isAuthorize(user);
-          setState(() {
-            currentUser = user;
-            isAuthorize = autorization;
-          });
+      userService = getIt<UserService>();
+      WidgetsBinding.instance.addPostFrameCallback((_) async {
+        if (mounted) {
+          if (AppLocalizations.of(context) != null) {
+            final user = await userService.getCurrentUser(context, ref);
+            final autorization = await userService.isAuthorize(user);
+            setState(() {
+              currentUser = user;
+              isAuthorize = autorization;
+            });
+          }
         }
-      }
-    });
-    } on NotDataFoundException catch(e){
+      });
+    } on NotDataFoundException catch (e) {
       throw NotDataFoundException(message: e.message);
     }
 
@@ -69,41 +69,3 @@ class MainScreenState extends ConsumerState<MainScreen> {
     );
   }
 }
-
-
-/*
-abstract class MainPage extends StatelessWidget {
-  const MainPage({
-    super.key,
-    required this.addModelWidget,
-    required this.allModelWidget,
-  });
-  final MainPageWidget addModelWidget, allModelWidget;
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      body: Column(
-        children: [
-          Row(
-            children: [
-              CustomButon(
-                text: addModelWidget.buttonItem.title,
-                onTap: () {},
-                icon: Icons.add,
-              ),
-
-              const Spacer(),
-
-              CustomButon(
-                text: allModelWidget.buttonItem.title,
-                onTap: () {},
-                icon: Icons.list_alt,
-              ),
-            ],
-          ),
-        ],
-      ),
-    );
-  }
-}
-*/

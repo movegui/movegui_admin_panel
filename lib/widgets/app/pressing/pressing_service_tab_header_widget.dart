@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:movegui_admin_panel/l10n/app_localizations.dart';
 import 'package:movegui_admin_panel/responsive.dart';
 import 'package:movegui_admin_panel/widgets/util/display_widget_title.dart';
@@ -28,7 +28,8 @@ class PressingServiceTabHeaderWidget extends StatelessWidget {
 
         DisplayWidgetTitle(
           flex: 2,
-          text: '${AppLocalizations.of(context)!.tab_header_price_title} ${currency ?? 'GNF'}',
+          text:
+              '${AppLocalizations.of(context)!.tab_header_price_title} ${currency ?? 'GNF'}',
         ),
 
         DisplayWidgetTitle(

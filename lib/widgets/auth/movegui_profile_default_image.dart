@@ -1,7 +1,6 @@
 import 'dart:io';
 import 'dart:typed_data';
-import 'package:flutter/material.dart';
-
+import 'package:material_ui/material_ui.dart';
 
 class MoveguiProfileDefaultImage extends StatelessWidget {
   final File? pickedImage;
@@ -16,34 +15,32 @@ class MoveguiProfileDefaultImage extends StatelessWidget {
   });
   @override
   Widget build(BuildContext context) {
-    return  Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          CircleAvatar(
-            radius: 50,
-            backgroundImage:
-                webImage != null
-                    ? MemoryImage(webImage!)
-                    : (pickedImage != null
-                        ? FileImage(pickedImage!)
-                        : const AssetImage(
-                              'assets/images/profile/default_avatar.jpg',
-                            )
-                            as ImageProvider),
-          ),
-          Padding(
-            padding: const EdgeInsets.all(8.0),
-            child: GestureDetector(
-              onTap: onPickImage,
-              child: const CircleAvatar(
-                radius: 16,
-            
-                child: Icon(Icons.camera_alt, size: 16, color: Colors.white),
-              ),
+    return Column(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        CircleAvatar(
+          radius: 50,
+          backgroundImage: webImage != null
+              ? MemoryImage(webImage!)
+              : (pickedImage != null
+                    ? FileImage(pickedImage!)
+                    : const AssetImage(
+                            'assets/images/profile/default_avatar.jpg',
+                          )
+                          as ImageProvider),
+        ),
+        Padding(
+          padding: const EdgeInsets.all(8.0),
+          child: GestureDetector(
+            onTap: onPickImage,
+            child: const CircleAvatar(
+              radius: 16,
+
+              child: Icon(Icons.camera_alt, size: 16, color: Colors.white),
             ),
           ),
-        ],
-    
+        ),
+      ],
     );
   }
 }

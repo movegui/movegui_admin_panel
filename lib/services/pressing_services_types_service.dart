@@ -1,4 +1,3 @@
-
 import 'package:movegui_admin_panel/services/types_service.dart';
 import 'package:movegui_core/consts/movegui_collections.dart';
 import 'package:movegui_core/models/laundry/laundry_service_type_model.dart';
@@ -11,5 +10,4 @@ class PressingServicesTypesService
   String getCollectionName() {
     return MoveGuiCollections.COLLECTION_PRESSINGS_SERVICES_TYPES;
   }
-
 }

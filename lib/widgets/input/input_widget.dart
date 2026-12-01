@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:movegui_admin_panel/consts/app_colors.dart';
 import 'package:movegui_admin_panel/responsive.dart';
@@ -108,7 +108,7 @@ class InputWidget extends StatelessWidget {
                         fontWeight: FontWeight.bold,
                         color: color,
                       ),
-      
+
                 errorStyle: TextStyle(
                   color: AppColors.error,
                 ), // change validator color
@@ -141,7 +141,7 @@ class InputWidget extends StatelessWidget {
                   borderRadius: BorderRadius.circular(8),
                 ),
                 suffixIcon: suffixIcon,
-                contentPadding: contentPadding ,
+                contentPadding: contentPadding,
               )
             : InputDecoration(
                 hintText: hintText,

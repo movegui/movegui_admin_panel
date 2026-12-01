@@ -12,7 +12,6 @@ abstract class StoreSubmitHadler<
   T extends ModelService<M>,
   S extends StoreFormController<M>,
   F extends FormService<M, S>
-
 > {
   // <M extends Model, F extends FormController<M>>
   final T service;

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:movegui_admin_panel/consts/app_constants.dart';
 import 'package:movegui_admin_panel/l10n/app_localizations.dart';
 import 'package:movegui_admin_panel/responsive.dart';
@@ -13,7 +13,7 @@ class ModelPicker<M extends TypesModel> extends StatefulWidget {
     super.key,
     required this.selectedModel,
     required this.onSelectedModelChange,
-    required this.models
+    required this.models,
   });
 
   @override
@@ -44,13 +44,13 @@ class ModelPickerState<M extends TypesModel> extends State<ModelPicker<M>> {
     final currentSelection = _selectedService;
     if (currentSelection == null ||
         !allServiceTypes.any((service) => service.id == currentSelection.id)) {
-      _selectedService = allServiceTypes.isNotEmpty ? allServiceTypes.first : null;
+      _selectedService = allServiceTypes.isNotEmpty
+          ? allServiceTypes.first
+          : null;
     }
 
     setState(() {});
   }
-
-
 
   @override
   Widget build(BuildContext context) {
@@ -60,8 +60,8 @@ class ModelPickerState<M extends TypesModel> extends State<ModelPicker<M>> {
     final selectedService = matchingServices.length == 1
         ? matchingServices.single
         : allServiceTypes.isNotEmpty
-            ? allServiceTypes.first
-            : null;
+        ? allServiceTypes.first
+        : null;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -75,7 +75,7 @@ class ModelPickerState<M extends TypesModel> extends State<ModelPicker<M>> {
             prefixIcon: const Icon(Icons.category_outlined),
           ),
 
-          value: selectedService,
+          initialValue: selectedService,
           items: allServiceTypes.map((elem) {
             return DropdownMenuItem(
               value: elem,

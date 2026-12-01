@@ -1,8 +1,5 @@
-
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:movegui_core/models/adress_model.dart';
-
-
 
 class AddressProvider extends ChangeNotifier {
   AdressModel? _address;
@@ -18,5 +15,4 @@ class AddressProvider extends ChangeNotifier {
     _address = null;
     notifyListeners();
   }
-
 }

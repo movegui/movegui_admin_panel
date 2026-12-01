@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 @immutable
 class MoveGuiColors extends ThemeExtension<MoveGuiColors> {
@@ -34,10 +34,7 @@ class MoveGuiColors extends ThemeExtension<MoveGuiColors> {
   }
 
   @override
-  MoveGuiColors lerp(
-    ThemeExtension<MoveGuiColors>? other,
-    double t,
-  ) {
+  MoveGuiColors lerp(ThemeExtension<MoveGuiColors>? other, double t) {
     if (other is! MoveGuiColors) return this;
 
     return MoveGuiColors(
@@ -48,7 +45,6 @@ class MoveGuiColors extends ThemeExtension<MoveGuiColors> {
       delivery: Color.lerp(delivery, other.delivery, t)!,
     );
   }
-
 
   /*
   ThemeData(

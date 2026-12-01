@@ -1,9 +1,8 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:movegui_admin_panel/consts/constants.dart';
 import 'package:movegui_admin_panel/l10n/app_localizations.dart';
 import 'package:movegui_core/consts/movegui_collections.dart';
 import 'package:movegui_core/models/laundry/laundry_service_type_model.dart';
-
 
 import '../services/assets_manager.dart';
 
@@ -43,8 +42,7 @@ class AppConstants {
   static Future<List<LaundryServiceTypeModel>> getPressingServicesTypes(
     BuildContext context, {
     AppLocalizations? localizations,
-  }
-  ) async {
+  }) async {
     final strings = localizations ?? AppLocalizations.of(context)!;
     return [
       LaundryServiceTypeModel(
@@ -787,5 +785,3 @@ class StoreCategoriesConstants extends CategoriesConstants {
     return "Novelle Categorie Ajouter avec succes!";
   }
 }
-
-

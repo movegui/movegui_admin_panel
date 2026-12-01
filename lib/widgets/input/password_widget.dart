@@ -1,8 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:movegui_admin_panel/consts/app_colors.dart';
 import 'package:movegui_admin_panel/consts/validator.dart';
 import 'package:movegui_admin_panel/widgets/input/input_widget.dart';
-
 
 class PasswordWidget extends StatefulWidget {
   final TextEditingController passwordController;
@@ -12,7 +11,7 @@ class PasswordWidget extends StatefulWidget {
   final String? hintText;
   final String? Function(String?)? validator;
   final FocusNode? nextFocusNode;
-      final EdgeInsetsGeometry? contentPadding;
+  final EdgeInsetsGeometry? contentPadding;
 
   const PasswordWidget({
     super.key,
@@ -23,7 +22,7 @@ class PasswordWidget extends StatefulWidget {
     this.hintText = "***********",
     this.validator,
     this.nextFocusNode,
-    this.contentPadding
+    this.contentPadding,
   });
   @override
   State<StatefulWidget> createState() => PasswordWidgetState();
@@ -57,7 +56,7 @@ class PasswordWidgetState extends State<PasswordWidget> {
         icon: Icon(
           widget.obscureText == true ? Icons.visibility : Icons.visibility_off,
         ),
-        
+
         style: Theme.of(context).iconButtonTheme.style!.copyWith(
           backgroundColor: WidgetStateProperty.resolveWith<Color>((states) {
             if (states.contains(WidgetState.hovered)) {

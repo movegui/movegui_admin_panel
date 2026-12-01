@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:movegui_admin_panel/services/register_services.dart';
 import 'package:movegui_admin_panel/services/user_service.dart';
 import 'package:movegui_admin_panel/widgets/app/users/user_display_widget.dart';
@@ -40,16 +40,16 @@ class AllDriverWidgetState extends State<AllDriverWidget> {
         onRegister: (List<UserModel>? addUsers) {
           users.addAll(addUsers ?? []);
         },
-                     onDelete: (int index) {
-                setState(() {
-                  users.removeAt(index);
-                });
-              },
-              onChangeStatus: (int index) {
-                setState(() {
-                  users[index].isActive = !(users[index].isActive ?? true);
-                });
-              },
+        onDelete: (int index) {
+          setState(() {
+            users.removeAt(index);
+          });
+        },
+        onChangeStatus: (int index) {
+          setState(() {
+            users[index].isActive = !(users[index].isActive ?? true);
+          });
+        },
       ),
     );
   }

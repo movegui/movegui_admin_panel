@@ -1,19 +1,20 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:movegui_admin_panel/l10n/app_localizations.dart';
+import 'package:movegui_admin_panel/models/services_types_dashboard_model.dart';
+import 'package:movegui_admin_panel/models/services_types_dashboard_model_data.dart';
 import 'package:movegui_admin_panel/screens/dashboard_screen.dart';
 import 'package:movegui_admin_panel/services/dashboard_service.dart';
 import 'package:movegui_admin_panel/services/form_services/pressing_services_type_form_service.dart';
 import 'package:movegui_admin_panel/services/pressing_services_types_service.dart';
 import 'package:movegui_admin_panel/services/register_services.dart';
 import 'package:movegui_admin_panel/util/pressing_service_type_form_controller.dart';
+import 'package:movegui_admin_panel/viewmodels/module_configuration_item_view_model.dart';
+import 'package:movegui_admin_panel/viewmodels/module_item_view_model.dart';
 import 'package:movegui_admin_panel/widgets/app/pressing/dashboard/model_types_dahsboard_page.dart';
 import 'package:movegui_core/enum/enum_module_type.dart';
 import 'package:movegui_core/models/dashboard/dashboard_model_data.dart';
 import 'package:movegui_core/models/dashboard/module_item.dart';
 import 'package:movegui_core/models/laundry/laundry_service_type_model.dart';
-import 'package:movegui_core/models/module_configuration_item_model.dart';
-import 'package:movegui_core/models/services_types_dashboard_model.dart';
-import 'package:movegui_core/models/services_types_dashboard_model_data.dart';
 import 'package:uuid/uuid.dart';
 
 class PressingServicesTypesScreen extends DashboardScreen {
@@ -210,7 +211,6 @@ class _PressingDashboardLoaderState extends State<_PressingDashboardLoader> {
         .map(
           (type) => ModuleConfigurationItemModel<LaundryServiceTypeModel>(
             item: ModuleItem(
-        
               id: type.id,
               name: type.name,
               createdAt: type.createdAt,
@@ -222,7 +222,7 @@ class _PressingDashboardLoaderState extends State<_PressingDashboardLoader> {
                     value: '${type.servicesCount}',
               icon: type.icon,
               */
-              type: ModuleType.laundry
+              type: ModuleType.laundry,
             ),
             valueLabel: AppLocalizations.of(context)!.store_services_title,
             buttonLabel: '',
@@ -254,58 +254,69 @@ class _PressingDashboardLoaderState extends State<_PressingDashboardLoader> {
         .toList();
   }
 
-  Future<List<ModuleItem<LaundryServiceTypeModel>>> getStaticItems(
+  Future<List<ModuleItemViewModel>> getStaticItems(
     ServicesTypesDashboardModelData dashboardData,
   ) async {
     return [
-      ModuleItem<LaundryServiceTypeModel>(
-        id: Uuid().v4(),
-        name: AppLocalizations.of(
-          context,
-        )!.static_module_item_pressing_services_types_title,
-        createdAt: DateTime.now(),
-        description: AppLocalizations.of(
-          context,
-        )!.static_module_item_pressing_services_types_subtitle,
-        isActive: true,
-        /*
-        color: Colors.blue, 
-            value: '${dashboardData.totalTypes}',
+      ModuleItemViewModel(
+        title: '',
+        enabled: true,
+        routeName: '',
+        model: ModuleItem(
+          id: Uuid().v4(),
+          name: AppLocalizations.of(
+            context,
+          )!.static_module_item_pressing_services_types_title,
+          createdAt: DateTime.now(),
+          description: AppLocalizations.of(
+            context,
+          )!.static_module_item_pressing_services_types_subtitle,
+          isActive: true,
+          type: ModuleType.kpi,
+        ),
+        color: Colors.blue,
+        value: '${dashboardData.totalTypes}',
         icon: Icons.category,
-        */
-        type: ModuleType.laundry,
       ),
-      ModuleItem<LaundryServiceTypeModel>(
-        name: _localizations.static_module_item_pressing_actifs_title,
 
-        description: AppLocalizations.of(
-          context,
-        )!.static_module_item_pressing_services_types_actifs_subtitle,
-        /*
+      ModuleItemViewModel(
+        title: '',
+        enabled: true,
+        routeName: '',
+        model: ModuleItem(
+          name: _localizations.static_module_item_pressing_actifs_title,
+
+          description: AppLocalizations.of(
+            context,
+          )!.static_module_item_pressing_services_types_actifs_subtitle,
+          id: Uuid().v4(),
+          createdAt: DateTime.now(),
+          isActive: true,
+          type: ModuleType.laundry,
+        ),
         icon: Icons.check_circle_rounded,
         color: const Color(0xFF16A34A),
-         value: '${dashboardData.totalActiveTypes}',
-         */
-        id: Uuid().v4(),
-        createdAt: DateTime.now(),
-        isActive: true,
-        type: ModuleType.laundry,
+        value: '${dashboardData.totalActiveTypes}',
       ),
-      ModuleItem<LaundryServiceTypeModel>(
-        name: _localizations.static_module_item_pressing_inactifs_title,
 
-        description: AppLocalizations.of(
-          context,
-        )!.static_module_item_pressing_services_types_inactifs_subtitle,
-        /*
-          value: '${dashboardData.totalInactiveTypes}',
+      ModuleItemViewModel(
+        title: '',
+        enabled: true,
+        routeName: '',
+        model: ModuleItem(
+          name: _localizations.static_module_item_pressing_inactifs_title,
+
+          description: AppLocalizations.of(
+            context,
+          )!.static_module_item_pressing_services_types_inactifs_subtitle,
+          id: Uuid().v4(),
+          createdAt: DateTime.now(),
+          isActive: true,
+          type: ModuleType.laundry,
+        ),
         icon: Icons.cancel_rounded,
         color: const Color(0xFFDC2626),
-        */
-        id: Uuid().v4(),
-        createdAt: DateTime.now(),
-        isActive: true,
-        type: ModuleType.laundry,
+        value: '${dashboardData.totalInactiveTypes}',
       ),
     ];
   }

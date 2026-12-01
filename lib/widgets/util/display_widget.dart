@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:movegui_admin_panel/responsive.dart';
 
 class DisplayWidget extends StatelessWidget {
@@ -6,7 +6,6 @@ class DisplayWidget extends StatelessWidget {
   final TextAlign? textAlign;
   final double? fontSize;
   final FontWeight? fontWeight;
-
 
   const DisplayWidget({
     super.key,

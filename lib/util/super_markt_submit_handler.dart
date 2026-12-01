@@ -1,5 +1,3 @@
-
-
 /*
 class SuperMarktSubmitHandler extends StoreSubmitHadler<SuperMarktModel, SuperMarktsService>{
   final CategoriesModel categoriesModel;

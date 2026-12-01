@@ -5,11 +5,8 @@ import 'package:movegui_core/models/patisserie_model.dart';
 class PatisseriesService extends ModelService<PatisserieModel> {
   PatisseriesService({required super.api, required super.fromJson});
 
-
-
   @override
   String getCollectionName() {
     return MoveGuiCollections.COLLECTION_PASTRIES;
   }
-
 }

@@ -1,5 +1,5 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:movegui_admin_panel/services/dashboard_service.dart';
 import 'package:movegui_admin_panel/services/register_services.dart';
 import 'package:movegui_admin_panel/widgets/app/dashboard/dashboard_page.dart';
@@ -8,7 +8,8 @@ import 'package:movegui_admin_panel/widgets/web/main_page.dart';
 import 'package:movegui_core/models/dashboard/dashboard_model_data.dart';
 
 class DashboardScreen extends StatefulWidget {
-  final Widget Function(DashboardModelData models, DashboardService service)? pageBuilder;
+  final Widget Function(DashboardModelData models, DashboardService service)?
+  pageBuilder;
 
   const DashboardScreen({super.key, this.pageBuilder});
 
@@ -45,7 +46,8 @@ class DashboardScreenState extends State<DashboardScreen> {
           final stats = snapshot.data ?? DashboardModelData.empty();
           return MainPage(
             sideWidget: DashBoardSideMenu(),
-            mainWidget: widget.pageBuilder?.call(stats, service) ??
+            mainWidget:
+                widget.pageBuilder?.call(stats, service) ??
                 DashboardPage(stats: stats, service: service),
           );
         },

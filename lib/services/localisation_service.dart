@@ -10,7 +10,6 @@ import 'package:movegui_admin_panel/services/api_service.dart';
 import 'package:movegui_core/models/adress_model.dart';
 import 'package:movegui_core/models/geo_cordinates_model.dart';
 
-
 import 'package:uuid/uuid.dart';
 
 class LocalisationService {
@@ -47,33 +46,24 @@ class LocalisationService {
     }
 
     if (MyPlatform.getCurrentPlatform() == PlatformEnum.sdk &&
-        Platform.isAndroid) {
+        (Platform.isAndroid || Platform.isIOS)) {
       return Geolocator.getCurrentPosition(
-        desiredAccuracy: LocationAccuracy.high,
-        forceAndroidLocationManager: false,
-      );
-    }
-
-    if (MyPlatform.getCurrentPlatform() == PlatformEnum.sdk &&
-        Platform.isIOS) {
-
-          return Geolocator.getCurrentPosition(
-        desiredAccuracy: LocationAccuracy.high,
-        forceAndroidLocationManager: false,
+        locationSettings: const LocationSettings(
+          accuracy: LocationAccuracy.high,
+        ),
       );
     }
 
     return Geolocator.getCurrentPosition(
-   //   locationSettings: const LocationSettings(accuracy: LocationAccuracy.high),
+      //   locationSettings: const LocationSettings(accuracy: LocationAccuracy.high),
     );
   }
 
   Future<AdressModel?> getAddressFromPosition(
     double? latitude,
     double? longitude,
-    AdressModel? currentAdress
+    AdressModel? currentAdress,
   ) async {
-
     try {
       if (latitude == null || longitude == null) {
         return null;
@@ -87,7 +77,7 @@ class LocalisationService {
       if (kIsWeb) {
         // longitude = -13.648931778824837;
         // latitude = 9.58162511432078;
-        final myplace = getAdressFromGeoCordinates(latitude, longitude);
+        final myplace = await getAdressFromGeoCordinates(latitude, longitude);
         return myplace ?? AdressModel.getDaulftObject();
       }
 
@@ -97,7 +87,7 @@ class LocalisationService {
       );
 
       if (placemarks.isEmpty) {
-        final myplace = getAdressFromGeoCordinates(latitude, longitude);
+        final myplace = await getAdressFromGeoCordinates(latitude, longitude);
         return myplace ?? AdressModel.getDaulftObject();
       }
 
@@ -113,13 +103,12 @@ class LocalisationService {
         adressType: AdressType.other,
         ville: place.administrativeArea,
       );
-
     } catch (e) {
       return null;
     }
   }
 
-  Future<AdressModel?>? getAdressFromGeoCordinates(
+  Future<AdressModel?> getAdressFromGeoCordinates(
     double latitude,
     double longitude,
   ) async {
@@ -155,31 +144,25 @@ class LocalisationService {
     return null;
   }
 
+  double calculateDistance(double lat1, double lon1, double lat2, double lon2) {
+    const double earthRadius = 6371; // km
 
-double calculateDistance(
-  double lat1,
-  double lon1,
-  double lat2,
-  double lon2,
-) {
-  const double earthRadius = 6371; // km
+    double dLat = _degToRad(lat2 - lat1);
+    double dLon = _degToRad(lon2 - lon1);
 
-  double dLat = _degToRad(lat2 - lat1);
-  double dLon = _degToRad(lon2 - lon1);
+    double a =
+        sin(dLat / 2) * sin(dLat / 2) +
+        cos(_degToRad(lat1)) *
+            cos(_degToRad(lat2)) *
+            sin(dLon / 2) *
+            sin(dLon / 2);
 
-  double a =
-      sin(dLat / 2) * sin(dLat / 2) +
-      cos(_degToRad(lat1)) *
-          cos(_degToRad(lat2)) *
-          sin(dLon / 2) *
-          sin(dLon / 2);
+    double c = 2 * atan2(sqrt(a), sqrt(1 - a));
 
-  double c = 2 * atan2(sqrt(a), sqrt(1 - a));
+    return earthRadius * c;
+  }
 
-  return earthRadius * c;
-}
-
-double _degToRad(double degree) {
-  return degree * pi / 180;
-}
+  double _degToRad(double degree) {
+    return degree * pi / 180;
+  }
 }

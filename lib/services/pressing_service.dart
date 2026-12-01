@@ -1,4 +1,3 @@
-
 import 'package:movegui_admin_panel/services/establishment_service.dart';
 import 'package:movegui_admin_panel/services/interfaces/i_pressing_services.dart';
 import 'package:movegui_core/consts/movegui_collections.dart';

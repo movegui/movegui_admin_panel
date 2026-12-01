@@ -1,5 +1,5 @@
 import 'package:another_flushbar/flushbar.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:movegui_admin_panel/consts/app_colors.dart';
 import 'package:movegui_admin_panel/consts/app_constants.dart';
@@ -241,11 +241,13 @@ class DisplayAdressesWidgetState extends ConsumerState<DisplayAdressesWidget> {
 
           actions: [
             BtnRegisterCancelWidget(
-              actionFCT: ( item) async {
+              actionFCT: (item) async {
                 widget.onChange.call(true, _defaultAddressId);
                 Navigator.pop(context);
               },
-              cancelFCT: (item) async {await _cancelFct(dialogContext, item);} ,
+              cancelFCT: (item) async {
+                await _cancelFct(dialogContext, item);
+              },
             ),
           ],
         );
@@ -382,7 +384,7 @@ class DisplayAdressesWidgetState extends ConsumerState<DisplayAdressesWidget> {
             Expanded(
               child: formControllers.length < AppConstants.MAX_ADRESSES
                   ? ButtonWidget(
-                      onPressed: ( item) async {
+                      onPressed: (item) async {
                         _addAdress(context, item);
                       },
                       buttonItem: WidgetInfo(

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:movegui_admin_panel/consts/validator.dart';
 
 class RepeatPasswordWidget extends StatefulWidget {
@@ -41,10 +41,7 @@ class RepeatPasswordWidgetState extends State<RepeatPasswordWidget> {
           obscureText: obscureText,
           decoration: InputDecoration(
             hintText: "***********",
-            prefixIcon: const Icon(
-              Icons.lock,
-           
-            ),
+            prefixIcon: const Icon(Icons.lock),
             suffixIcon: IconButton(
               onPressed: () {
                 setState(() {
@@ -70,10 +67,7 @@ class RepeatPasswordWidgetState extends State<RepeatPasswordWidget> {
           obscureText: obscureText,
           decoration: InputDecoration(
             hintText: "Repeter Mot de pass",
-            prefixIcon: const Icon(
-              Icons.lock,
-            
-            ),
+            prefixIcon: const Icon(Icons.lock),
             suffixIcon: IconButton(
               onPressed: () {
                 setState(() {

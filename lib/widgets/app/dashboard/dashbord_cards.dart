@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:movegui_admin_panel/widgets/util/section_container_widget.dart';
 
@@ -18,8 +18,7 @@ class DashBordCards extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-
-  return  SectionContainerWidget(
+    return SectionContainerWidget(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -27,7 +26,7 @@ class DashBordCards extends ConsumerWidget {
             children: [
               Icon(
                 icon,
-           //     color: MoveGuiOverviewPage.burgundy,
+                //     color: MoveGuiOverviewPage.burgundy,
                 size: 21,
               ),
               const SizedBox(width: 10),
@@ -40,7 +39,7 @@ class DashBordCards extends ConsumerWidget {
                   ),
                 ),
               ),
-              if (trailing != null) trailing!,
+              ?trailing,
             ],
           ),
           const SizedBox(height: 20),

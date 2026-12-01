@@ -78,7 +78,7 @@ class MoveguiProfileHeaderWidgetState
                   onTap: widget.onPickImage,
                   child: const CircleAvatar(
                     radius: 16,
-                  
+
                     child: Icon(
                       Icons.camera_alt,
                       size: 16,
@@ -115,7 +115,7 @@ class MoveguiProfileHeaderWidgetState
                   },
                   child: const CircleAvatar(
                     radius: 16,
-                  
+
                     child: Icon(
                       Icons.edit_outlined,
                       size: 12,

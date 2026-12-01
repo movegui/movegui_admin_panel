@@ -1,5 +1,3 @@
-
-
 /*
 class SupplierSubmitHandler
     extends StoreSubmitHadler<SupplierModel, SuppliersService> {

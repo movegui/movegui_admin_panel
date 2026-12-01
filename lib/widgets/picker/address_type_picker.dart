@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:movegui_admin_panel/consts/validator.dart';
 import 'package:movegui_admin_panel/l10n/app_localizations.dart';
 import 'package:movegui_admin_panel/responsive.dart';
@@ -55,7 +55,7 @@ class AddressTypePickerState extends State<AddressTypePicker> {
           border: InputBorder.none,
           floatingLabelStyle: labelStyle,
         ),
-        value: _selectedAdressType,
+        initialValue: _selectedAdressType,
         items: [
           DropdownMenuItem(
             value: AdressType.home,

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:movegui_admin_panel/l10n/app_localizations.dart';
 import 'package:movegui_admin_panel/services/register_services.dart';
 import 'package:movegui_admin_panel/services/user_service.dart';
@@ -45,17 +45,17 @@ class AllAdminWidgetState extends State<AllAdminWidget> {
           setState(() {
             users.addAll(addUsers);
           });
-        }, 
-                      onDelete: (int index) {
-                setState(() {
-                  users.removeAt(index);
-                });
-              },
-              onChangeStatus: (int index) {
-                setState(() {
-                  users[index].isActive = !(users[index].isActive ?? true);
-                });
-              },
+        },
+        onDelete: (int index) {
+          setState(() {
+            users.removeAt(index);
+          });
+        },
+        onChangeStatus: (int index) {
+          setState(() {
+            users[index].isActive = !(users[index].isActive ?? true);
+          });
+        },
       ),
     );
   }

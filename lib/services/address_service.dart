@@ -12,7 +12,7 @@ class AddressService {
   final ApiService api;
 
   AddressService({required this.api});
-   final locationService = getIt<LocalisationService>();
+  final locationService = getIt<LocalisationService>();
 
   Future<GeoCordinatesModel?> getCoordinates(String address) async {
     final url =
@@ -63,10 +63,8 @@ class AddressService {
     final place = await locationService.getAddressFromPosition(
       position?.latitude,
       position?.longitude,
-      currentAddress
+      currentAddress,
     );
     return place;
-
   }
-
 }

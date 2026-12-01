@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:movegui_core/models/laundry/laundry_service_type_model.dart';
 import 'package:movegui_core/viewmodels/view_models.dart';
 

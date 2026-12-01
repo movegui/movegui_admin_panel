@@ -1,5 +1,5 @@
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:movegui_admin_panel/consts/app_colors.dart';
@@ -677,7 +677,6 @@ class MoveGuiDrawer extends ConsumerWidget {
       case UserRole.Driver:
         return {};
     }
-  
   }
 
   List<MenuItem> _filterMenus(
@@ -723,6 +722,116 @@ class MoveGuiDrawer extends ConsumerWidget {
       duration: const Duration(milliseconds: 250),
       curve: Curves.easeInOut,
       width: menuState.collapsed ? 82.0 : 367.0,
+
+      child: Material(
+        color: Theme.of(context).primaryColor,
+        borderRadius: BorderRadius.circular(24),
+        clipBehavior: Clip.antiAlias,
+
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            final isCollapsed =
+                menuState.collapsed || constraints.maxWidth < 180;
+
+            return Column(
+              children: [
+                // HEADER
+                Container(
+                  height: 82,
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  child: AppTitleWidget(isCollapse: isCollapsed),
+                ),
+
+                const Divider(color: Color(0xFFAD5559), height: 1),
+
+                const SizedBox(height: WidgetConstants.sepWidget),
+
+                if (!isCollapsed)
+                  MenuSectionTitle(
+                    title: AppLocalizations.of(
+                      context,
+                    )!.menu_principal.toUpperCase(),
+                  ),
+
+                Expanded(
+                  child: ListView(
+                    padding: const EdgeInsets.symmetric(horizontal: 12),
+                    children: menuItems.map((menu) {
+                      return MenuItemWidget(
+                        menuItem: menu,
+                        isCollapsed: isCollapsed,
+                        expandedItems: menuState.expandedItems,
+                        expansionKey: menu.title,
+                        onExpanded: (key, value) {
+                          menuController.setExpanded(key, value);
+                        },
+                        onNavigate: (menuItem) {
+                          final route = menuItem.route;
+
+                          menuController.select(route ?? menuItem.title);
+
+                          if (route != null) {
+                            onNavigate(route);
+                          }
+                        },
+                        selected: menuState.selected,
+                      );
+                    }).toList(),
+                  ),
+                ),
+
+                if (!isCollapsed)
+                  MenuSectionTitle(
+                    title: AppLocalizations.of(context)!.menu_preferency,
+                  ),
+
+                _preferenceItem(
+                  collapsed: isCollapsed,
+                  darkMode: menuState.darkMode,
+                  onChanged: (value) {
+                    menuController.setDarkMode(value);
+                    onThemeChanged?.call(value);
+                  },
+                ),
+
+                const Divider(
+                  color: Color(0xFFAD5559),
+                  height: 24,
+                  indent: 16,
+                  endIndent: 16,
+                ),
+
+                _profile(collapsed: isCollapsed, currentUser: currentUser!),
+
+                const SizedBox(height: 12),
+
+                IconButton(
+                  onPressed: () {
+                    menuController.setCollapsed(!menuState.collapsed);
+                  },
+                  icon: Icon(
+                    menuState.collapsed
+                        ? Icons.keyboard_double_arrow_right
+                        : Icons.keyboard_double_arrow_left,
+                    color: Colors.white,
+                  ),
+                ),
+
+                const SizedBox(height: 12),
+              ],
+            );
+          },
+        ),
+      ),
+    );
+
+    /*
+
+    return AnimatedContainer(
+      duration: const Duration(milliseconds: 250),
+      curve: Curves.easeInOut,
+      width: menuState.collapsed ? 82.0 : 367.0,
+      
       decoration: BoxDecoration(
         color: Theme.of(context).primaryColor,
         borderRadius: BorderRadius.circular(24),
@@ -734,6 +843,7 @@ class MoveGuiDrawer extends ConsumerWidget {
           ),
         ],
       ),
+      
       child: LayoutBuilder(
         builder: (context, constraints) {
           final isCollapsed = menuState.collapsed || constraints.maxWidth < 180;
@@ -821,6 +931,7 @@ class MoveGuiDrawer extends ConsumerWidget {
         },
       ),
     );
+    */
   }
 
   Widget _preferenceItem({
@@ -844,7 +955,7 @@ class MoveGuiDrawer extends ConsumerWidget {
           ? null
           : Switch(
               value: darkMode,
-              activeColor: Colors.white,
+              activeThumbColor: Colors.white,
               activeTrackColor: AppColors.selectedColor,
               onChanged: onChanged,
             ),

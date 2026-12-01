@@ -1,5 +1,5 @@
 import 'package:another_flushbar/flushbar.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:movegui_admin_panel/consts/app_colors.dart';
@@ -79,7 +79,10 @@ class AllPressingPageState extends ConsumerState<AllPressingPage> {
                           child: InkWell(
                             onTap: () {
                               ref
-                                  .read(EstablishmentModelProvider.storeModelProvider)
+                                  .read(
+                                    EstablishmentModelProvider
+                                        .storeModelProvider,
+                                  )
                                   .setStoreId(press.id);
 
                               context.go(
@@ -134,7 +137,7 @@ class AllPressingPageState extends ConsumerState<AllPressingPage> {
     );
   }
 
-/*
+  /*
   Future<void> _deletePressing(
     BuildContext dialogContext,
     LaundryModel pressing,

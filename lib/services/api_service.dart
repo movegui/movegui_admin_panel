@@ -1,4 +1,3 @@
-
 import 'package:dio/dio.dart';
 import 'package:movegui_admin_panel/config/env.dart';
 
@@ -8,11 +7,6 @@ class ApiService {
   late final Dio dio;
 
   ApiService(this.env) {
-    dio = Dio(
-      BaseOptions(
-        baseUrl: env.baseUrl,
-      ),
-    );
-
+    dio = Dio(BaseOptions(baseUrl: env.baseUrl));
   }
 }

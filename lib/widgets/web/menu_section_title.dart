@@ -1,7 +1,12 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
-class MenuSectionTitle extends StatelessWidget{
-  const MenuSectionTitle({super.key, required this.title, this.fontsize, this.color});
+class MenuSectionTitle extends StatelessWidget {
+  const MenuSectionTitle({
+    super.key,
+    required this.title,
+    this.fontsize,
+    this.color,
+  });
   final String title;
   final double? fontsize;
   final Color? color;
@@ -24,5 +29,4 @@ class MenuSectionTitle extends StatelessWidget{
       ),
     );
   }
-  
 }

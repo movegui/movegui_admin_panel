@@ -1,6 +1,5 @@
 import 'package:firebase_core/firebase_core.dart';
-import 'package:firebase_ui_auth/firebase_ui_auth.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:get_it/get_it.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:movegui_admin_panel/config/env.dart';
@@ -16,21 +15,22 @@ void main() async {
   await Hive.openBox<UserModel>('user_box');
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   final env = EnvTest();
+  /*
   FirebaseUIAuth.configureProviders([
     EmailAuthProvider(),
 
     // ... other providers
   ]);
- // initServices();
-    await FirebaseConfig.init(env);
+  */
+  // initServices();
+  await FirebaseConfig.init(env);
 
-  runApp( MyApp(env: env,));
+  runApp(MyApp(env: env));
 }
 
 class MyApp extends StatefulWidget {
-
-final Env env;
-  const MyApp({super.key, required this.env , });
+  final Env env;
+  const MyApp({super.key, required this.env});
 
   @override
   State<MyApp> createState() => _MyAppState();
@@ -52,7 +52,7 @@ class _MyAppState extends State<MyApp> {
     super.initState();
   }
 
- // final Future<FirebaseApp> _initialization = Firebase.initializeApp();
+  // final Future<FirebaseApp> _initialization = Firebase.initializeApp();
 
   @override
   Widget build(BuildContext context) {

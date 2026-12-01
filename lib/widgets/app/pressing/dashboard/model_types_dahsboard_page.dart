@@ -1,5 +1,5 @@
 import 'package:another_flushbar/flushbar.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 import 'package:movegui_admin_panel/config/env_dev.dart';
 import 'package:movegui_admin_panel/consts/app_colors.dart';
@@ -13,6 +13,8 @@ import 'package:movegui_admin_panel/services/my_app_functions.dart';
 import 'package:movegui_admin_panel/services/register_services.dart';
 import 'package:movegui_admin_panel/services/seed_service.dart';
 import 'package:movegui_admin_panel/util/pressing_service_type_form_controller.dart';
+import 'package:movegui_admin_panel/viewmodels/module_configuration_item_view_model.dart';
+import 'package:movegui_admin_panel/viewmodels/module_item_view_model.dart';
 import 'package:movegui_admin_panel/widgets/app/dashboard/dashboard_header.dart';
 import 'package:movegui_admin_panel/widgets/app/dashboard/dashboard_page.dart';
 import 'package:movegui_admin_panel/widgets/app/module_configuration_widget.dart';
@@ -23,9 +25,7 @@ import 'package:movegui_admin_panel/widgets/util/button_widget.dart';
 import 'package:movegui_admin_panel/widgets/util/form_card_widget.dart';
 import 'package:movegui_admin_panel/widgets/util/search_filter_row.dart';
 import 'package:movegui_core/models/dashboard/dashboard_model_data.dart';
-import 'package:movegui_core/models/dashboard/module_item.dart';
 import 'package:movegui_core/models/laundry/laundry_service_type_model.dart';
-import 'package:movegui_core/models/module_configuration_item_model.dart';
 import 'package:movegui_core/models/types_model.dart';
 import 'package:movegui_core/models/widget_info.dart';
 
@@ -45,7 +45,7 @@ class ModelTypesDahsboardPage<M extends TypesModel> extends DashboardPage {
     required this.onChangeStatus,
     required this.onRegister,
   });
-  final List<ModuleItem> staticsItems;
+  final List<ModuleItemViewModel> staticsItems;
   final List<ModuleConfigurationItemModel<M>> modules;
   final List<M> types;
   final M selectedType;
@@ -224,7 +224,7 @@ class TypesConfigurationPage<M extends TypesModel> extends StatelessWidget {
   });
 
   final List<LaundryServiceTypeModel>? selectedTypes;
-  final List<ModuleItem> staticsItems;
+  final List<ModuleItemViewModel> staticsItems;
   final List<ModuleConfigurationItemModel<M>> modules;
   final List<M> types;
   final DashboardModelData stats;
@@ -268,7 +268,7 @@ class TypesConfigurationPage<M extends TypesModel> extends StatelessWidget {
     );
   }
 
-  Widget _buildStatisticsSection(List<ModuleItem> items) {
+  Widget _buildStatisticsSection(List<ModuleItemViewModel> items) {
     return LayoutBuilder(
       builder: (context, constraints) {
         const spacing = 12.0;

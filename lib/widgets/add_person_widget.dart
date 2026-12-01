@@ -1,5 +1,4 @@
-
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:movegui_admin_panel/consts/widget_constants.dart';
 import 'package:movegui_admin_panel/l10n/app_localizations.dart';
 import 'package:movegui_admin_panel/responsive.dart';
@@ -79,7 +78,7 @@ class AddPersonWidget extends StatelessWidget {
       onPickImage: onPickImage,
       onRemoveImage: onRemoveImage,
     );
-    
+
     final validatedImagePicker = FormField<bool>(
       validator: (_) {
         return personForm.hasImage ? null : 'Veuillez choisir une image.';

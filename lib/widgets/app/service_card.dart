@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:movegui_admin_panel/consts/app_colors.dart';
 
 class ServiceCard extends StatelessWidget {
@@ -12,7 +12,7 @@ class ServiceCard extends StatelessWidget {
     super.key,
     required this.title,
     required this.icon,
-     this.count,
+    this.count,
     required this.color,
     this.subtitleText,
     required this.onPress,
@@ -53,7 +53,7 @@ class ServiceCard extends StatelessWidget {
       ),
     );
   }
-/*
+  /*
   Widget _addServiceCard() {
     return SizedBox(
       width: 220,

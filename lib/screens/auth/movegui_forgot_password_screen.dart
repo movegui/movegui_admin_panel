@@ -1,17 +1,16 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:movegui_admin_panel/consts/widget_constants.dart';
 import 'package:movegui_admin_panel/responsive.dart';
 import 'package:movegui_admin_panel/widgets/app/app_image.dart';
 import 'package:movegui_admin_panel/widgets/app/separator_widget.dart';
 import 'package:movegui_admin_panel/widgets/auth/login_forget_password_page.dart';
 
-
 class MoveguiForgotPasswordScreen extends StatefulWidget {
-
-  const MoveguiForgotPasswordScreen({super.key,});
+  const MoveguiForgotPasswordScreen({super.key});
 
   @override
-  State<MoveguiForgotPasswordScreen> createState() => _ForgotPasswordScreenState();
+  State<MoveguiForgotPasswordScreen> createState() =>
+      _ForgotPasswordScreenState();
 }
 
 class _ForgotPasswordScreenState extends State<MoveguiForgotPasswordScreen> {
@@ -23,7 +22,6 @@ class _ForgotPasswordScreenState extends State<MoveguiForgotPasswordScreen> {
     super.initState();
   }
 
-
   @override
   void dispose() {
     if (mounted) {
@@ -32,13 +30,12 @@ class _ForgotPasswordScreenState extends State<MoveguiForgotPasswordScreen> {
     super.dispose();
   }
 
-
-    @override
+  @override
   Widget build(BuildContext context) {
-    return  Scaffold(
-   //   appBar: AdminPanelAppBar(title: AppLocalizations.of(context)!.forget_password_title),
-        body: Responsive.isDesktop(context) ? buildDeskop() : buildMobil(),
-        resizeToAvoidBottomInset: true,
+    return Scaffold(
+      //   appBar: AdminPanelAppBar(title: AppLocalizations.of(context)!.forget_password_title),
+      body: Responsive.isDesktop(context) ? buildDeskop() : buildMobil(),
+      resizeToAvoidBottomInset: true,
     );
   }
 
@@ -51,10 +48,9 @@ class _ForgotPasswordScreenState extends State<MoveguiForgotPasswordScreen> {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              AppImage(heightScale: 0.20,),
-              SeparatorWidget(height: WidgetConstants.sepWidgetHeight,),
+              AppImage(heightScale: 0.20),
+              SeparatorWidget(height: WidgetConstants.sepWidgetHeight),
               LoginForgetPasswordPage(),
-           
             ],
           ),
         ),
@@ -77,9 +73,7 @@ class _ForgotPasswordScreenState extends State<MoveguiForgotPasswordScreen> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           crossAxisAlignment: CrossAxisAlignment.center,
-          children: [
-
-          ],
+          children: [],
         ),
       ),
     );

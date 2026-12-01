@@ -1,12 +1,12 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:movegui_admin_panel/consts/widget_constants.dart';
 import 'package:movegui_admin_panel/l10n/app_localizations.dart';
 import 'package:movegui_admin_panel/responsive.dart';
+import 'package:movegui_admin_panel/viewmodels/module_configuration_item_view_model.dart';
 import 'package:movegui_admin_panel/widgets/app/module_configuration_card.dart';
 import 'package:movegui_admin_panel/widgets/section_header_widget.dart';
 import 'package:movegui_admin_panel/widgets/util/action_tab_widget.dart';
 import 'package:movegui_core/models/model.dart';
-import 'package:movegui_core/models/module_configuration_item_model.dart';
 
 class ModuleConfigurationWidget<M extends Model> extends StatelessWidget {
   const ModuleConfigurationWidget({

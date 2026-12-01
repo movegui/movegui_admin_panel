@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:movegui_admin_panel/widgets/app/dashboard/dashbord_cards.dart';
 import 'package:movegui_admin_panel/widgets/app/dashboard/panel/empty_panel.dart';
 import 'package:movegui_admin_panel/widgets/app/dashboard/panel/panel_item_name.dart';

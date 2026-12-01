@@ -41,7 +41,7 @@ class PressingTabHeaderWidget extends StatelessWidget {
           //      textAlign: TextAlign.end,
         ),
 
-         DisplayWidgetTitle(
+        DisplayWidgetTitle(
           flex: 2,
           text: AppLocalizations.of(context)!.tab_header_status_title,
           //      textAlign: TextAlign.end,

@@ -1,5 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:movegui_admin_panel/consts/app_colors.dart';
 import 'package:movegui_admin_panel/l10n/app_localizations.dart';
+import 'package:movegui_admin_panel/viewmodels/module_item_view_model.dart';
 import 'package:movegui_admin_panel/widgets/app/dashboard/dashbord_cards.dart';
 import 'package:movegui_admin_panel/widgets/app/dashboard/panel/empty_panel.dart';
 import 'package:movegui_admin_panel/widgets/app/dashboard/panel/panel_item_widget.dart';
@@ -9,7 +11,7 @@ import 'package:movegui_core/models/dashboard/module_item.dart';
 
 class OrderStatusPanel extends StatelessWidget {
   final DashboardModelData stats;
-  final List<ModuleItem>? items;
+  final List<ModuleItemViewModel>? items;
 
   const OrderStatusPanel({super.key, required this.stats, this.items});
 
@@ -18,70 +20,90 @@ class OrderStatusPanel extends StatelessWidget {
     final statusItems =
         items ??
         [
-          ModuleItem(
-            name: AppLocalizations.of(context)!.dashbord_orders_pending,
-            /*
+          ModuleItemViewModel(
+            title: '',
+            enabled: true,
+            routeName: '',
+            model: ModuleItem(
+              name: AppLocalizations.of(context)!.dashbord_orders_pending,
+
+              id: '001',
+              createdAt: DateTime.now(),
+              description: '',
+              isActive: true,
+              type: ModuleType.laundry,
+            ),
             value: '${stats.pendingOrders}',
             color: AppColors.warning,
             icon: Icons.circle_rounded,
-            */
-            id: '001',
-            createdAt: DateTime.now(),
-            description: '',
-            isActive: true,
-            type: ModuleType.laundry,
           ),
-          ModuleItem(
-            name: AppLocalizations.of(context)!.dashbord_orders_preparing,
-            /*
+
+          ModuleItemViewModel(
+            title: '',
+            enabled: true,
+            routeName: '',
+            model: ModuleItem(
+              name: AppLocalizations.of(context)!.dashbord_orders_preparing,
+              id: '002',
+              createdAt: DateTime.now(),
+              description: '',
+              isActive: true,
+              type: ModuleType.laundry,
+            ),
             value: '${stats.preparingOrders}',
             color: AppColors.info,
             icon: Icons.circle_rounded,
-            */
-            id: '002',
-            createdAt: DateTime.now(),
-            description: '',
-            isActive: true,
-            type: ModuleType.laundry,
           ),
-          ModuleItem(
-            name: AppLocalizations.of(context)!.dashbord_orders_delivering,
-            /*
+
+          ModuleItemViewModel(
+            title: '',
+            enabled: true,
+            routeName: '',
+            model: ModuleItem(
+              name: AppLocalizations.of(context)!.dashbord_orders_delivering,
+              id: '003',
+              createdAt: DateTime.now(),
+              description: '',
+              isActive: true,
+              type: ModuleType.laundry,
+            ),
             value: '${stats.deliveringOrders}',
             color: AppColors.on_delivery,
             icon: Icons.circle_rounded,
-            */
-            id: '003',
-            createdAt: DateTime.now(),
-            description: '',
-            isActive: true,
-            type: ModuleType.laundry,
           ),
-          ModuleItem(
-            name: AppLocalizations.of(context)!.dashbord_orders_completed,
-            /*
+
+          ModuleItemViewModel(
+            title: '',
+            enabled: true,
+            routeName: '',
+            model: ModuleItem(
+              name: AppLocalizations.of(context)!.dashbord_orders_completed,
+              id: '004',
+              createdAt: DateTime.now(),
+              description: '',
+              isActive: true,
+              type: ModuleType.laundry,
+            ),
             value: '${stats.completedOrders}',
             color: AppColors.success,
             icon: Icons.circle_rounded,
-            */
-            id: '004',
-            createdAt: DateTime.now(),
-            description: '',
-            isActive: true,
-            type: ModuleType.laundry,
           ),
-          ModuleItem(
-            name: AppLocalizations.of(context)!.dashbord_orders_cancelled,
-            /*
+
+          ModuleItemViewModel(
+            title: '',
+            enabled: true,
+            routeName: '',
+            model: ModuleItem(
+              name: AppLocalizations.of(context)!.dashbord_orders_cancelled,
+              id: '005',
+              createdAt: DateTime.now(),
+              description: '',
+              isActive: true,
+              type: ModuleType.laundry,
+            ),
             value: '${stats.cancelledOrders}',
             color: AppColors.error,
             icon: Icons.circle_rounded,
-            */
-            id: '005',
-            createdAt: DateTime.now(),
-            description: '',
-            isActive: true,
-            type: ModuleType.laundry,
           ),
         ];
 

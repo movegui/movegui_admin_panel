@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:movegui_admin_panel/responsive.dart';
 import 'package:movegui_admin_panel/widgets/util/action_tab_widget.dart';
 import 'package:movegui_admin_panel/widgets/util/display_widget.dart';

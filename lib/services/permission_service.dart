@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:movegui_admin_panel/providers/auth_provider.dart';
 import 'package:movegui_admin_panel/providers/providers.dart';
@@ -14,9 +14,7 @@ class PermissionService {
     appuserProvider.when(
       data: (user) {
         if (user == null) return false;
-        final currentUser = ref
-            .watch(userProviderState)
-            .user;
+        final currentUser = ref.watch(userProviderState).user;
         if (currentUser == null) return false;
         if (user.uid != currentUser.id) return false;
         if (user.role != currentUser.role.name) return false;
@@ -36,12 +34,11 @@ class PermissionService {
     final appuserProvider = ref.watch(authRoles);
     appuserProvider.when(
       data: (user) {
-        final currentUser = ref
-            .read(userProviderState)
-            .user;
+        final currentUser = ref.read(userProviderState).user;
         if (user!.uid != currentUser!.id) return false;
         if (user.role != currentUser.role.name) return false;
-        if (user.role == currentUser.role.name && user.role != UserRole.Admin.name) {
+        if (user.role == currentUser.role.name &&
+            user.role != UserRole.Admin.name) {
           return false;
         }
         return true;
@@ -57,9 +54,7 @@ class PermissionService {
     appuserProvider.when(
       data: (user) {
         if (user == null) return false;
-        final currentUser = ref
-            .read(userProviderState)
-            .user;
+        final currentUser = ref.read(userProviderState).user;
         if (currentUser == null) return false;
         if (user.uid != currentUser.id) return false;
         if (user.role != currentUser.role.name) return false;
@@ -75,32 +70,27 @@ class PermissionService {
     return false;
   }
 
-bool isAuthorize() {
-  final appUserAsync = ref.read(authRoles);
+  bool isAuthorize() {
+    final appUserAsync = ref.read(authRoles);
 
-  return appUserAsync.when(
-    data: (user) {
-      if (user == null) return false;
+    return appUserAsync.when(
+      data: (user) {
+        if (user == null) return false;
 
-      final currentUser =
-          ref.read(userProviderState).user;
+        final currentUser = ref.read(userProviderState).user;
 
-      if (currentUser == null) return false;
-      if (user.uid != currentUser.id) return false;
-      if (user.role != currentUser.role.name) return false;
+        if (currentUser == null) return false;
+        if (user.uid != currentUser.id) return false;
+        if (user.role != currentUser.role.name) return false;
 
-      const allowedRoles = {
-        'Employe',
-        'Admin',
-        'SuperAdmin',
-      };
+        const allowedRoles = {'Employe', 'Admin', 'SuperAdmin'};
 
-      return allowedRoles.contains(user.role);
-    },
-    loading: () => false,
-    error: (_, __) => false,
-  );
-}
+        return allowedRoles.contains(user.role);
+      },
+      loading: () => false,
+      error: (_, _) => false,
+    );
+  }
 }
 
 final permissionProvider = Provider((ref) {

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:movegui_admin_panel/responsive.dart';
 
 class DisplayWidgetTitle extends StatelessWidget {
@@ -16,7 +16,7 @@ class DisplayWidgetTitle extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-        final textTheme = Theme.of(context).textTheme;
+    final textTheme = Theme.of(context).textTheme;
     final textStyle = Responsive.isDesktop(context)
         ? textTheme.bodyMedium
         : textTheme.bodySmall;
@@ -24,7 +24,10 @@ class DisplayWidgetTitle extends StatelessWidget {
       flex: flex,
       child: Text(
         text ?? '',
-        style: textStyle?.copyWith(fontSize: fontSize, fontWeight: FontWeight.bold,),
+        style: textStyle?.copyWith(
+          fontSize: fontSize,
+          fontWeight: FontWeight.bold,
+        ),
         textAlign: textAlign,
       ),
     );

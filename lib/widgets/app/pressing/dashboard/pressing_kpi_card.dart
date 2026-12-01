@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:movegui_admin_panel/widgets/app/dashboard/kpi_card.dart';
 
 class PressingKpiCard extends KpiCard {
@@ -6,7 +6,6 @@ class PressingKpiCard extends KpiCard {
 
   @override
   Widget build(BuildContext context) {
-
     return Card(
       elevation: 5,
       shadowColor: Colors.black,
@@ -28,7 +27,7 @@ class PressingKpiCard extends KpiCard {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    item.name,
+                    item.model.name,
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                     style: const TextStyle(
@@ -39,7 +38,7 @@ class PressingKpiCard extends KpiCard {
                   ),
                   const SizedBox(height: 5),
                   Text(
-                '', //    item.value,
+                    '', //    item.value,
                     style: const TextStyle(
                       color: Color(0xFF172554),
                       fontSize: 25,
@@ -48,7 +47,7 @@ class PressingKpiCard extends KpiCard {
                   ),
                   const SizedBox(height: 3),
                   Text(
-                    item.description ?? '',
+                    item.model.description ?? '',
                     overflow: TextOverflow.ellipsis,
                     style: const TextStyle(
                       color: Color(0xFF645A7D),

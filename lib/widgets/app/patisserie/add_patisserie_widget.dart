@@ -1,6 +1,4 @@
-
-import 'package:flutter/material.dart';
-
+import 'package:material_ui/material_ui.dart';
 
 class PatisserieAddWidgetPage extends StatefulWidget {
   const PatisserieAddWidgetPage({super.key});
@@ -15,7 +13,6 @@ class PatisserieAddWidgetPageState extends State<PatisserieAddWidgetPage> {
   Widget build(BuildContext context) {
     throw UnimplementedError();
   }
-
 
   /*
 

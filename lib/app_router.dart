@@ -1,5 +1,5 @@
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:movegui_admin_panel/consts/route_constants.dart';
@@ -89,8 +89,9 @@ class AppRouter {
         ),
         GoRoute(
           path: RouteConstants.HOME_ROUTE,
-          builder: (context, state) => //  MoveGuiAdminDashboardPage(),
-             MainScreen(pageScreen: DashboardScreen()),
+          builder:
+              (context, state) => //  MoveGuiAdminDashboardPage(),
+                  MainScreen(pageScreen: DashboardScreen()),
         ),
 
         // 🔐 PROTECTED SHELL
@@ -107,7 +108,7 @@ class AppRouter {
                   title = getTitle(state.matchedLocation, context, ref);
                 }
                 return Scaffold(
-                      appBar: Responsive.isDesktop(context)
+                  appBar: Responsive.isDesktop(context)
                       ? WebAppBar(title: title)
                       : AppAppbar(
                           itemCount: ref.watch(shoppingProviderState).itemCount,
@@ -135,7 +136,7 @@ class AppRouter {
               path: RouteConstants.PRESSING_ADD_ROUTE,
               builder: (context, state) => AddPressingScreen(),
             ),
-                 GoRoute(
+            GoRoute(
               name: 'editPressing',
               path: '${RouteConstants.PRESSING_EDIT_ROUTE}/:id',
               builder: (context, state) {
@@ -147,7 +148,7 @@ class AppRouter {
               path: RouteConstants.PRESSING_ALL_ROUTE,
               builder: (context, state) => AllPressingScreen(),
             ),
-                 GoRoute(
+            GoRoute(
               path: RouteConstants.PRESSING_TYPE_SERVICE_ROUTE,
               builder: (context, state) => PressingServicesTypesScreen(),
             ),

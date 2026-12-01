@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:movegui_admin_panel/l10n/app_localizations.dart';
 import 'package:movegui_admin_panel/widgets/app/dashboard/dashboard_header.dart';
 import 'package:movegui_admin_panel/widgets/app/store/store_open_hours_list_widget.dart';
@@ -56,7 +56,7 @@ class StoreOpenHoursDisplayWidgetState
       return OpenHoursModel(
         day: day,
         isOpen: false,
-        slots: const [
+        slots: [
           OpeningTimeSlot(
             openingTime: TimeOfDay(hour: 9, minute: 0),
             closingTime: TimeOfDay(hour: 17, minute: 30),

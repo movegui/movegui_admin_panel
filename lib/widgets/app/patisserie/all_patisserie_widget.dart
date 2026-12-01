@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:movegui_admin_panel/services/patisseries_service.dart';
 import 'package:movegui_admin_panel/services/register_services.dart';
 import 'package:movegui_core/models/patisserie_model.dart';
@@ -75,9 +75,7 @@ class AllPatisserieWidgetState extends State<AllPatisserieWidget> {
                         children: [
                           Row(
                             children: [
-                              Expanded(
-                                child: Text(patisseries[index].name),
-                              ),
+                              Expanded(child: Text(patisseries[index].name)),
                               Expanded(
                                 child: Text(patisseries[index].address.address),
                               ),
@@ -86,9 +84,7 @@ class AllPatisserieWidgetState extends State<AllPatisserieWidget> {
                                 child: Text(patisseries[index].contact ?? ''),
                               ),
                               */
-                              Expanded(
-                                child: Text(patisseries[index].phone),
-                              ),
+                              Expanded(child: Text(patisseries[index].phone)),
                             ],
                           ),
 

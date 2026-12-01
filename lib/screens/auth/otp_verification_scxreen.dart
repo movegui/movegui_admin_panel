@@ -1,11 +1,11 @@
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:fluttertoast/fluttertoast.dart';
 import 'package:movegui_admin_panel/consts/app_colors.dart';
 import 'package:movegui_admin_panel/consts/route_constants.dart';
 import 'package:movegui_admin_panel/consts/widget_constants.dart';
 import 'package:movegui_admin_panel/l10n/app_localizations.dart';
+import 'package:movegui_admin_panel/methods/messages.dart';
 import 'package:movegui_admin_panel/services/register_services.dart';
 import 'package:movegui_admin_panel/services/user_service.dart';
 import 'package:movegui_admin_panel/widgets/app/auth/validation_button.dart';
@@ -51,6 +51,13 @@ class _OtpVerificationScreenState extends State<OtpVerificationScreen> {
       } else {
         //  await userService.verifyOtp(widget.verificationId, otpCode);
       }
+
+      showSuccessMessage(
+        context,
+        AppLocalizations.of(context)!.success_registration_new_user,
+      );
+
+      /*
       Fluttertoast.showToast(
         msg: AppLocalizations.of(context)!.success_registration_new_user,
         toastLength: Toast.LENGTH_SHORT,
@@ -60,6 +67,7 @@ class _OtpVerificationScreenState extends State<OtpVerificationScreen> {
         textColor: Colors.white,
         fontSize: 16.0,
       );
+      */
       /*
       context.read<LoginModProvider>().setLoginMod(
         AppConstants.LOGIN_PHONE_MODE,
@@ -83,6 +91,13 @@ class _OtpVerificationScreenState extends State<OtpVerificationScreen> {
         );
       }
     } catch (e) {
+      showSuccessMessage(
+        context,
+        AppLocalizations.of(context)!.error_register_with_phone_message,
+        color: Colors.red,
+      );
+
+      /*
       Fluttertoast.showToast(
         msg: AppLocalizations.of(context)!.error_register_with_phone_message,
         toastLength: Toast.LENGTH_SHORT,
@@ -92,6 +107,7 @@ class _OtpVerificationScreenState extends State<OtpVerificationScreen> {
         textColor: Colors.white,
         fontSize: 16.0,
       );
+      */
     }
 
     setState(() => isLoading = false);
@@ -172,7 +188,7 @@ class _OtpVerificationScreenState extends State<OtpVerificationScreen> {
                 const SizedBox(height: 12),
                 TextButton(
                   onPressed: () {
-                 //   userService.registerWithPhone(context, widget.currentUser);
+                    //   userService.registerWithPhone(context, widget.currentUser);
                   },
                   child: Text(AppLocalizations.of(context)!.resend_code),
                 ),

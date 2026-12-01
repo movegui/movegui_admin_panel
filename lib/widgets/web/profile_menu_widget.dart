@@ -1,6 +1,6 @@
 import 'package:another_flushbar/flushbar.dart';
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:movegui_admin_panel/consts/app_colors.dart';
@@ -56,7 +56,7 @@ class ProfileMenuWidget extends ConsumerWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-               (name?.isNotEmpty ?? false) ? name! : 'No Name',
+                (name?.isNotEmpty ?? false) ? name! : 'No Name',
                 style: theme.textTheme.displayMedium!.copyWith(fontSize: 28),
               ),
               if (user?.personModel?.email != null)

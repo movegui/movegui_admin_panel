@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'package:another_flushbar/flushbar.dart';
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:http/http.dart' as http;
 import 'package:movegui_admin_panel/consts/app_colors.dart';
@@ -18,8 +18,6 @@ import 'package:movegui_core/models/person_model.dart';
 import 'package:movegui_core/models/user/user_model.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:uuid/uuid.dart';
-
-
 
 class UserService extends ModelService<UserModel> implements IUserService {
   final auth = FirebaseAuth.instance;
@@ -558,7 +556,7 @@ class UserService extends ModelService<UserModel> implements IUserService {
 
   @override
   Future<void> deleteModel(UserModel model) async {
-      await FirebaseFirestore.instance
+    await FirebaseFirestore.instance
         .collection(getCollectionName())
         .doc(model.id)
         .delete();

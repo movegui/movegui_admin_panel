@@ -1,10 +1,9 @@
 import 'package:another_flushbar/flushbar.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:movegui_admin_panel/consts/app_colors.dart';
 import 'package:movegui_admin_panel/error/message_widget.dart';
 import 'package:movegui_admin_panel/l10n/app_localizations.dart';
 import 'package:movegui_core/models/dashboard/module_item.dart';
-
 
 class PanelItemName extends StatelessWidget {
   final ModuleItem moduleItem;
@@ -23,7 +22,7 @@ class PanelItemName extends StatelessWidget {
         width: 145,
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
-       //   color: moduleItem.color?.withValues(alpha: .07),
+          //   color: moduleItem.color?.withValues(alpha: .07),
           borderRadius: BorderRadius.circular(12),
         ),
         child: Column(

@@ -1,6 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:movegui_admin_panel/l10n/app_localizations.dart';
-
 
 class DefaultAddressWidget extends StatelessWidget {
   const DefaultAddressWidget({super.key});
@@ -13,7 +12,7 @@ class DefaultAddressWidget extends StatelessWidget {
         color: Colors.green.withValues(alpha: 0.15),
         borderRadius: BorderRadius.circular(20),
       ),
-      child:  Row(
+      child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
           Icon(Icons.check_circle, color: Colors.green, size: 16),

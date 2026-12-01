@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:movegui_admin_panel/consts/widget_constants.dart';
 import 'package:movegui_admin_panel/l10n/app_localizations.dart';
 import 'package:movegui_admin_panel/providers/providers.dart';
@@ -62,9 +62,9 @@ class _LoginScreenState extends ConsumerState<LoginScreen> with RouteAware {
     return AppPanelMobile(
       childrens: [
         SeparatorWidget(),
-         AppImage(heightScale: 0.20),
-              SeparatorWidget(),
-              LoginEmailPage(),
+        AppImage(heightScale: 0.20),
+        SeparatorWidget(),
+        LoginEmailPage(),
         /*
         PlatformWidget.isAndroid(context) ||
                 PlatformWidget.isIos(context) ||
@@ -82,16 +82,13 @@ class _LoginScreenState extends ConsumerState<LoginScreen> with RouteAware {
     return AppPanelWeb(
       childrens: [
         SeparatorWidget(height: WidgetConstants.sepWidgetHeight * 1.5),
-        LoginEmailPage()
+        LoginEmailPage(),
       ],
       subtitle: 'Connectez-vous à votre compte',
       title: AppLocalizations.of(context)!.login_title,
     );
   }
 }
-
-
-
 
 /*
 class LoginScreen extends ConsumerWidget {

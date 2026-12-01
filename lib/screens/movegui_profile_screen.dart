@@ -4,9 +4,8 @@ import 'dart:io';
 import 'dart:typed_data';
 import 'package:another_flushbar/flushbar.dart';
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:fluttertoast/fluttertoast.dart';
 import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:movegui_admin_panel/consts/app_colors.dart';
@@ -64,6 +63,21 @@ class MoveguiProfileScreenState extends ConsumerState<MoveguiProfileScreen> {
       await userService.update(updatedUser);
       setState(() {
         currentUser = updatedUser;
+        ScaffoldMessenger.of(context)
+          ..hideCurrentSnackBar()
+          ..showSnackBar(
+            SnackBar(
+              content: Text(
+                AppLocalizations.of(context)!.success_login_message,
+                style: const TextStyle(color: Colors.white, fontSize: 16.0),
+              ),
+              backgroundColor: Colors.green,
+              duration: const Duration(seconds: 1),
+              behavior: SnackBarBehavior.floating,
+            ),
+          );
+
+        /*
         Fluttertoast.showToast(
           msg: AppLocalizations.of(context)!.success_login_message,
           toastLength: Toast.LENGTH_SHORT,
@@ -73,6 +87,7 @@ class MoveguiProfileScreenState extends ConsumerState<MoveguiProfileScreen> {
           textColor: Colors.white,
           fontSize: 16.0,
         );
+        */
         isEditing = false;
       });
     } else {
@@ -150,7 +165,8 @@ class MoveguiProfileScreenState extends ConsumerState<MoveguiProfileScreen> {
             birthDate: currentUser!.personModel!.birthDate,
             addresses: currentUser!.personModel!.addresses,
           ),
-          role: currentUser!.role, isActive: currentUser?.isActive ?? false,
+          role: currentUser!.role,
+          isActive: currentUser?.isActive ?? false,
         );
         if (isNew) {
           await userService.addModel(updatedUser);

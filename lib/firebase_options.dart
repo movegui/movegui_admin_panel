@@ -64,8 +64,10 @@ class DefaultFirebaseOptions {
     messagingSenderId: '56106440521',
     projectId: 'movegui-253e0',
     storageBucket: 'movegui-253e0.firebasestorage.app',
-    androidClientId: '56106440521-bpfu8o0n0ltrpfko17e9gmju0rn79bft.apps.googleusercontent.com',
-    iosClientId: '56106440521-i9o5mnc2ii6k1ourc3h5tkqh4mbdrce6.apps.googleusercontent.com',
+    androidClientId:
+        '56106440521-bpfu8o0n0ltrpfko17e9gmju0rn79bft.apps.googleusercontent.com',
+    iosClientId:
+        '56106440521-i9o5mnc2ii6k1ourc3h5tkqh4mbdrce6.apps.googleusercontent.com',
     iosBundleId: 'com.example.movegui',
   );
 
@@ -75,8 +77,10 @@ class DefaultFirebaseOptions {
     messagingSenderId: '56106440521',
     projectId: 'movegui-253e0',
     storageBucket: 'movegui-253e0.firebasestorage.app',
-    androidClientId: '56106440521-bpfu8o0n0ltrpfko17e9gmju0rn79bft.apps.googleusercontent.com',
-    iosClientId: '56106440521-i9o5mnc2ii6k1ourc3h5tkqh4mbdrce6.apps.googleusercontent.com',
+    androidClientId:
+        '56106440521-bpfu8o0n0ltrpfko17e9gmju0rn79bft.apps.googleusercontent.com',
+    iosClientId:
+        '56106440521-i9o5mnc2ii6k1ourc3h5tkqh4mbdrce6.apps.googleusercontent.com',
     iosBundleId: 'com.example.movegui',
   );
 

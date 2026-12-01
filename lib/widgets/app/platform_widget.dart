@@ -1,7 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class PlatformWidget extends StatelessWidget {
   final Widget android;
@@ -16,11 +16,11 @@ class PlatformWidget extends StatelessWidget {
   });
 
   static bool isAndroid(BuildContext context) {
-     return !kIsWeb && defaultTargetPlatform == TargetPlatform.android;
+    return !kIsWeb && defaultTargetPlatform == TargetPlatform.android;
   }
 
   static bool isIos(BuildContext context) {
-     return !kIsWeb && defaultTargetPlatform == TargetPlatform.iOS;
+    return !kIsWeb && defaultTargetPlatform == TargetPlatform.iOS;
   }
 
   static bool isWeb(BuildContext context) => kIsWeb == true;
@@ -29,11 +29,9 @@ class PlatformWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     if (Platform.isAndroid) {
       return android;
-    }
-    else if (Platform.isIOS) {
+    } else if (Platform.isIOS) {
       return ios;
-    }
-    else {
+    } else {
       return web;
     }
   }

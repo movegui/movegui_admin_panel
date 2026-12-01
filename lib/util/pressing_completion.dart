@@ -1,4 +1,3 @@
-
 import 'package:movegui_core/enum/enum_user_role.dart';
 import 'package:movegui_core/models/laundry/laundry_catalog_item_model.dart';
 import 'package:movegui_core/models/open_hours_model.dart';

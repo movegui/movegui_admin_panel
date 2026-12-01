@@ -6,12 +6,10 @@ class EnvTest extends Env {
 
   @override
   bool get enableLogs => true;
-  
+
   @override
   AppEnv get currentEnv => AppEnv.test;
-  
+
   @override
   String get port => "5000";
-  
-  
 }

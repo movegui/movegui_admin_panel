@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:movegui_admin_panel/consts/validator.dart';
 import 'package:movegui_admin_panel/consts/widget_constants.dart';
 import 'package:movegui_admin_panel/util/pressing_service_type_form_controller.dart';
@@ -10,7 +10,7 @@ import 'package:movegui_admin_panel/widgets/util/status_toggle_widget.dart';
 import 'package:movegui_core/models/laundry/laundry_service_type_model.dart';
 
 class PressingServiceTypeWidget extends StatelessWidget {
-   const PressingServiceTypeWidget({
+  const PressingServiceTypeWidget({
     super.key,
     required this.controller,
     required this.onStatusChange,

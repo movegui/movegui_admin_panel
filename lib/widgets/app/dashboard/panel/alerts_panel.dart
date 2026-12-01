@@ -1,11 +1,11 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:movegui_admin_panel/viewmodels/module_item_view_model.dart';
 import 'package:movegui_admin_panel/widgets/app/dashboard/dashbord_cards.dart';
 import 'package:movegui_admin_panel/widgets/app/dashboard/panel/empty_panel.dart';
 import 'package:movegui_admin_panel/widgets/app/dashboard/panel/panel_item_widget.dart';
-import 'package:movegui_core/models/dashboard/module_item.dart';
 
 class AlertsPanel extends StatelessWidget {
-  final List<ModuleItem> modules;
+  final List<ModuleItemViewModel> modules;
 
   const AlertsPanel({super.key, required this.modules});
 
@@ -30,7 +30,7 @@ class AlertsPanel extends StatelessWidget {
 }
 
 class AlertTile extends StatelessWidget {
-  final ModuleItem moduleItem;
+  final ModuleItemViewModel moduleItem;
   const AlertTile({super.key, required this.moduleItem});
 
   @override
@@ -39,27 +39,26 @@ class AlertTile extends StatelessWidget {
       margin: const EdgeInsets.only(bottom: 12),
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-      //  color: // moduleItem.color!.withValues(alpha: 0.08),
+        color: moduleItem.color!.withValues(alpha: 0.08),
         borderRadius: BorderRadius.circular(16),
-      //  border: Border.all(color: moduleItem.color!.withValues(alpha: 0.2)),
+        border: Border.all(color: moduleItem.color!.withValues(alpha: 0.2)),
       ),
       child: Row(
         children: [
-      //    Icon(moduleItem.icon, color: moduleItem.color),
+          Icon(moduleItem.icon, color: moduleItem.color),
           const SizedBox(width: 12),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  '',
-             //     moduleItem.value,
+                  moduleItem.value ?? '',
                   style: const TextStyle(fontWeight: FontWeight.w800),
                 ),
 
                 const SizedBox(height: 3),
                 Text(
-                  moduleItem.description ?? '',
+                  moduleItem.model.description ?? '',
                   style: const TextStyle(color: Colors.black54),
                 ),
               ],

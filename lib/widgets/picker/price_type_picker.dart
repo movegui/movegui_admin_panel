@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:movegui_admin_panel/l10n/app_localizations.dart';
 import 'package:movegui_admin_panel/responsive.dart';
 import 'package:movegui_core/models/laundry/laundry_service_type_model.dart';
@@ -60,7 +60,7 @@ class _PriceTypePickerState extends State<PriceTypePicker> {
             prefixIcon: const Icon(Icons.category_outlined),
           ),
 
-          value: selectedPricingType,
+          initialValue: selectedPricingType,
           items: allPricingTypes.map((elem) {
             return DropdownMenuItem(
               value: elem,

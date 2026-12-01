@@ -3,7 +3,7 @@ import 'dart:io';
 import 'package:another_flushbar/flushbar.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:modal_progress_hud_nsn/modal_progress_hud_nsn.dart';
@@ -29,6 +29,7 @@ import 'package:movegui_admin_panel/services/seed_service.dart';
 import 'package:movegui_admin_panel/services/user_service.dart';
 import 'package:movegui_admin_panel/util/pressing_form_controller.dart';
 import 'package:movegui_admin_panel/util/pressing_submit_handler.dart';
+import 'package:movegui_admin_panel/viewmodels/module_item_view_model.dart';
 import 'package:movegui_admin_panel/widgets/app/auth/validate_and_cancel_button.dart';
 import 'package:movegui_admin_panel/widgets/app/dashboard/dashboard_header.dart';
 import 'package:movegui_admin_panel/widgets/app/dashboard/panel/order_status_panel.dart';
@@ -594,76 +595,92 @@ class PressingFormPageState extends State<PressingFormPage> {
         SizedBox(
           height: 160,
           child: KpiCard(
-            item: ModuleItem(
-              name: 'Commandes',
-              /*
-              value: stats.totalOrders.toString(),
-                icon: Icons.receipt_long_rounded,
-                */
-              description: '${stats.pendingOrders} en attente',
-
-              id: Uuid().v4(),
-              createdAt: DateTime.now(),
-              isActive: true,
-              type: ModuleType.laundry,
+            item: ModuleItemViewModel(
+              title: '',
+              enabled: true,
+              routeName: '',
+              model: ModuleItem(
+                name: 'commande',
+                description: '${stats.pendingOrders} en attente',
+                id: Uuid().v4(),
+                createdAt: DateTime.now(),
+                isActive: true,
+                type: ModuleType.kpi,
+              ),
+              icon: Icons.receipt_long_rounded,
+              color: Color(0xFFA3171F),
+              value: '${stats.totalOrders}',
             ),
+
             //      color: AppColors.moveGuiRed,
           ),
         ),
         SizedBox(
           height: 160,
           child: KpiCard(
-            item: ModuleItem(
-              name: 'Clients',
-              /*
-              value: stats.totalCustomers.toString(),
-               icon: Icons.people_alt_rounded,
-               */
-              description: 'Utilisateurs clients',
-
-              id: Uuid().v4(),
-              createdAt: DateTime.now(),
-              isActive: true,
-              type: ModuleType.laundry,
+            item: ModuleItemViewModel(
+              title: '',
+              enabled: true,
+              routeName: '',
+              model: ModuleItem(
+                name: 'Clients',
+                description: 'Utilisateurs clients',
+                id: Uuid().v4(),
+                createdAt: DateTime.now(),
+                isActive: true,
+                type: ModuleType.laundry,
+              ),
+              icon: Icons.people_alt_rounded,
+              color: Colors.lightBlue,
+              value: '${stats.totalCustomers}',
             ),
+
             //  color: const Color(0xFF6A1B9A),
           ),
         ),
         SizedBox(
           height: 160,
           child: KpiCard(
-            item: ModuleItem(
-              name: 'Livreurs',
-              /*
-              value: stats.totalDrivers.toString(),
-                 icon: Icons.delivery_dining_rounded,
-                 */
-              description: '${stats.onlineDrivers} connectés',
-
-              id: Uuid().v4(),
-              createdAt: DateTime.now(),
-              isActive: true,
-              type: ModuleType.laundry,
+            item: ModuleItemViewModel(
+              title: '',
+              enabled: true,
+              routeName: '',
+              model: ModuleItem(
+                name: 'Livreurs',
+                description: '${stats.onlineDrivers} connectés',
+                id: Uuid().v4(),
+                createdAt: DateTime.now(),
+                isActive: true,
+                type: ModuleType.laundry,
+              ),
+              icon: Icons.delivery_dining_rounded,
+              color: Color(0xFF0D9488),
+              value: '${stats.totalDrivers}',
             ),
+
             //   color: AppColors.infoBlue,
           ),
         ),
         SizedBox(
           height: 160,
           child: KpiCard(
-            item: ModuleItem(
-              name: 'Revenus',
-              /*
+            item: ModuleItemViewModel(
+              title: '',
+              enabled: true,
+              routeName: '',
+              model: ModuleItem(
+                name: 'Revenus',
+                description: 'Total commandes payées',
+                id: Uuid().v4(),
+                createdAt: DateTime.now(),
+                isActive: true,
+                type: ModuleType.laundry,
+              ),
+              icon: Icons.monetization_on_rounded,
+              color: Color(0xFFF28C18),
               value: service.formatGnf(stats.totalRevenue),
-                icon: Icons.payments_rounded,
-                */
-              description: 'Total commandes payées',
-
-              id: Uuid().v4(),
-              createdAt: DateTime.now(),
-              isActive: true,
-              type: ModuleType.laundry,
             ),
+
             //  color: AppColors.successGreen,
           ),
         ),

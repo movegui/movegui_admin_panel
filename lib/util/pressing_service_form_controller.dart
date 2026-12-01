@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:movegui_admin_panel/util/form_controller.dart';
 import 'package:movegui_admin_panel/util/pressing_service_type_form_controller.dart';
 import 'package:movegui_admin_panel/util/product_form_controller.dart';
@@ -19,17 +19,18 @@ class PressingServiceFormController
   final minPriceFocusNode = FocusNode();
   final maxPrice = TextEditingController();
   final maxPriceFocusNode = FocusNode();
- LaundryServiceTypeModel? serviceType;
+  LaundryServiceTypeModel? serviceType;
   Duration? estimatedDuration;
   final serviceTypeFormController = PressingServiceTypeFormController();
   final articleFormController = ProductFormController<LaundryProductModel>();
   String? id;
   double? basePrice;
   DateTime? createdAt;
-  bool? active ;
+  bool? active;
   String? currency = 'GNF';
   String productId = '';
-  EstablishmentCategory establishmentCategory = EstablishmentCategory.laundry_etablishment;
+  EstablishmentCategory establishmentCategory =
+      EstablishmentCategory.laundry_etablishment;
 
   void dispose() {
     description.dispose();
@@ -58,7 +59,7 @@ class PressingServiceFormController
     maxPrice.text = model.maxPrice.toString();
     serviceTypeFormController.setData(model.serviceType);
     serviceType = model.serviceType;
-  //  articleFormController.setData(model.product);
+    //  articleFormController.setData(model.product);
     processingTime.text = model.estimatedDuration?.inHours.toString() ?? '';
     createdAt = model.createdAt;
     basePrice = model.basePrice;

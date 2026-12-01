@@ -10,11 +10,10 @@ class PressingFormService
     required super.userFormService,
     required super.seedService,
     required super.controllerFactory,
-    required this.servicesFormService
+    required this.servicesFormService,
   });
- 
- final  PressingServicesFormService servicesFormService;
 
+  final PressingServicesFormService servicesFormService;
 
   @override
   LaundryModel getDefaultModel() {
@@ -25,7 +24,7 @@ class PressingFormService
   Future<LaundryModel> generateModel() {
     return seedService.generatePressing();
   }
-  
+
   @override
   Future<LaundryModel> getModel(PressingFormController controller) {
     throw UnimplementedError();

@@ -1,10 +1,10 @@
-
 import 'package:firebase_core/firebase_core.dart';
-import 'package:firebase_ui_auth/firebase_ui_auth.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+
+import 'package:flutter_localizations/flutter_localizations.dart'
+    hide GlobalMaterialLocalizations;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hive_flutter/hive_flutter.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:movegui_admin_panel/app_router.dart';
 import 'package:movegui_admin_panel/config/env.dart';
 import 'package:movegui_admin_panel/config/env_dev.dart';
@@ -26,11 +26,13 @@ void main() async {
   await Hive.openBox<UserModel>('user_box');
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   final env = EnvDev();
+  /*
   FirebaseUIAuth.configureProviders([
     EmailAuthProvider(),
 
     // ... other providers
   ]);
+  */
   initServices(env);
   await FirebaseConfig.init(env);
   // await  createSuperUser();
@@ -88,7 +90,7 @@ class _MoveguiAdminAppState extends ConsumerState<MoveguiAdminApp> {
         AppLocalizations.delegate,
         GlobalMaterialLocalizations.delegate,
         GlobalWidgetsLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
+        //   GlobalCupertinoLocalizations.delegate,
       ],
       locale: Locale('fr'),
       supportedLocales: const [

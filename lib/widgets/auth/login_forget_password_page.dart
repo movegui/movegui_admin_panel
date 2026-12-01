@@ -1,5 +1,4 @@
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:fluttertoast/fluttertoast.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:movegui_admin_panel/consts/route_constants.dart';
 import 'package:movegui_admin_panel/consts/validator.dart';
@@ -13,8 +12,7 @@ import 'package:movegui_admin_panel/widgets/title_text.dart';
 import 'package:movegui_core/models/widget_info.dart';
 
 class LoginForgetPasswordPage extends StatefulWidget {
-
-  const LoginForgetPasswordPage({super.key,});
+  const LoginForgetPasswordPage({super.key});
   @override
   State<StatefulWidget> createState() => LoginForgetPasswordPageState();
 }
@@ -30,7 +28,7 @@ class LoginForgetPasswordPageState extends State<LoginForgetPasswordPage> {
   bool isloading = false;
   FirebaseAuth? auth;
 
-  Future<void> _resetFct( WidgetInfo item) async {
+  Future<void> _resetFct(WidgetInfo item) async {
     final isValid = _formkey.currentState!.validate();
     FocusScope.of(context).unfocus();
 
@@ -42,15 +40,19 @@ class LoginForgetPasswordPageState extends State<LoginForgetPasswordPage> {
 
         await auth?.sendPasswordResetEmail(email: _emailController.text.trim());
 
-        Fluttertoast.showToast(
-          msg: AppLocalizations.of(context)!.success_login_reset_password,
-          toastLength: Toast.LENGTH_SHORT,
-          gravity: ToastGravity.CENTER,
-          timeInSecForIosWeb: 1,
-          backgroundColor: Colors.green,
-          textColor: Colors.white,
-          fontSize: 16.0,
-        );
+        ScaffoldMessenger.of(context)
+          ..hideCurrentSnackBar()
+          ..showSnackBar(
+            SnackBar(
+              content: Text(
+                AppLocalizations.of(context)!.success_login_reset_password,
+                style: const TextStyle(color: Colors.white, fontSize: 16.0),
+              ),
+              backgroundColor: Colors.green,
+              duration: const Duration(seconds: 1),
+              behavior: SnackBarBehavior.floating,
+            ),
+          );
         Navigator.pushNamed(context, item.routeName!);
       } on FirebaseAuthException {
         MyAppFunctions.showErrorOrWarningDialog(
@@ -64,7 +66,6 @@ class LoginForgetPasswordPageState extends State<LoginForgetPasswordPage> {
     }
   }
 
-
   @override
   void initState() {
     _emailController = TextEditingController();
@@ -74,10 +75,9 @@ class LoginForgetPasswordPageState extends State<LoginForgetPasswordPage> {
     } catch (e) {
       MyAppFunctions.showErrorOrWarningDialog(
         context: context,
-        subtitle:
-            AppLocalizations.of(
-              context,
-            )!.error_firebase_initialisation.toString(),
+        subtitle: AppLocalizations.of(
+          context,
+        )!.error_firebase_initialisation.toString(),
         fct: () {},
       );
     }
@@ -103,8 +103,9 @@ class LoginForgetPasswordPageState extends State<LoginForgetPasswordPage> {
                 ),
                 SeparatorWidget(height: WidgetConstants.sepWidgetHeight * 2),
                 SubtitleTextWidget(
-                  label:
-                      AppLocalizations.of(context)!.login_forget_password_txt,
+                  label: AppLocalizations.of(
+                    context,
+                  )!.login_forget_password_txt,
                   fontSize: WidgetConstants.subTitleFontSize,
                 ),
                 SeparatorWidget(height: WidgetConstants.sepWidgetHeight * 2),
@@ -114,8 +115,9 @@ class LoginForgetPasswordPageState extends State<LoginForgetPasswordPage> {
                   textInputAction: TextInputAction.next,
                   keyboardType: TextInputType.emailAddress,
                   decoration: InputDecoration(
-                    hintText:
-                        AppLocalizations.of(context)!.input_hint_adress_email,
+                    hintText: AppLocalizations.of(
+                      context,
+                    )!.input_hint_adress_email,
                     prefixIcon: const Icon(Icons.message_outlined),
                   ),
                   onFieldSubmitted: (value) {

@@ -1,8 +1,9 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 import 'package:movegui_admin_panel/consts/route_constants.dart';
 import 'package:movegui_admin_panel/l10n/app_localizations.dart';
 import 'package:movegui_admin_panel/responsive.dart';
+import 'package:movegui_admin_panel/viewmodels/module_item_view_model.dart';
 import 'package:movegui_admin_panel/widgets/app/pressing/dashboard/pressing_kpi_card.dart';
 import 'package:movegui_admin_panel/widgets/app/store/store_employe_widget.dart';
 import 'package:movegui_admin_panel/widgets/app/store/store_info_widget.dart';
@@ -10,13 +11,12 @@ import 'package:movegui_admin_panel/widgets/app/store/store_order_widget.dart';
 import 'package:movegui_admin_panel/widgets/util/button_widget.dart';
 import 'package:movegui_admin_panel/widgets/util/form_card_widget.dart';
 import 'package:movegui_admin_panel/widgets/util/layout_buider_widget.dart';
-import 'package:movegui_core/models/dashboard/module_item.dart';
 import 'package:movegui_core/models/establishment/establishment_model.dart';
 import 'package:movegui_core/models/user/user_model.dart';
 import 'package:movegui_core/models/widget_info.dart';
 
 class StoreDetailWidget<M extends EstablishmentModel> extends StatelessWidget {
-  final List<ModuleItem> staticsItems;
+  final List<ModuleItemViewModel> staticsItems;
   final M model;
   final List<UserModel> staff;
 
@@ -49,7 +49,7 @@ class StoreDetailWidget<M extends EstablishmentModel> extends StatelessWidget {
     );
   }
 
-  Widget _buildStatisticsSection(List<ModuleItem> items) {
+  Widget _buildStatisticsSection(List<ModuleItemViewModel> items) {
     return LayoutBuilder(
       builder: (context, constraints) {
         const spacing = 12.0;

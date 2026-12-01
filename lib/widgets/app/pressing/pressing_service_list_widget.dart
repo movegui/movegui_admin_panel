@@ -1,5 +1,4 @@
-
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:movegui_admin_panel/config/env_dev.dart';
 import 'package:movegui_admin_panel/consts/widget_constants.dart';
 import 'package:movegui_admin_panel/l10n/app_localizations.dart';
@@ -14,8 +13,8 @@ import 'package:movegui_core/models/laundry/laundry_service_type_model.dart';
 class PressingServiceListWidget extends StatefulWidget {
   final List<PressingServiceFormController> formControllers;
   final ValueChanged<PressingServiceFormController> onFormControllerAdded;
- // final Function(int index, PressingServiceFormController formController,) onFormControllerUpdated;
- final Function(int index, bool status,) onStatusChanged;
+  // final Function(int index, PressingServiceFormController formController,) onFormControllerUpdated;
+  final Function(int index, bool status) onStatusChanged;
   final LaundryServiceTypeModel? selectedServiceType;
   const PressingServiceListWidget({
     super.key,
@@ -50,20 +49,20 @@ class PressingServiceListWidgetState extends State<PressingServiceListWidget> {
       widget.formControllers.add(PressingServiceFormController());
       widget.formControllers.last.serviceType =
           widget.selectedServiceType ??
-              LaundryServiceTypeModel(
-        id: '003',
-        name: AppLocalizations.of(context)!.pressing_service_dry_cleaning,
-        description: AppLocalizations.of(
-          context,
-        )!.pressing_service_dry_cleaning_descrip,
-        pricingType: PricingType.fixed,
-        createdAt: DateTime.now(),
-        isActive: true,
-        /*
+          LaundryServiceTypeModel(
+            id: '003',
+            name: AppLocalizations.of(context)!.pressing_service_dry_cleaning,
+            description: AppLocalizations.of(
+              context,
+            )!.pressing_service_dry_cleaning_descrip,
+            pricingType: PricingType.fixed,
+            createdAt: DateTime.now(),
+            isActive: true,
+            /*
         iconName: 'local_laundry_service',
         colorValue: 'teal',
         */
-      );
+          );
 
       if (serviceDataTest != null) {
         widget.formControllers.last.setData(serviceDataTest);
@@ -104,7 +103,7 @@ class PressingServiceListWidgetState extends State<PressingServiceListWidget> {
   Future<void> onStatusChange(int index, bool? status) async {
     widget.onStatusChanged.call(index, status ?? true);
     setState(() {
-   //   widget.formControllers[index].isActive = status!;
+      //   widget.formControllers[index].isActive = status!;
     });
   }
 

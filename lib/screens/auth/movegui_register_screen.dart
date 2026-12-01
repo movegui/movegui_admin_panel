@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:movegui_admin_panel/consts/widget_constants.dart';
 import 'package:movegui_admin_panel/l10n/app_localizations.dart';
 import 'package:movegui_admin_panel/responsive.dart';
@@ -53,7 +53,7 @@ class _RegisterScreenState extends State<MoveguiRegisterScreen> {
           children: [
             AppImage(heightScale: 0.10),
             SeparatorWidget(),
-            RegisterEmailPage(role: UserRole.Guest,),
+            RegisterEmailPage(role: UserRole.Guest),
           ],
         ),
       ),
@@ -79,19 +79,19 @@ class _RegisterScreenState extends State<MoveguiRegisterScreen> {
             children: [
               Container(
                 width: double.infinity,
-            //    color: AppColors.backgroundColor,
+                //    color: AppColors.backgroundColor,
                 margin: EdgeInsets.only(left: 100, right: 100),
                 child: Padding(
                   padding: const EdgeInsets.only(left: 35, right: 30),
                   child: SubtitleTextWidget(
                     label: AppLocalizations.of(context)!.register_title,
                     fontSize: WidgetConstants.subTitleFontSize * 3,
-              //      color: AppColors.textColor,
+                    //      color: AppColors.textColor,
                   ),
                 ),
               ),
               SeparatorWidget(height: 30),
-              Expanded(child: RegisterEmailPage(role: UserRole.Guest,)),
+              Expanded(child: RegisterEmailPage(role: UserRole.Guest)),
             ],
           ),
         ),

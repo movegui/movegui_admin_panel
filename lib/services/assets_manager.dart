@@ -20,7 +20,7 @@ class AssetsManager {
   static String categoriesImagesPath = "assets/images/categories";
   static String restoImagesPath = "assets/images/resto";
 
-// general images
+  // general images
   static String forgotPassword = "$imagesPath/forgot_password.jpg";
   static String mapRounded = "$imagesPath/rounded_map.png";
   static String warning = "$imagesPath/warning.png";
@@ -69,5 +69,4 @@ class AssetsManager {
   static String category3Image = "$categoriesImagesPath/sandwisch4.jpg";
   static String category4Image = "$categoriesImagesPath/vegan.jpg";
   static String category5Image = "$categoriesImagesPath/bbq.jpg";
-
 }

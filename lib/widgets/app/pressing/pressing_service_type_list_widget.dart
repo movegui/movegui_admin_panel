@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:movegui_admin_panel/config/env_dev.dart';
 import 'package:movegui_admin_panel/consts/widget_constants.dart';
 import 'package:movegui_admin_panel/l10n/app_localizations.dart';
@@ -92,7 +92,7 @@ class PressingServiceTypeListWidgetState
           return Padding(
             padding: const EdgeInsets.only(bottom: 8),
             child: Form(
-         //     key: controller.formKey,
+              //     key: controller.formKey,
               child: Center(
                 key: index == widget.formControllers.length - 1
                     ? _newServiceKey
@@ -100,17 +100,14 @@ class PressingServiceTypeListWidgetState
                 child: PressingServiceTypeWidget(
                   controller: controller,
                   onStatusChange: (bool value) {
-                  //  onStatusChange(index, value);
-                  controller.isActive =  value;
-                  setState(() {
-                    
-                  });
-                  }, onPricingTypeChange: (PricingType? value) { 
+                    //  onStatusChange(index, value);
+                    controller.isActive = value;
+                    setState(() {});
+                  },
+                  onPricingTypeChange: (PricingType? value) {
                     controller.pricingType = value;
-                    setState(() {
-                      
-                    });
-                   },
+                    setState(() {});
+                  },
                 ),
               ),
             ),

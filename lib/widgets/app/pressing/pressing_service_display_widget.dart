@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 import 'package:movegui_admin_panel/config/env_dev.dart';
 import 'package:movegui_admin_panel/consts/app_constants.dart';
@@ -251,7 +251,8 @@ class PressingServiceDisplayWidgetState
       },
       buttonItem: WidgetInfo(
         title: AppLocalizations.of(context)!.btn_cancel_label,
-        enabled: true, routeName: '',
+        enabled: true,
+        routeName: '',
       ),
       icon: Icon(Icons.cancel),
       textStyle: Theme.of(context).textTheme.displayMedium,
@@ -303,7 +304,7 @@ class PressingServiceDisplayWidgetState
       shrinkWrap: true,
       physics: const NeverScrollableScrollPhysics(),
       itemCount: visibleTypes.length,
-      separatorBuilder: (_, __) => const SizedBox(height: 20),
+      separatorBuilder: (_, _) => const SizedBox(height: 20),
       itemBuilder: (context, index) {
         final type = visibleTypes[index];
         final typeServices = _servicesForType(type);

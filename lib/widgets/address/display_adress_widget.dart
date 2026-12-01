@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:movegui_admin_panel/l10n/app_localizations.dart';
 import 'package:movegui_admin_panel/services/form_services/adress_form_service.dart';
 import 'package:movegui_admin_panel/services/register_services.dart';
@@ -6,7 +6,6 @@ import 'package:movegui_admin_panel/util/address_form_controller.dart';
 import 'package:movegui_admin_panel/widgets/address/default_address_widget.dart';
 import 'package:movegui_admin_panel/widgets/address/default_selection_widget.dart';
 import 'package:movegui_core/models/adress_model.dart';
-
 
 class DisplayAdressWidget extends StatefulWidget {
   const DisplayAdressWidget({
@@ -58,7 +57,7 @@ class DisplayAdressWidgetState extends State<DisplayAdressWidget> {
                     widget.formController?.selectedType == AdressType.home
                         ? Icons.home
                         : widget.formController?.selectedType ==
-                            AdressType.office
+                              AdressType.office
                         ? Icons.work
                         : Icons.location_on,
                   ),

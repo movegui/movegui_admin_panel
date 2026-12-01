@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:movegui_admin_panel/consts/app_colors.dart';
 import 'package:movegui_admin_panel/util/form_controller.dart';
 import 'package:movegui_core/models/laundry/laundry_service_type_model.dart';
@@ -16,10 +16,10 @@ class PressingServiceTypeFormController
   DateTime? createdAt = DateTime.now();
   bool? isActive = true;
   String? iconName = 'dry_cleaning';
-   String? colorValue = 'disabled';
-   Color? color = AppColors.disabled;
-   IconData? icon =  Icons.dry_cleaning;
-   int? servicesCount = 0;
+  String? colorValue = 'disabled';
+  Color? color = AppColors.disabled;
+  IconData? icon = Icons.dry_cleaning;
+  int? servicesCount = 0;
 
   void dispose() {
     name.dispose();
@@ -58,9 +58,6 @@ class PressingServiceTypeFormController
     color = model.color;
     */
     servicesCount = model.servicesCount;
-
-
-
   }
 
   @override
@@ -74,10 +71,9 @@ class PressingServiceTypeFormController
       return false;
     }
 
-
     return name.text.isNotEmpty &&
         description.text.isNotEmpty &&
-           pricingType != null &&
+        pricingType != null &&
         createdAt != null &&
         id != null;
   }

@@ -1,27 +1,25 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:movegui_admin_panel/consts/app_colors.dart';
 import 'package:movegui_admin_panel/consts/widget_constants.dart';
 import 'package:movegui_admin_panel/widgets/util/icon_badge_widget.dart';
 import 'package:movegui_admin_panel/widgets/util/section_container_widget.dart';
-import 'package:movegui_core/models/dashboard/module_item.dart';
+import 'package:movegui_admin_panel/viewmodels/module_item_view_model.dart';
 
 class KpiCard extends StatelessWidget {
-  final ModuleItem item;
+  final ModuleItemViewModel item;
   final bool? positive;
 
   const KpiCard({super.key, required this.item, this.positive = true});
 
   @override
   Widget build(BuildContext context) {
-    return
-
-    SectionContainerWidget(
+    return SectionContainerWidget(
       child: Row(
         children: [
           IconBadgeWidget(
-            icon: Icons.abc, //   item.icon,
+            icon: item.icon ?? Icons.abc,
             color:
-              //  item.color ??
+                item.color ??
                 Theme.of(context).primaryColor.withValues(alpha: 0.13),
 
             //   iconColor: item.color,
@@ -35,7 +33,7 @@ class KpiCard extends StatelessWidget {
                 Row(
                   children: [
                     Text(
-                      item.name,
+                      item.title.isEmpty ? item.model.name : item.title,
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                       style: Theme.of(context).textTheme.titleLarge?.copyWith(
@@ -57,7 +55,7 @@ class KpiCard extends StatelessWidget {
                 const SizedBox(height: 5),
 
                 Text(
-                'test', //  item.value,
+                  item.value ?? '',
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: Theme.of(context).textTheme.headlineMedium?.copyWith(
@@ -68,7 +66,7 @@ class KpiCard extends StatelessWidget {
 
                 const SizedBox(height: 4),
                 Text(
-                  item.description ?? '',
+                  item.subtitle ?? '',
                   overflow: TextOverflow.ellipsis,
                   style: Theme.of(context).textTheme.bodySmall?.copyWith(
                     color: positive == true

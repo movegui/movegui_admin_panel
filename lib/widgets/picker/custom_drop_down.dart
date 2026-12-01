@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:movegui_admin_panel/services/model_service.dart';
 import 'package:movegui_core/models/model.dart';
 

@@ -1,5 +1,5 @@
 import 'package:another_flushbar/flushbar.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:movegui_admin_panel/consts/app_colors.dart';
 import 'package:movegui_admin_panel/error/message_widget.dart';
 import 'package:movegui_admin_panel/l10n/app_localizations.dart';
@@ -16,16 +16,14 @@ class ButtonWidget extends StatelessWidget {
     required this.onPressed,
     required this.buttonItem,
     this.icon,
-    this.textStyle 
+    this.textStyle,
   });
 
   @override
   Widget build(BuildContext context) {
     final buttonStyle = Theme.of(context).elevatedButtonTheme.style;
     return ElevatedButton.icon(
-      style:
-      
-       ButtonStyle(
+      style: ButtonStyle(
         padding: WidgetStateProperty.all(const EdgeInsets.all(8.0)),
         shape: WidgetStateProperty.all(
           RoundedRectangleBorder(borderRadius: BorderRadius.circular(12.0)),
@@ -57,7 +55,10 @@ class ButtonWidget extends StatelessWidget {
         }),
       ),
       icon: icon ?? const SizedBox(),
-      label: Text(buttonItem.title , style: Theme.of(context).textTheme.titleMedium ?? textStyle),
+      label: Text(
+        buttonItem.title,
+        style: Theme.of(context).textTheme.titleMedium ?? textStyle,
+      ),
       onPressed: () async {
         if (buttonItem.enabled) {
           await onPressed(buttonItem);

@@ -1,6 +1,4 @@
-
-
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:movegui_admin_panel/widgets/app/dashboard/dashboard_card_stat.dart';
 import 'package:movegui_admin_panel/widgets/app/dashboard/dashboard_header.dart';
 
@@ -17,7 +15,11 @@ class PressingConfigPage extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            DashboardHeader(title: "Pressing Élégance", subtitle: "Gestion complète de votre pressing", onPressed: (item) async {}),
+            DashboardHeader(
+              title: "Pressing Élégance",
+              subtitle: "Gestion complète de votre pressing",
+              onPressed: (item) async {},
+            ),
 
             const SizedBox(height: 24),
 
@@ -123,10 +125,7 @@ class PressingConfigPage extends StatelessWidget {
                     ListTile(
                       leading: CircleAvatar(
                         backgroundColor: Colors.green.shade100,
-                        child: const Icon(
-                          Icons.check,
-                          color: Colors.green,
-                        ),
+                        child: const Icon(Icons.check, color: Colors.green),
                       ),
                       title: const Text("Commande #CMD-458 terminée"),
                       subtitle: const Text("Il y a 10 minutes"),
@@ -158,11 +157,7 @@ class PressingConfigPage extends StatelessWidget {
       ),
     );
   }
-
 }
-
-
-
 
 class _ConfigCard extends StatelessWidget {
   final String title;
@@ -185,7 +180,7 @@ class _ConfigCard extends StatelessWidget {
         child: ListTile(
           contentPadding: const EdgeInsets.all(16),
           leading: CircleAvatar(
-            backgroundColor: color.withValues(alpha:  .15),
+            backgroundColor: color.withValues(alpha: .15),
             child: Icon(icon, color: color),
           ),
           title: Text(title),

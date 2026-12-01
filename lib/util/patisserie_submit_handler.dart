@@ -1,5 +1,3 @@
-
-
 /*
 class PatisserieSubmitHandler extends StoreSubmitHadler<PatisserieModel, PatisseriesService> {
   final CategoriesModel? categoriesModel;

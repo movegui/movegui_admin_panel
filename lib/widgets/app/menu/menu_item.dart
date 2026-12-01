@@ -1,5 +1,4 @@
-import 'package:flutter/material.dart';
-
+import 'package:material_ui/material_ui.dart';
 
 class MenuItem {
   final IconData icon;
@@ -15,24 +14,11 @@ class MenuItem {
     this.onTap,
     required this.enabled,
     this.subMenus,
-    this.route
+    this.route,
   });
 
   bool get hasChildren => subMenus?.isNotEmpty ?? false;
-
 }
-
-
-
-
-
-
-
-
-
-
-
-
 
 /*
 

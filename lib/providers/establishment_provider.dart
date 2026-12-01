@@ -1,9 +1,5 @@
-
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:movegui_core/models/establishment/establishment_model.dart';
- 
-
-
 
 class EstablishmentProvider extends ChangeNotifier {
   EstablishmentModel? _store;
@@ -35,9 +31,8 @@ class EstablishmentProvider extends ChangeNotifier {
     return now.isAfter(openTime) && now.isBefore(closeTime);
   }
 
-    void clearStore() {
+  void clearStore() {
     _store = null;
     notifyListeners();
   }
 }
-

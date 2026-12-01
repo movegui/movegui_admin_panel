@@ -1,13 +1,11 @@
+import 'package:material_ui/material_ui.dart';
 
-import 'package:flutter/material.dart';
-
-class ProductScreen  extends StatelessWidget{
+class ProductScreen extends StatelessWidget {
   const ProductScreen({super.key});
-  
+
   @override
   Widget build(BuildContext context) {
-
-return Text('test');
+    return Text('test');
 
     /*
     return SafeArea(
@@ -35,18 +33,13 @@ return Text('test');
     );
     */
   }
-  
 }
 
 class ProductPage extends StatelessWidget {
-
   const ProductPage({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: Text('In Implementation..............'),
-    );
+    return Scaffold(body: Text('In Implementation..............'));
   }
-  
 }

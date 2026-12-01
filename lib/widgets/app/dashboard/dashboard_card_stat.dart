@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class DashboardStatCard extends StatelessWidget {
   final String title;
@@ -25,7 +25,7 @@ class DashboardStatCard extends StatelessWidget {
           children: [
             CircleAvatar(
               radius: 26,
-              backgroundColor: color.withValues(alpha:  .15),
+              backgroundColor: color.withValues(alpha: .15),
               child: Icon(icon, color: color, size: _iconSize),
             ),
             const SizedBox(width: 12),
@@ -49,7 +49,6 @@ class DashboardStatCard extends StatelessWidget {
     );
   }
 }
-
 
 /*
 

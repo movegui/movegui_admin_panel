@@ -91,7 +91,6 @@ class AddressFormController extends FormController<AdressModel> {
 
   @override
   bool isValid() {
-    
     final currentState = formKey.currentState;
     if (currentState == null) {
       return false;
@@ -100,18 +99,17 @@ class AddressFormController extends FormController<AdressModel> {
     if (!currentState.validate()) {
       return false;
     }
-    
 
     return isDataValid();
   }
 
   bool isDataValid() {
     return address.text.isNotEmpty &&
-      //  latitude.text.isNotEmpty &&
+        //  latitude.text.isNotEmpty &&
         district.text.isNotEmpty &&
-     //   longitude.text.isNotEmpty &&
+        //   longitude.text.isNotEmpty &&
         selectedMunicipality.isNotEmpty &&
-    //    selectedType.id != null &&
+        //    selectedType.id != null &&
         id != null;
   }
 }

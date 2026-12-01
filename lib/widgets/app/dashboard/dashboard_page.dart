@@ -1,5 +1,5 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:movegui_admin_panel/consts/app_colors.dart';
 import 'package:movegui_admin_panel/consts/route_constants.dart';
 import 'package:movegui_admin_panel/consts/widget_constants.dart';
@@ -8,6 +8,7 @@ import 'package:movegui_admin_panel/movegui_colors.dart';
 import 'package:movegui_admin_panel/responsive_grid.dart';
 import 'package:movegui_admin_panel/services/dashboard_service.dart';
 import 'package:movegui_admin_panel/util/menu_tile.dart';
+import 'package:movegui_admin_panel/viewmodels/module_item_view_model.dart';
 import 'package:movegui_admin_panel/widgets/app/dashboard/dashboard_header.dart';
 import 'package:movegui_admin_panel/widgets/app/dashboard/kpi_card.dart';
 import 'package:movegui_admin_panel/widgets/app/dashboard/panel/alerts_panel.dart';
@@ -103,6 +104,7 @@ class DashboardPage extends StatelessWidget {
           ),
 
           const SizedBox(height: 12),
+
           Expanded(
             child: MoveGuiOverviewPage(
               stats: stats,
@@ -120,63 +122,77 @@ Widget itemsWidget(DashboardModelData stats, DashboardService service) {
   return ResponsiveGrid(
     children: [
       KpiCard(
-        item: ModuleItem(
-          name: 'Commandes',
-          /*
-          value: stats.totalOrders.toString(),
-           icon: Icons.receipt_long_rounded,
-           */
-          description: '${stats.pendingOrders} en attente',
+        item: ModuleItemViewModel(
+          title: '',
+          enabled: true,
+          routeName: '',
+          model: ModuleItem(
+            name: ModuleItemViewModel.commande,
+            description: '${stats.pendingOrders} en attente',
+            id: Uuid().v4(),
+            createdAt: DateTime.now(),
+            isActive: true,
+            type: ModuleType.kpi,
+          ),
+          icon: Icons.receipt_long_rounded,
+          color: Colors.indigo,
+          value: '${stats.totalOrders}',
+        ),
+      ),
 
-          id: Uuid().v4(),
-          createdAt: DateTime.now(),
-          isActive: true,
-          type: ModuleType.laundry,
+      KpiCard(
+        item: ModuleItemViewModel(
+          title: '',
+          enabled: true,
+          routeName: '',
+          model: ModuleItem(
+            name: 'Clients',
+            description: 'Utilisateurs clients',
+            id: Uuid().v4(),
+            createdAt: DateTime.now(),
+            isActive: true,
+            type: ModuleType.kpi,
+          ),
+          icon: Icons.people_alt_rounded,
+          color: null,
+          value: '${stats.totalCustomers}',
         ),
       ),
       KpiCard(
-        item: ModuleItem(
-          name: 'Clients',
-          /*
-          value: stats.totalCustomers.toString(),
-                 icon: Icons.people_alt_rounded,
-                 */
-          description: 'Utilisateurs clients',
-
-          id: Uuid().v4(),
-          createdAt: DateTime.now(),
-          isActive: true,
-          type: ModuleType.laundry,
+        item: ModuleItemViewModel(
+          title: '',
+          enabled: true,
+          routeName: '',
+          model: ModuleItem(
+            name: 'Livreurs',
+            description: '${stats.onlineDrivers} connectés',
+            id: Uuid().v4(),
+            createdAt: DateTime.now(),
+            isActive: true,
+            type: ModuleType.kpi,
+          ),
+          icon: Icons.delivery_dining_rounded,
+          color: AppColors.violet,
+          value: '${stats.totalDrivers}',
         ),
       ),
-      KpiCard(
-        item: ModuleItem(
-          name: 'Livreurs',
-          /*
-          value: stats.totalDrivers.toString(),
-                    icon: Icons.delivery_dining_rounded,
-                    */
-          description: '${stats.onlineDrivers} connectés',
 
-          id: Uuid().v4(),
-          createdAt: DateTime.now(),
-          isActive: true,
-          type: ModuleType.laundry,
-        ),
-      ),
       KpiCard(
-        item: ModuleItem(
-          name: 'Revenus',
-          /*
+        item: ModuleItemViewModel(
+          title: '',
+          enabled: true,
+          routeName: '',
+          model: ModuleItem(
+            name: 'Revenus',
+            description: 'Total commandes payées',
+            id: Uuid().v4(),
+            createdAt: DateTime.now(),
+            isActive: true,
+            type: ModuleType.laundry,
+          ),
+          icon: Icons.attach_money,
+          color: Color(0xFF059669),
           value: service.formatGnf(stats.totalRevenue),
-                    icon: Icons.payments_rounded,
-                    */
-          description: 'Total commandes payées',
-
-          id: Uuid().v4(),
-          createdAt: DateTime.now(),
-          isActive: true,
-          type: ModuleType.laundry,
         ),
       ),
     ],
@@ -270,71 +286,76 @@ class _Dashboard extends StatelessWidget {
               childAspectRatio: 2.3,
               children: [
                 KpiCard(
-                  item: ModuleItem(
-                    name: 'Commandes',
-                    /*
-                    value: '142',
-                             icon: Icons.receipt_long,
+                  item: ModuleItemViewModel(
+                    title: '',
+                    enabled: true,
+                    routeName: '',
+                    model: ModuleItem(
+                      name: 'Commandes',
+                      description: '+12% vs. hier',
+                      id: '001',
+                      createdAt: DateTime.now(),
+                      isActive: false,
+                      type: ModuleType.kpi,
+                    ),
+                    icon: Icons.receipt_long,
                     color: Color(0xFFA3171F),
-                    */
-                    description: '+12% vs. hier',
-
-                    //  iconBackground: Color(0xFFFCE8E8),
-                    id: '001',
-                    createdAt: DateTime.now(),
-                    isActive: false,
-                    type: ModuleType.laundry,
+                    value: '142',
                   ),
                 ),
                 KpiCard(
-                  item: ModuleItem(
-                    name: 'Clients',
-
-                    description: '+8% vs. hier',
-                    /*
+                  item: ModuleItemViewModel(
+                    title: '',
+                    enabled: true,
+                    routeName: '',
+                    model: ModuleItem(
+                      name: 'Clients',
+                      description: '+8% vs. hier',
+                      id: '002',
+                      createdAt: DateTime.now(),
+                      isActive: true,
+                      type: ModuleType.laundry,
+                    ),
                     icon: Icons.people_alt_rounded,
-                    color: Color(0xFF2196F3),
-                     value: '98',
-                     */
-                    //   iconBackground: Color(0xFFE3F2FD),
-                    id: '002',
-                    createdAt: DateTime.now(),
-                    isActive: true,
-                    type: ModuleType.laundry,
+                    color: Colors.lightBlue,
+                    value: '98',
                   ),
                 ),
-                KpiCard(
-                  item: ModuleItem(
-                    name: 'Établissements',
 
-                    description: '+2 actifs',
-                    /*
+                KpiCard(
+                  item: ModuleItemViewModel(
+                    title: '',
+                    enabled: true,
+                    routeName: '',
+                    model: ModuleItem(
+                      name: 'Établissements',
+                      description: '+2 actifs',
+                      id: '003',
+                      createdAt: DateTime.now(),
+                      isActive: true,
+                      type: ModuleType.laundry,
+                    ),
                     icon: Icons.store_rounded,
                     color: Color(0xFF22A447),
-                        value: '24',
-                        */
-                    //      iconBackground: Color(0xFFE5F7EA),
-                    id: '003',
-                    createdAt: DateTime.now(),
-                    isActive: true,
-                    type: ModuleType.laundry,
+                    value: '24',
                   ),
                 ),
                 KpiCard(
-                  item: ModuleItem(
-                    name: 'Revenus',
-
-                    description: '+15% vs. hier',
-                    /*
+                  item: ModuleItemViewModel(
+                    title: '',
+                    enabled: true,
+                    routeName: '',
+                    model: ModuleItem(
+                      name: 'Revenus',
+                      description: '+15% vs. hier',
+                      id: '004',
+                      createdAt: DateTime.now(),
+                      isActive: true,
+                      type: ModuleType.kpi,
+                    ),
                     icon: Icons.monetization_on_rounded,
                     color: Color(0xFFF28C18),
-                      value: '256 400 GNF',
-                      */
-                    //     iconBackground: Color(0xFFFFF2DE),
-                    id: '004',
-                    createdAt: DateTime.now(),
-                    isActive: true,
-                    type: ModuleType.laundry,
+                    value: '256 400 GNF',
                   ),
                 ),
               ],
@@ -365,8 +386,10 @@ class _Dashboard extends StatelessWidget {
               children: [
                 Expanded(flex: 4, child: OrderEvolutionPanel()),
                 SizedBox(width: 16),
+
                 Expanded(flex: 3, child: OrderStatusPanel(stats: stats)),
                 SizedBox(width: 16),
+
                 Expanded(flex: 3, child: ServicesPanel(stats: stats)),
               ],
             );

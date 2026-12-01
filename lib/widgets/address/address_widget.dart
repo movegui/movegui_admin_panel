@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:movegui_admin_panel/consts/validator.dart';
 import 'package:movegui_admin_panel/consts/widget_constants.dart';
 import 'package:movegui_admin_panel/l10n/app_localizations.dart';
@@ -43,95 +43,92 @@ class AddressWidget extends StatefulWidget {
 }
 
 class AddressWidgetState extends State<AddressWidget> {
-
-
-
   @override
   Widget build(BuildContext context) {
     return Form(
       key: widget.addressForm.formKey,
       child: Column(
         children: [
-        Row(
-          mainAxisAlignment: MainAxisAlignment.start,
-          children: [
-            SizedBox(
-              width: Responsive.isDesktop(context)
-                  ? 150
-                  : MediaQuery.of(context).size.width * 0.3,
-              child: AddressTypePicker(
-                adresseType: widget.addressForm.selectedType,
-                onAdressTypeChange: (type) {
-                  setState(() {
-                    widget.addressForm.selectedType = type!;
-                    widget.onAdressTypeChange.call(type);
-                  });
-                },
+          Row(
+            mainAxisAlignment: MainAxisAlignment.start,
+            children: [
+              SizedBox(
+                width: Responsive.isDesktop(context)
+                    ? 150
+                    : MediaQuery.of(context).size.width * 0.3,
+                child: AddressTypePicker(
+                  adresseType: widget.addressForm.selectedType,
+                  onAdressTypeChange: (type) {
+                    setState(() {
+                      widget.addressForm.selectedType = type!;
+                      widget.onAdressTypeChange.call(type);
+                    });
+                  },
+                ),
               ),
-            ),
-            Expanded(
-              child: InputWidget(
-                controller: widget.addressForm.address,
-                focusNode: widget.addressForm.addressFocusNode,
-                prefixIcon: Icon(Icons.home),
-                hintText: AppLocalizations.of(context)!.input_hint_adress,
-                isFullBorder: widget.isFullBorder,
-                validator: (vaule) {
-                  return MyValidators.textNameValidator(vaule);
-                },
-                onChange: (value) {
-                  widget.onChange.call(value);
-                },
-                inputFormatters: [],
+              Expanded(
+                child: InputWidget(
+                  controller: widget.addressForm.address,
+                  focusNode: widget.addressForm.addressFocusNode,
+                  prefixIcon: Icon(Icons.home),
+                  hintText: AppLocalizations.of(context)!.input_hint_adress,
+                  isFullBorder: widget.isFullBorder,
+                  validator: (vaule) {
+                    return MyValidators.textNameValidator(vaule);
+                  },
+                  onChange: (value) {
+                    widget.onChange.call(value);
+                  },
+                  inputFormatters: [],
+                ),
               ),
-            ),
-          ],
-        ),
-        Row(
-          mainAxisAlignment: MainAxisAlignment.start,
-          children: [
-            SizedBox(
-              width: Responsive.isDesktop(context)
-                  ? 150
-                  : MediaQuery.of(context).size.width * 0.3,
-              child: CommuneWidgetPicker(
-                commune: widget.addressForm.selectedMunicipality,
-                onCommuneChange: (value) {
-                  widget.addressForm.selectedMunicipality = value!;
-                  widget.onCommuneChange.call(value);
-                },
+            ],
+          ),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.start,
+            children: [
+              SizedBox(
+                width: Responsive.isDesktop(context)
+                    ? 150
+                    : MediaQuery.of(context).size.width * 0.3,
+                child: CommuneWidgetPicker(
+                  commune: widget.addressForm.selectedMunicipality,
+                  onCommuneChange: (value) {
+                    widget.addressForm.selectedMunicipality = value!;
+                    widget.onCommuneChange.call(value);
+                  },
+                ),
               ),
-            ),
-            Expanded(
-              child: InputWidget(
-                controller: widget.addressForm.district,
-                focusNode: widget.addressForm.districtFocus,
-                prefixIcon: Icon(Icons.home),
-                hintText: AppLocalizations.of(context)!.input_hint_quartier,
-                isFullBorder: widget.isFullBorder,
-                validator: (vaule) {
-                  return MyValidators.textNameValidator(vaule);
-                },
-                onChange: (value) {
-                  widget.onChange(value);
-                },
+              Expanded(
+                child: InputWidget(
+                  controller: widget.addressForm.district,
+                  focusNode: widget.addressForm.districtFocus,
+                  prefixIcon: Icon(Icons.home),
+                  hintText: AppLocalizations.of(context)!.input_hint_quartier,
+                  isFullBorder: widget.isFullBorder,
+                  validator: (vaule) {
+                    return MyValidators.textNameValidator(vaule);
+                  },
+                  onChange: (value) {
+                    widget.onChange(value);
+                  },
+                ),
               ),
-            ),
-          ],
-        ),
-        standardAdresseWidget(),
-        widget.addressForm.isValid() && !widget.toEdit!
-            ? Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Expanded(child: updateButtonWidget()),
-                  SizedBox(width: WidgetConstants.sepWidgetHeight),
-                  Expanded(child: removeButtonWidget()),
-                ],
-              )
-            : SizedBox(),
-        SeparatorWidget(height: 6),
-      ],
+            ],
+          ),
+          standardAdresseWidget(),
+          widget.addressForm.isValid() && !widget.toEdit!
+              ? Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Expanded(child: updateButtonWidget()),
+                    SizedBox(width: WidgetConstants.sepWidgetHeight),
+                    Expanded(child: removeButtonWidget()),
+                  ],
+                )
+              : SizedBox(),
+          SeparatorWidget(height: 6),
+        ],
       ),
     );
   }
@@ -139,8 +136,7 @@ class AddressWidgetState extends State<AddressWidget> {
   Widget updateButtonWidget() {
     return ButtonWidget(
       onPressed: (item) async {
-        setState(() {
-        });
+        setState(() {});
         widget.onUpdateAdresse?.call();
       },
       buttonItem: WidgetInfo(
@@ -164,12 +160,10 @@ class AddressWidgetState extends State<AddressWidget> {
         ),
         SizedBox(width: 8),
         Expanded(
-          child: Radio<String>(
-            value: widget.addressForm.id!,
+          child: RadioGroup<String>(
             groupValue: widget.defaultId,
-            onChanged: (value) {
-              widget.onDefaultAdressChange.call(value);
-            },
+            onChanged: widget.onDefaultAdressChange,
+            child: Radio<String>(value: widget.addressForm.id!),
           ),
         ),
       ],

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:movegui_admin_panel/consts/app_colors.dart';
 import 'package:movegui_admin_panel/l10n/app_localizations.dart';
 
@@ -19,7 +19,9 @@ class StatusChip extends StatelessWidget {
         borderRadius: BorderRadius.circular(20),
       ),
       child: Text(
-        active ? '●  ${AppLocalizations.of(context)!.status_actif}' : '●  ${AppLocalizations.of(context)!.status_inactif}',
+        active
+            ? '●  ${AppLocalizations.of(context)!.status_actif}'
+            : '●  ${AppLocalizations.of(context)!.status_inactif}',
         style: TextStyle(
           color: color,
           fontSize: fontsize ?? 12,

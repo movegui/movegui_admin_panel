@@ -1,4 +1,3 @@
-
 /*
 class RestaurantSubmitHandler extends StoreSubmitHadler<RestaurantModel, RestaurantsService>{
   RestaurantSubmitHandler({required super.service, required super.imageService, required super.collectionName});

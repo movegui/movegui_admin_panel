@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class QuantitySelector extends StatefulWidget {
   const QuantitySelector({super.key});
@@ -29,18 +29,9 @@ class _QuantitySelectorState extends State<QuantitySelector> {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        IconButton(
-          icon: const Icon(Icons.remove),
-          onPressed: decrement,
-        ),
-        Text(
-          quantity.toString(),
-          style: const TextStyle(fontSize: 18),
-        ),
-        IconButton(
-          icon: const Icon(Icons.add),
-          onPressed: increment,
-        ),
+        IconButton(icon: const Icon(Icons.remove), onPressed: decrement),
+        Text(quantity.toString(), style: const TextStyle(fontSize: 18)),
+        IconButton(icon: const Icon(Icons.add), onPressed: increment),
       ],
     );
   }

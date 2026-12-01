@@ -1,4 +1,3 @@
-
 final List<Map<String, dynamic>> professionsCategories = [
   {
     'id': 1,
@@ -12,8 +11,8 @@ final List<Map<String, dynamic>> professionsCategories = [
       'Technologies de l\'information (IT)',
       'Science & Recherche',
       'Architecture & Design',
-      'Services de conseil & Services aux entreprises'
-    ]
+      'Services de conseil & Services aux entreprises',
+    ],
   },
   {
     'id': 2,
@@ -25,8 +24,8 @@ final List<Map<String, dynamic>> professionsCategories = [
       'Electricité',
       'Mecanicien',
       'Peinture',
-      'Ventilation & Climatisation'
-    ]
+      'Ventilation & Climatisation',
+    ],
   },
   {
     'id': 3,
@@ -36,9 +35,8 @@ final List<Map<String, dynamic>> professionsCategories = [
       'Technicien de Surface',
       'Beauté (Coiffure, Salon, Spa)',
       'Livraison & Logistique',
-      'Evenement Manager'
-    ]
-
+      'Evenement Manager',
+    ],
   },
   {
     'id': 4,
@@ -47,7 +45,7 @@ final List<Map<String, dynamic>> professionsCategories = [
       'Ventes & Service à la clientèle',
       'Marketing, Publicité & Relations publiques',
       'Commerce Electronique',
-    ]
+    ],
   },
   {
     'id': 5,
@@ -57,8 +55,8 @@ final List<Map<String, dynamic>> professionsCategories = [
       'Sylviculture',
       'Pêche',
       'Protection de l\'environnement',
-      'Aménagement paysager'
-    ]
+      'Aménagement paysager',
+    ],
   },
   {
     'id': 6,
@@ -67,20 +65,19 @@ final List<Map<String, dynamic>> professionsCategories = [
       'Conduite & Livraison',
       'Entreposage & Chaîne logistique',
       'Expédition & Transport',
-      'Aviation & Maritime'
-    ]
+      'Aviation & Maritime',
+    ],
   },
   {
     'id': 7,
     'name': 'Créativité & Médias',
-    'subCategories':[
+    'subCategories': [
       'Art & Design',
       'Rédaction & Révision',
       'Photographie & Vidéographie',
       'Cinéma, Musique & Divertissement',
-      'Stylisme'
-    ]
-
+      'Stylisme',
+    ],
   },
   {
     'id': 8,
@@ -90,7 +87,7 @@ final List<Map<String, dynamic>> professionsCategories = [
       'Data Science & AI',
       'Cybersécurité',
       'Assistance Informatique',
-      'Réseaux & Cloud'
-    ]
-  }
+      'Réseaux & Cloud',
+    ],
+  },
 ];

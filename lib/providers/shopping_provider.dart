@@ -1,14 +1,12 @@
 import 'package:flutter/widgets.dart';
 import 'package:movegui_core/models/order/order_model.dart';
 
-
 class ShoppingProvider with ChangeNotifier {
   int _itemCount = 0;
   final List<OrderModel> _orders = [];
 
   int get itemCount => _itemCount;
   List<OrderModel> get orders => _orders;
-
 
   void addItem(OrderModel order) {
     _itemCount++;
@@ -29,7 +27,8 @@ class ShoppingProvider with ChangeNotifier {
     _orders.clear();
     notifyListeners();
   }
-  int length(){
+
+  int length() {
     return _orders.length;
   }
 }

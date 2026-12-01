@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:movegui_admin_panel/services/form_services/person_form_service.dart';
 import 'package:movegui_admin_panel/services/register_services.dart';
 import 'package:movegui_admin_panel/util/form_controller.dart';
@@ -66,7 +66,6 @@ class UserFormController extends FormController<UserModel> {
     if (!personForm.isValid()) {
       return false;
     }
-    
 
     return username.text.isNotEmpty &&
         name != null &&
@@ -74,6 +73,4 @@ class UserFormController extends FormController<UserModel> {
         createdAt != null &&
         updatedAt != null;
   }
-
-  
 }

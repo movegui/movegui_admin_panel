@@ -1,8 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:movegui_admin_panel/consts/constants.dart';
 import '../responsive.dart';
-
-
 
 class ButtonsWidget extends StatelessWidget {
   const ButtonsWidget({
@@ -29,7 +27,7 @@ class ButtonsWidget extends StatelessWidget {
       onPressed: () {
         onPressed();
       },
-      icon: Icon(icon, size: 20,),
+      icon: Icon(icon, size: 20),
       label: Text(text),
     );
   }

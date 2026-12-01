@@ -1,4 +1,4 @@
-import 'package:flutter/cupertino.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/legacy.dart';
 import 'package:movegui_core/models/establishment/establishment_model.dart';
@@ -15,21 +15,18 @@ class EstablishmentModelProvider with ChangeNotifier {
     notifyListeners();
   }
 
-  Future<EstablishmentModel> getStore(String id) async{
+  Future<EstablishmentModel> getStore(String id) async {
     setStoreId(id);
-    return pressingService.getModelById(id); 
+    return pressingService.getModelById(id);
   }
 
-  static final storeProvider =
-    FutureProvider.autoDispose.family<EstablishmentModel, String>(
-  (ref, storeId) async {
-    return EstablishmentModelProvider().getStore(storeId);
-  },
-);
+  static final storeProvider = FutureProvider.autoDispose
+      .family<EstablishmentModel, String>((ref, storeId) async {
+        return EstablishmentModelProvider().getStore(storeId);
+      });
 
-static final storeModelProvider =
-    ChangeNotifierProvider<EstablishmentModelProvider>((ref) {
-  return EstablishmentModelProvider();
-});
-
+  static final storeModelProvider =
+      ChangeNotifierProvider<EstablishmentModelProvider>((ref) {
+        return EstablishmentModelProvider();
+      });
 }

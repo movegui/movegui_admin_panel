@@ -1,14 +1,13 @@
+import 'package:material_ui/material_ui.dart';
 
-import 'package:flutter/material.dart';
+class SeparatorWidget extends StatelessWidget {
+  final double? height;
+  final double? width;
 
-class SeparatorWidget extends StatelessWidget{
-final double? height;
-final double? width;
-
-const SeparatorWidget({super.key, this.height, this.width});
+  const SeparatorWidget({super.key, this.height, this.width});
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(height: height, width: width,);
+    return SizedBox(height: height, width: width);
   }
 }

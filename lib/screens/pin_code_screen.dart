@@ -1,5 +1,5 @@
 import 'dart:async';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:movegui_admin_panel/screens/dashboard_screen.dart';
 import '../methods/show_error_alert.dart';
 import 'package:universal_html/html.dart' as html;
@@ -25,7 +25,6 @@ class _LoginScreenState extends State<ForgetPasswordScreen> {
   int remainingTime = 0;
   Timer? timer;
 
-
   @override
   void initState() {
     super.initState();
@@ -47,20 +46,24 @@ class _LoginScreenState extends State<ForgetPasswordScreen> {
 
   void _startTimer() {
     isTimerActive = true;
-    enabled = false ;
+    enabled = false;
     remainingTime = 30;
-    showErrorAlertBar(context, 'Incorrect pin. You can try again after 30 seconds.');
+    showErrorAlertBar(
+      context,
+      'Incorrect pin. You can try again after 30 seconds.',
+    );
     timer = Timer.periodic(const Duration(seconds: 1), (timer) {
       setState(() {
         remainingTime--;
         if (remainingTime <= 0) {
           isTimerActive = false;
-          enabled = true ;
+          enabled = true;
           timer.cancel();
         }
       });
     });
   }
+
   void _resetTimer() {
     if (timer != null) {
       timer!.cancel();
@@ -68,12 +71,11 @@ class _LoginScreenState extends State<ForgetPasswordScreen> {
     }
     setState(() {
       isTimerActive = false;
-      enabled = true ;
+      enabled = true;
       maxAttempts = 3;
       remainingTime = 0;
     });
   }
-
 
   @override
   Widget build(BuildContext context) {
@@ -100,25 +102,25 @@ class _LoginScreenState extends State<ForgetPasswordScreen> {
                     'assets/images/main_logo.png',
                     width: size.width * 0.12,
                   ),
-                  SizedBox(
-                    height: size.width * 0.01,
-                  ),
+                  SizedBox(height: size.width * 0.01),
                   Text(
                     'Forget Password',
                     style: TextStyle(
-                        fontSize: fontSize,
-                        fontWeight: FontWeight.bold,
-                        color: Colors.black),
+                      fontSize: fontSize,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.black,
+                    ),
                   ),
                   const Text(
                     'Enter 6 digits pin',
                     style: TextStyle(
-                        fontSize: 16,
-                        color: Colors.black,
-                        decoration: TextDecoration.underline),
+                      fontSize: 16,
+                      color: Colors.black,
+                      decoration: TextDecoration.underline,
+                    ),
                   ),
                   CustomTextField(
-                    isEnabled : enabled,
+                    isEnabled: enabled,
                     hasIcon: true,
                     validator: (value) {
                       if (value == null || value.isEmpty) {
@@ -137,8 +139,8 @@ class _LoginScreenState extends State<ForgetPasswordScreen> {
                     },
                     onChanged: (data) {
                       try {
-                        pinCode= int.parse(data.trim());
-                      }catch (e){
+                        pinCode = int.parse(data.trim());
+                      } catch (e) {
                         return null;
                       }
                     },
@@ -150,54 +152,54 @@ class _LoginScreenState extends State<ForgetPasswordScreen> {
                     child: Text(
                       'the 6 digit pin you entered while creating the admin account',
                       textAlign: TextAlign.center,
-                      style: TextStyle(
-                        fontSize: 12,
-                        color: Colors.black54,
-                      ),
+                      style: TextStyle(fontSize: 12, color: Colors.black54),
                     ),
                   ),
-                  SizedBox(
-                    height: size.width * 0.01,
-                  ),
+                  SizedBox(height: size.width * 0.01),
 
                   ElevatedButton(
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: Colors.black, // Background color
-                      ),
-                      onPressed: () {
-                        if (isTimerActive) {
-                        } else {
-                          final form = formKey.currentState;
-                          if (form != null && form.validate()) {
-                            form.save();
-                            if (pinCode == widget.pin) {
-                              Navigator.pushReplacement(
-                                context,
-                                MaterialPageRoute(
-                                  builder: (context) => const MainScreen(pageScreen: DashboardScreen(),),
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: Colors.black, // Background color
+                    ),
+                    onPressed: () {
+                      if (isTimerActive) {
+                      } else {
+                        final form = formKey.currentState;
+                        if (form != null && form.validate()) {
+                          form.save();
+                          if (pinCode == widget.pin) {
+                            Navigator.pushReplacement(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) => const MainScreen(
+                                  pageScreen: DashboardScreen(),
                                 ),
-                              );
+                              ),
+                            );
+                          } else {
+                            currentAttempt++;
+                            _saveAttempts(); // Save the current attempts
+                            if (currentAttempt >= maxAttempts) {
+                              _resetTimer();
+                              _startTimer();
                             } else {
-                              currentAttempt++;
-                              _saveAttempts(); // Save the current attempts
-                              if (currentAttempt >= maxAttempts) {
-                                _resetTimer();
-                                _startTimer();
-                              } else {
-                                showErrorAlertBar(context, 'Wrong pin. ');
-                              }
+                              showErrorAlertBar(context, 'Wrong pin. ');
                             }
                           }
                         }
-                      },
-                      child: const Padding(
-                          padding:
-                            EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-                        child: Text(
-                          'Continue',
-                          style: TextStyle(color: Colors.white),
-                        ),
-                      )),
+                      }
+                    },
+                    child: const Padding(
+                      padding: EdgeInsets.symmetric(
+                        horizontal: 16,
+                        vertical: 8,
+                      ),
+                      child: Text(
+                        'Continue',
+                        style: TextStyle(color: Colors.white),
+                      ),
+                    ),
+                  ),
                 ],
               ),
             ),

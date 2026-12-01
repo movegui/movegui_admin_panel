@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
 // ignore: must_be_immutable
@@ -40,15 +40,13 @@ class CustomTextField extends StatelessWidget {
   IconData? icon;
   int? maxLines;
 
-
-
   @override
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
       child: TextFormField(
         enabled: isEnabled ?? true,
-//        cursorColor: textColor,
+        //        cursorColor: textColor,
         controller: controller,
         focusNode: focusNode,
         validator: validator,
@@ -57,7 +55,7 @@ class CustomTextField extends StatelessWidget {
         keyboardType: inputType,
         maxLines: maxLines,
         textInputAction: textInputAction,
-     //   style: TextStyle(color: textColor),
+        //   style: TextStyle(color: textColor),
         /*
         decoration: InputDecoration(
           focusedBorder: OutlineInputBorder(

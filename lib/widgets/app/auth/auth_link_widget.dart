@@ -1,5 +1,5 @@
 import 'package:another_flushbar/flushbar.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 import 'package:ionicons/ionicons.dart';
 import 'package:movegui_admin_panel/consts/app_colors.dart';
@@ -9,7 +9,6 @@ import 'package:movegui_admin_panel/error/message_widget.dart';
 import 'package:movegui_admin_panel/l10n/app_localizations.dart';
 import 'package:movegui_admin_panel/widgets/util/button_widget.dart';
 import 'package:movegui_core/models/widget_info.dart';
-
 
 class AuthLinkWidget extends StatefulWidget {
   final String? email;
@@ -47,25 +46,30 @@ class AuthLinkWidgetState extends State<AuthLinkWidget> {
                 _onPressed(context, buttomItem);
               },
               buttonItem: WidgetInfo(
-                title: AppLocalizations.of(context)!.label_login_forget_password,
+                title: AppLocalizations.of(
+                  context,
+                )!.label_login_forget_password,
                 enabled: true,
                 routeName: RouteConstants.FORGET_PASSWORD_ROUTE,
               ),
-              icon: Icon(Ionicons.key_outline),            
+              icon: Icon(Ionicons.keyOutline),
             ),
           ),
         ),
         Flexible(
           child: Padding(
-            padding: const EdgeInsets.only(left: WidgetConstants.sepWidgetHeight, right: WidgetConstants.sepWidgetHeight,),
+            padding: const EdgeInsets.only(
+              left: WidgetConstants.sepWidgetHeight,
+              right: WidgetConstants.sepWidgetHeight,
+            ),
             child: ButtonWidget(
               onPressed: (buttomItem) async {
                 _onPressed(context, buttomItem);
-               null;
+                null;
               },
               buttonItem: WidgetInfo(
                 title: AppLocalizations.of(context)!.label_registration,
-               enabled:  false,
+                enabled: false,
                 routeName: RouteConstants.REGISTER_ROUTE,
               ),
               icon: Icon(Ionicons.person),

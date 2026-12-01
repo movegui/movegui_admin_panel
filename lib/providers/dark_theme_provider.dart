@@ -1,6 +1,6 @@
-
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:movegui_admin_panel/services/dark_them_preferences.dart';
+
 class DarkThemeProvider with ChangeNotifier {
   DarkThemePreference darkThemePreference = DarkThemePreference();
   bool _darkTheme = false;
@@ -13,7 +13,7 @@ class DarkThemeProvider with ChangeNotifier {
     notifyListeners();
   }
 
-/*
+  /*
  static final themeProvider =
     ChangeNotifierProvider<DarkThemeProvider>((ref) {
   final provider = DarkThemeProvider();
@@ -21,8 +21,4 @@ class DarkThemeProvider with ChangeNotifier {
   return provider;
 });
 */
-
 }
-
-
-

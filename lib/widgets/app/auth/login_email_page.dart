@@ -1,12 +1,12 @@
 import 'package:firebase_auth/firebase_auth.dart';
 // import 'package:firebase_ui_auth/firebase_ui_auth.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:fluttertoast/fluttertoast.dart';
 import 'package:go_router/go_router.dart';
 import 'package:movegui_admin_panel/consts/route_constants.dart';
 import 'package:movegui_admin_panel/consts/widget_constants.dart';
 import 'package:movegui_admin_panel/l10n/app_localizations.dart';
+import 'package:movegui_admin_panel/methods/messages.dart';
 import 'package:movegui_admin_panel/services/my_app_functions.dart';
 import 'package:movegui_admin_panel/services/register_services.dart';
 import 'package:movegui_admin_panel/services/user_service.dart';
@@ -84,16 +84,10 @@ class LoginEmailPageState extends ConsumerState<LoginEmailPage> {
           password: _passwordController.text.trim(),
         );
         if (userCredential?.user != null) {
-          Fluttertoast.showToast(
-            msg: AppLocalizations.of(context)!.success_login_message,
-            toastLength: Toast.LENGTH_SHORT,
-            gravity: ToastGravity.CENTER,
-            timeInSecForIosWeb: 1,
-            backgroundColor: Colors.red,
-            textColor: Colors.white,
-            fontSize: 16.0,
+          showSuccessMessage(
+            context,
+            AppLocalizations.of(context)!.success_login_message,
           );
-
           await userService.getCurrentUserByMail(
             _emailController.text.trim(),
             ref,
@@ -101,14 +95,9 @@ class LoginEmailPageState extends ConsumerState<LoginEmailPage> {
           if (!mounted) return;
           context.go(item.routeName!);
         } else {
-          Fluttertoast.showToast(
-            msg: AppLocalizations.of(context)!.error_login_message,
-            toastLength: Toast.LENGTH_SHORT,
-            gravity: ToastGravity.CENTER,
-            timeInSecForIosWeb: 1,
-            backgroundColor: Colors.red,
-            textColor: Colors.white,
-            fontSize: 16.0,
+          showSuccessMessage(
+            context,
+            AppLocalizations.of(context)!.error_login_message,
           );
         }
       } on FirebaseAuthException {
@@ -118,7 +107,9 @@ class LoginEmailPageState extends ConsumerState<LoginEmailPage> {
           fct: () {},
         );
       } finally {
-        isloading = false;
+        setState(() {
+          isloading = false;
+        });
       }
     }
   }
@@ -176,7 +167,7 @@ class LoginEmailPageState extends ConsumerState<LoginEmailPage> {
                       title: AppLocalizations.of(context)!.label_login,
                       enabled: true,
                       routeName: RouteConstants.HOME_ROUTE,
-                    ),                
+                    ),
                   ),
                 ),
               ],

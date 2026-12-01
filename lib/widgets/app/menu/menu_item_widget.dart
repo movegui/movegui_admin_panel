@@ -1,12 +1,9 @@
-
-
 import 'package:another_flushbar/flushbar.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:movegui_admin_panel/consts/app_colors.dart';
 import 'package:movegui_admin_panel/error/message_widget.dart';
 import 'package:movegui_admin_panel/l10n/app_localizations.dart';
 import 'package:movegui_admin_panel/widgets/app/menu/menu_item.dart';
-
 
 class MenuItemWidget extends StatelessWidget {
   const MenuItemWidget({
@@ -45,6 +42,83 @@ class MenuItemWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(
       children: [
+        AnimatedContainer(
+          duration: const Duration(milliseconds: 180),
+          margin: const EdgeInsets.only(bottom: 4),
+
+          child: Material(
+            color: isSelected ? AppColors.selectedColor : Colors.transparent,
+            borderRadius: BorderRadius.circular(10),
+            clipBehavior: Clip.antiAlias,
+
+            child: Row(
+              children: [
+                AnimatedContainer(
+                  duration: const Duration(milliseconds: 180),
+                  width: 3,
+                  height: 38,
+                  color: isSelected ? Colors.white : Colors.transparent,
+                ),
+
+                Expanded(
+                  child: ListTile(
+                    dense: true,
+                    contentPadding: EdgeInsets.symmetric(
+                      horizontal: isCollapsed ? 9 : 11,
+                      vertical: 3,
+                    ),
+
+                    leading: Icon(
+                      menuItem.icon,
+                      color: menuItem.enabled ? Colors.white : Colors.grey,
+                    ),
+
+                    title: isCollapsed
+                        ? null
+                        : Text(
+                            menuItem.title,
+                            style: TextStyle(
+                              color: menuItem.enabled
+                                  ? Colors.white
+                                  : Colors.grey,
+                              fontSize: 14,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+
+                    trailing: !isCollapsed && menuItem.hasChildren
+                        ? Icon(
+                            isExpanded
+                                ? Icons.keyboard_arrow_down
+                                : Icons.chevron_right,
+                            color: menuItem.enabled
+                                ? Colors.white
+                                : Colors.grey,
+                            size: 20,
+                          )
+                        : null,
+
+                    onTap: () async {
+                      if (!menuItem.enabled) {
+                        await notImplemented(context);
+                        return;
+                      }
+
+                      if (menuItem.hasChildren && !isCollapsed) {
+                        onExpanded(expansionKey, !isExpanded);
+                      } else {
+                        menuItem.onTap?.call();
+                        onNavigate(menuItem);
+                      }
+                    },
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+
+        /*
         AnimatedContainer(
           duration: const Duration(milliseconds: 180),
           margin: const EdgeInsets.only(bottom: 4),
@@ -104,6 +178,7 @@ class MenuItemWidget extends StatelessWidget {
             },
           ),
         ),
+        */
 
         // SUBMENUS
         if (!isCollapsed && menuItem.hasChildren)
@@ -133,7 +208,7 @@ class MenuItemWidget extends StatelessWidget {
     );
   }
 
-    Future<dynamic> notImplemented(BuildContext context) {
+  Future<dynamic> notImplemented(BuildContext context) {
     return MessageWidget.errorMessage(
       context,
       AppLocalizations.of(context)!.deactivate_button_title,

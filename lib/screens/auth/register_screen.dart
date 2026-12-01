@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:movegui_admin_panel/consts/widget_constants.dart';
 import 'package:movegui_admin_panel/responsive.dart';
@@ -10,14 +10,14 @@ import 'package:movegui_core/enum/enum_user_role.dart';
 class RegisterScreen extends ConsumerWidget {
   final UserRole role;
   final String title;
-  const RegisterScreen({super.key, required this.role, required this.title,});
-
-
+  const RegisterScreen({super.key, required this.role, required this.title});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     return Scaffold(
-      body: Responsive.isDesktop(context) ? buildDesktop(context) : buildMobil(context),
+      body: Responsive.isDesktop(context)
+          ? buildDesktop(context)
+          : buildMobil(context),
     );
   }
 
@@ -27,9 +27,9 @@ class RegisterScreen extends ConsumerWidget {
       child: SingleChildScrollView(
         child: Column(
           children: [
-          //  AppImage(heightScale: 0.10),
-            SeparatorWidget(height: WidgetConstants.sepWidgetHeight * 2,),
-            RegisterEmailPage(role: role,),
+            //  AppImage(heightScale: 0.10),
+            SeparatorWidget(height: WidgetConstants.sepWidgetHeight * 2),
+            RegisterEmailPage(role: role),
           ],
         ),
       ),
@@ -43,10 +43,9 @@ class RegisterScreen extends ConsumerWidget {
           padding: const EdgeInsets.all(16.0),
           child: Container(
             width: 700,
-           // height: size.height * 0.9,
+            // height: size.height * 0.9,
             decoration: BoxDecoration(
-            
-              border: Border.all( width: 10),
+              border: Border.all(width: 10),
               borderRadius: BorderRadius.circular(15),
             ),
             child: Padding(
@@ -57,19 +56,18 @@ class RegisterScreen extends ConsumerWidget {
                 children: [
                   Container(
                     width: double.infinity,
-                  
+
                     margin: EdgeInsets.only(left: 50, right: 50),
                     child: Padding(
                       padding: const EdgeInsets.only(left: 35, right: 30),
                       child: SubtitleTextWidget(
                         label: title,
                         fontSize: WidgetConstants.subTitleFontSize * 2,
-                       
                       ),
                     ),
                   ),
                   SeparatorWidget(height: 30),
-                  RegisterEmailPage(role: role,),
+                  RegisterEmailPage(role: role),
                 ],
               ),
             ),

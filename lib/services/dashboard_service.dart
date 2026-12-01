@@ -5,57 +5,85 @@ import 'package:movegui_core/enum/enum_order_status.dart';
 import 'package:movegui_core/enum/enum_user_role.dart';
 import 'package:movegui_core/models/dashboard/dashboard_model_data.dart';
 
-
 class DashboardService {
   final ApiService api;
   DashboardService({required this.api});
 
-   Future<DashboardModelData> loadDashboardItems(
+  Future<DashboardModelData> loadDashboardItems(
     FirebaseFirestore firestore,
   ) async {
     try {
-    final results = await Future.wait<int>([
-      
-      
-      _count(firestore.collection(MoveGuiCollections.COLLECTION_ORDERS)),
-      _count(firestore.collection(MoveGuiCollections.COLLECTION_ORDERS).where('status', isEqualTo: OrderStatus.pending.name)),
-      _count(firestore.collection(MoveGuiCollections.COLLECTION_ORDERS).where('status', isEqualTo: OrderStatus.inProgress.name)),
-      _count(firestore.collection(MoveGuiCollections.COLLECTION_ORDERS).where('status', isEqualTo: OrderStatus.delivered.name)),
-      _count(firestore.collection(MoveGuiCollections.COLLECTION_ORDERS).where('status', isEqualTo: OrderStatus.completed.name)),
-      _count(firestore.collection(MoveGuiCollections.COLLECTION_ORDERS).where('status', isEqualTo: OrderStatus.cancelled.name)),
-      _count(firestore.collection(MoveGuiCollections.COLLECTION_USERS).where('role', isEqualTo: 'customer')),
-      _count(firestore.collection(MoveGuiCollections.COLLECTION_DRIVERS).where('role', isEqualTo: UserRole.Driver.name)),
-      _count(firestore.collection(MoveGuiCollections.COLLECTION_DRIVERS).where('online', isEqualTo: true)),
-      _count(firestore.collection(MoveGuiCollections.COLLECTION_RESTAURANTS)),
-      _count(firestore.collection(MoveGuiCollections.COLLECTION_PRESSINGS)),
-      _count(firestore.collection(MoveGuiCollections.COLLECTION_SUPER_MARKETS)),
-      _count(firestore.collection(MoveGuiCollections.COLLECTION_PHARMACIES)),
-      
-      
-    ]);
+      final results = await Future.wait<int>([
+        _count(firestore.collection(MoveGuiCollections.COLLECTION_ORDERS)),
+        _count(
+          firestore
+              .collection(MoveGuiCollections.COLLECTION_ORDERS)
+              .where('status', isEqualTo: OrderStatus.pending.name),
+        ),
+        _count(
+          firestore
+              .collection(MoveGuiCollections.COLLECTION_ORDERS)
+              .where('status', isEqualTo: OrderStatus.inProgress.name),
+        ),
+        _count(
+          firestore
+              .collection(MoveGuiCollections.COLLECTION_ORDERS)
+              .where('status', isEqualTo: OrderStatus.delivered.name),
+        ),
+        _count(
+          firestore
+              .collection(MoveGuiCollections.COLLECTION_ORDERS)
+              .where('status', isEqualTo: OrderStatus.completed.name),
+        ),
+        _count(
+          firestore
+              .collection(MoveGuiCollections.COLLECTION_ORDERS)
+              .where('status', isEqualTo: OrderStatus.cancelled.name),
+        ),
+        _count(
+          firestore
+              .collection(MoveGuiCollections.COLLECTION_USERS)
+              .where('role', isEqualTo: 'customer'),
+        ),
+        _count(
+          firestore
+              .collection(MoveGuiCollections.COLLECTION_DRIVERS)
+              .where('role', isEqualTo: UserRole.Driver.name),
+        ),
+        _count(
+          firestore
+              .collection(MoveGuiCollections.COLLECTION_DRIVERS)
+              .where('online', isEqualTo: true),
+        ),
+        _count(firestore.collection(MoveGuiCollections.COLLECTION_RESTAURANTS)),
+        _count(firestore.collection(MoveGuiCollections.COLLECTION_PRESSINGS)),
+        _count(
+          firestore.collection(MoveGuiCollections.COLLECTION_SUPER_MARKETS),
+        ),
+        _count(firestore.collection(MoveGuiCollections.COLLECTION_PHARMACIES)),
+      ]);
 
-    final revenue = await _sumRevenue(firestore);
+      final revenue = await _sumRevenue(firestore);
 
-    return DashboardModelData(
-      totalOrders: results[0],
-      pendingOrders: results[1],
-      preparingOrders: results[2],
-      deliveringOrders: results[3],
-      completedOrders: results[4],
-      cancelledOrders: results[5],
-      totalCustomers:   results[6],
-      totalDrivers: results[7],
-      onlineDrivers: results[8],
-      restaurants: results[9],
-      pressings: results[10],
-      supermarkets: results[11],
-      pharmacies: results[12],
-      totalRevenue: revenue,
-    );
+      return DashboardModelData(
+        totalOrders: results[0],
+        pendingOrders: results[1],
+        preparingOrders: results[2],
+        deliveringOrders: results[3],
+        completedOrders: results[4],
+        cancelledOrders: results[5],
+        totalCustomers: results[6],
+        totalDrivers: results[7],
+        onlineDrivers: results[8],
+        restaurants: results[9],
+        pressings: results[10],
+        supermarkets: results[11],
+        pharmacies: results[12],
+        totalRevenue: revenue,
+      );
     } catch (e) {
       return DashboardModelData.empty();
     }
-
   }
 
   static Future<int> _count(Query<Map<String, dynamic>> query) async {
@@ -81,7 +109,7 @@ class DashboardService {
     return total;
   }
 
-   String formatGnf(num value) {
+  String formatGnf(num value) {
     final raw = value.round().toString();
     final buffer = StringBuffer();
     for (int i = 0; i < raw.length; i++) {
@@ -94,7 +122,3 @@ class DashboardService {
     return '${buffer.toString()} GNF';
   }
 }
-
-
-
-

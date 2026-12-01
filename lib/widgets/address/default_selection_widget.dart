@@ -1,6 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:movegui_admin_panel/l10n/app_localizations.dart';
-
 
 class DefaultSelectionWidget extends StatelessWidget {
   final String? selectedId;
@@ -13,7 +12,7 @@ class DefaultSelectionWidget extends StatelessWidget {
     required this.selectedId,
     required this.defaultId,
     required this.onDefaultChange,
-    this.title
+    this.title,
   });
   @override
   Widget build(BuildContext context) {
@@ -21,19 +20,17 @@ class DefaultSelectionWidget extends StatelessWidget {
       children: [
         Expanded(
           child: Text(
-           title ?? AppLocalizations.of(context)!.standard_address,
+            title ?? AppLocalizations.of(context)!.standard_address,
             style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold),
             textAlign: TextAlign.left,
           ),
         ),
         SizedBox(width: 8),
         Expanded(
-          child: Radio<String>(
-            value: selectedId ?? '',
+          child: RadioGroup<String>(
             groupValue: defaultId,
-            onChanged: (value) {
-              onDefaultChange.call(value);
-            },
+            onChanged: onDefaultChange,
+            child: Radio<String>(value: selectedId ?? ''),
           ),
         ),
       ],

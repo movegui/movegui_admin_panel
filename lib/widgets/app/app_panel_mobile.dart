@@ -1,13 +1,13 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
-class AppPanelMobile  extends StatelessWidget{
-final List<Widget> childrens;
+class AppPanelMobile extends StatelessWidget {
+  final List<Widget> childrens;
 
   const AppPanelMobile({super.key, required this.childrens});
 
   @override
   Widget build(BuildContext context) {
-        return Center(
+    return Center(
       child: Card(
         elevation: 6,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
@@ -18,7 +18,7 @@ final List<Widget> childrens;
             child: Center(
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: childrens
+                children: childrens,
               ),
             ),
           ),

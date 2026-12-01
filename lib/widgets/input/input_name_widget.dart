@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:movegui_admin_panel/consts/validator.dart';
 import 'package:movegui_admin_panel/widgets/input/input_widget.dart';
 
@@ -22,7 +22,6 @@ class InputNameWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-
     return InputWidget(
       controller: nameController,
       focusNode: nameFocusNode,
@@ -35,8 +34,8 @@ class InputNameWidget extends StatelessWidget {
         return MyValidators.textNameValidator(value);
       },
       onChange: (String value) {},
-    //  isNumber: false,
-       isFullBorder: true,
+      //  isNumber: false,
+      isFullBorder: true,
     );
   }
 }

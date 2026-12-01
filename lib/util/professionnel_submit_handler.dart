@@ -1,5 +1,3 @@
-
-
 /*
 
 class ProfessionnelSubmitHandler extends StoreSubmitHadler<ProfessionnelModel, ProfessionnelService>{

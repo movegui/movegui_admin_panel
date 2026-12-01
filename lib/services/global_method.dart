@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart';
 import 'package:movegui_admin_panel/consts/app_constants.dart';
 import 'package:movegui_admin_panel/responsive.dart';
@@ -8,7 +8,10 @@ import 'package:movegui_core/models/user/user_model.dart';
 import '../widgets/text_widget.dart';
 
 class GlobalMethods {
-  static navigateTo({required BuildContext ctx, required String routeName}) {
+  static void navigateTo({
+    required BuildContext ctx,
+    required String routeName,
+  }) {
     Navigator.pushNamed(ctx, routeName);
   }
 
@@ -148,7 +151,7 @@ class GlobalMethods {
                   ),
                 ),
 
-                StatusWidget(isActive: model.isActive ?? false)
+                StatusWidget(isActive: model.isActive ?? false),
               ],
             ),
           ),

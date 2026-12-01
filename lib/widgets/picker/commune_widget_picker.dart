@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:movegui_admin_panel/consts/constants.dart';
 import 'package:movegui_admin_panel/consts/validator.dart';
 import 'package:movegui_admin_panel/l10n/app_localizations.dart';
@@ -41,12 +41,14 @@ class CommuneWidgetPickerState extends State<CommuneWidgetPicker> {
         ? Theme.of(context).textTheme.bodyMedium
         : Theme.of(context).textTheme.bodySmall;
     final labelStyle = Responsive.isDesktop(context)
-        ? Theme.of(
-            context,
-          ).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.bold, fontSize: 20)
-        : Theme.of(
-            context,
-          ).textTheme.bodySmall?.copyWith(fontWeight: FontWeight.bold, fontSize: 14);
+        ? Theme.of(context).textTheme.bodyMedium?.copyWith(
+            fontWeight: FontWeight.bold,
+            fontSize: 20,
+          )
+        : Theme.of(context).textTheme.bodySmall?.copyWith(
+            fontWeight: FontWeight.bold,
+            fontSize: 14,
+          );
     return Card(
       //   color: AppColors.backgroundColor,
       margin: const EdgeInsets.all(2),
@@ -65,7 +67,7 @@ class CommuneWidgetPickerState extends State<CommuneWidgetPicker> {
                 labelStyle: labelStyle,
                 border: InputBorder.none,
               ),
-              value: _toCommuneCode(_selectedCommune),
+              initialValue: _toCommuneCode(_selectedCommune),
               items: [
                 DropdownMenuItem(
                   value: 'di',

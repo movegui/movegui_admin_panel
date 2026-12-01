@@ -1,5 +1,3 @@
-
-
 /*
 
 class OpenHoursWidget extends StatefulWidget {

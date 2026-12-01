@@ -1,7 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:movegui_core/models/user/user_model.dart';
-
-
 
 class UserProvider extends ChangeNotifier {
   UserModel? _user;
@@ -22,4 +20,3 @@ class UserProvider extends ChangeNotifier {
     return _user != null;
   }
 }
-

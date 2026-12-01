@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class SectionTitleWidget extends StatelessWidget {
   final String title;
@@ -11,7 +11,7 @@ class SectionTitleWidget extends StatelessWidget {
     required this.title,
     this.subtitle,
     this.icon,
-    this.childs
+    this.childs,
   });
 
   @override

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:movegui_admin_panel/consts/validator.dart';
 import 'package:movegui_admin_panel/widgets/input/input_widget.dart';
 
@@ -23,7 +23,7 @@ class InputPhoneWidget extends StatelessWidget {
     return InputWidget(
       controller: phoneController,
       focusNode: phoneFocusNode,
-      prefixIcon:Icon(Icons.phone),
+      prefixIcon: Icon(Icons.phone),
       nextFocusNode: nextFocusNode,
       textInputType: TextInputType.phone,
       hintText: '+224 601 00 00 00',
@@ -33,7 +33,7 @@ class InputPhoneWidget extends StatelessWidget {
       fontSize: fontSize ?? 14,
       labelText: labelText ?? '',
       onChange: (String value) {},
-  //    isNumber: false,
+      //    isNumber: false,
       isFullBorder: true,
     );
   }

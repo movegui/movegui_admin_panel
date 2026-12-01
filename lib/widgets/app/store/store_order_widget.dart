@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:movegui_admin_panel/consts/widget_constants.dart';
 import 'package:movegui_admin_panel/l10n/app_localizations.dart';
 import 'package:movegui_admin_panel/widgets/util/section_container_widget.dart';
@@ -17,9 +17,9 @@ class StoreOrderWidget extends StatelessWidget {
             title: AppLocalizations.of(context)!.last_orders,
             subtitle: AppLocalizations.of(context)!.last_orders_subtitle,
           ),
-      
+
           const SizedBox(height: WidgetConstants.sepWidget),
-      
+
           Card(
             child: ListTile(
               leading: Icon(Icons.local_laundry_service),
@@ -32,7 +32,7 @@ class StoreOrderWidget extends StatelessWidget {
               onTap: () {},
             ),
           ),
-      
+
           Card(
             child: ListTile(
               leading: Icon(Icons.local_laundry_service),

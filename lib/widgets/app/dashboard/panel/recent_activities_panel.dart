@@ -1,9 +1,8 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:movegui_admin_panel/widgets/app/dashboard/dashbord_cards.dart';
 import 'package:movegui_admin_panel/widgets/app/dashboard/panel/empty_panel.dart';
 import 'package:movegui_core/consts/movegui_collections.dart';
-
 
 class RecentActivitiesPanel extends StatelessWidget {
   final FirebaseFirestore firestore;
@@ -44,8 +43,8 @@ class RecentActivitiesPanel extends StatelessWidget {
               return ListTile(
                 contentPadding: EdgeInsets.zero,
                 leading: CircleAvatar(
-                //  backgroundColor: AppColors.error.withOpacity(0.1),
-                  child: const Icon(Icons.check_circle,),
+                  //  backgroundColor: AppColors.error.withOpacity(0.1),
+                  child: const Icon(Icons.check_circle),
                 ),
                 title: Text(
                   (data['title'] ?? 'Activité MoveGui').toString(),

@@ -1,16 +1,15 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class ThemeProvider with ChangeNotifier {
-//  static const THEME_STATUS = "THEME_STATUS";
+  //  static const THEME_STATUS = "THEME_STATUS";
   bool _darkTheme = false;
   bool get isDarkTheme => _darkTheme == true;
-  
 
   ThemeProvider() {
     getTheme();
   }
-  setDarkTheme({required bool themeValue}) async {
+  Future<void> setDarkTheme({required bool themeValue}) async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     prefs.setBool("THEME_STATUS", themeValue);
     _darkTheme = themeValue;
@@ -23,5 +22,4 @@ class ThemeProvider with ChangeNotifier {
     notifyListeners();
     return _darkTheme;
   }
-  
 }

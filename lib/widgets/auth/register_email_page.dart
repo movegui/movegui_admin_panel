@@ -2,9 +2,8 @@ import 'dart:io';
 import 'package:another_flushbar/flushbar.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:fluttertoast/fluttertoast.dart';
 import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:movegui_admin_panel/consts/app_colors.dart';
@@ -140,7 +139,8 @@ class RegisterEmailPageState extends ConsumerState<RegisterEmailPage> {
               final addressModel = AdressModel(
                 address: formController.adressesForms[0].address.text.trim(),
                 id: Uuid().v4(),
-                name: '${formController.adressesForms[0].selectedType.name}_${formController.adressesForms[0].selectedMunicipality}_${formController.adressesForms[0].district.text.trim()}',
+                name:
+                    '${formController.adressesForms[0].selectedType.name}_${formController.adressesForms[0].selectedMunicipality}_${formController.adressesForms[0].district.text.trim()}',
                 createdAt: DateTime.now(),
                 district: formController.adressesForms[0].district.text.trim(),
                 minucipality:
@@ -171,14 +171,15 @@ class RegisterEmailPageState extends ConsumerState<RegisterEmailPage> {
                     address: formController.adressesForms[0].address.text
                         .trim(),
                     id: Uuid().v4(),
-                    name: '${formController.adressesForms[0].selectedType.name}_${formController.adressesForms[0].selectedMunicipality} _ ${formController.adressesForms[0].district.text.trim()}',
+                    name:
+                        '${formController.adressesForms[0].selectedType.name}_${formController.adressesForms[0].selectedMunicipality} _ ${formController.adressesForms[0].district.text.trim()}',
                     createdAt: DateTime.now(),
                     district: formController.adressesForms[0].district.text
                         .trim(),
                     minucipality:
                         formController.adressesForms[0].selectedMunicipality,
                     geoCordinates: geoCoord,
-    
+
                     adressType: formController.adressesForms[0].selectedType,
                   ),
                 ],
@@ -193,17 +194,24 @@ class RegisterEmailPageState extends ConsumerState<RegisterEmailPage> {
                 });
                 if (!mounted) return;
                 context.go(item.routeName!);
-                Fluttertoast.showToast(
-                  msg: AppLocalizations.of(
-                    context,
-                  )!.success_registration_new_user,
-                  toastLength: Toast.LENGTH_SHORT,
-                  gravity: ToastGravity.CENTER,
-                  timeInSecForIosWeb: 1,
-                  backgroundColor: Colors.red,
-                  textColor: Colors.white,
-                  fontSize: 16.0,
-                );
+                ScaffoldMessenger.of(context)
+                  ..hideCurrentSnackBar()
+                  ..showSnackBar(
+                    SnackBar(
+                      content: Text(
+                        AppLocalizations.of(
+                          context,
+                        )!.success_registration_new_user,
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 16.0,
+                        ),
+                      ),
+                      backgroundColor: Colors.green,
+                      duration: const Duration(seconds: 1),
+                      behavior: SnackBarBehavior.floating,
+                    ),
+                  );
               } else {
                 FirebaseAuth.instance.currentUser?.delete();
                 MessageWidget.errorMessage(

@@ -1,5 +1,5 @@
 import 'package:another_flushbar/flushbar.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 import 'package:movegui_admin_panel/consts/app_colors.dart';
 import 'package:movegui_admin_panel/consts/widget_constants.dart';
@@ -21,76 +21,92 @@ class MenuTile extends StatelessWidget {
     this.onTap,
     required this.enabled,
     required this.routeName,
-    this.color
+    this.color,
   });
 
   @override
   Widget build(BuildContext context) {
-    return ListTile(
-      leading: enabled
-          ? IconTheme(
-              data: IconThemeData(color: color ??Theme.of(context).colorScheme.primary),
-              child: icon,
-            )
-          : IconTheme(
-              data: IconThemeData(color: AppColors.disabled),
-              child: icon,
-            ),
-      hoverColor: AppColors.selectionColor,
-      title: Text(
-        title,
-        style: TextStyle(
-          fontSize: WidgetConstants.sepWidgetHeight * 2,
-          fontWeight: FontWeight.w700,
-          color: enabled
-              ? color ?? Theme.of(context).colorScheme.primary
-              : AppColors.disabled,
-        ),
-      ),
-      trailing: enabled
-          ? Icon(Icons.chevron_right, color: color ?? Theme.of(context).colorScheme.primary)
-          : Icon(Icons.chevron_right, color: AppColors.placeHolderText),
-      onTap: enabled
-          ? (onTap ?? () => context.go(routeName))
-          : () => MessageWidget.errorMessage(
-                context,
-                AppLocalizations.of(context)!.deactivate_button_title,
-                AppLocalizations.of(context)!.deactivate_button_message,
-                Icon(Icons.error, color: AppColors.error),
-                FlushbarPosition.TOP,
-              ),
-    );
+    final primaryColor = color ?? Theme.of(context).colorScheme.primary;
 
-    /*
-    return ListTile(
-      leading: enabled
-          ? Icon(icon)
-          : Icon(icon, color: AppColors.placeHolderText),
-      title: enabled
-          ? Text(title, style: const TextStyle(fontWeight: FontWeight.w700))
-          : Text(
-              title,
-              style: const TextStyle(
-                fontWeight: FontWeight.w700,
-                color: AppColors.placeHolderText,
-              ),
-            ),
-      trailing: enabled
-          ? Icon(Icons.chevron_right)
-          : Icon(Icons.chevron_right, color: AppColors.placeHolderText),
-      onTap: () {
-        enabled
-            ? context.go(routeName)
-            : MessageWidget.errorMessage(
+    return Material(
+      color: Colors.transparent,
+      child: ListTile(
+        leading: IconTheme(
+          data: IconThemeData(
+            color: enabled ? primaryColor : AppColors.disabled,
+          ),
+          child: icon,
+        ),
+
+        hoverColor: AppColors.selectionColor,
+
+        title: Text(
+          title,
+          style: TextStyle(
+            fontSize: WidgetConstants.sepWidgetHeight * 2,
+            fontWeight: FontWeight.w700,
+            color: enabled ? primaryColor : AppColors.disabled,
+          ),
+        ),
+
+        trailing: Icon(
+          Icons.chevron_right,
+          color: enabled ? primaryColor : AppColors.placeHolderText,
+        ),
+
+        onTap: enabled
+            ? (onTap ?? () => context.go(routeName))
+            : () => MessageWidget.errorMessage(
                 context,
                 AppLocalizations.of(context)!.deactivate_button_title,
                 AppLocalizations.of(context)!.deactivate_button_message,
                 Icon(Icons.error, color: AppColors.error),
                 FlushbarPosition.TOP,
-              );
-        
-      },
+              ),
+      ),
     );
-    */
   }
+
+  /*
+
+  @override
+  Widget build(BuildContext context) {
+    final primaryColor = color ?? Theme.of(context).colorScheme.primary;
+    return Material(
+      color: Colors.transparent,
+      child: ListTile(
+        leading: enabled
+            ? IconTheme(
+                data: IconThemeData(color: primaryColor),
+                child: icon,
+              )
+            : IconTheme(
+                data: IconThemeData(color: AppColors.disabled),
+                child: icon,
+              ),
+        hoverColor: AppColors.selectionColor,
+        title: Text(
+          title,
+          style: TextStyle(
+            fontSize: WidgetConstants.sepWidgetHeight * 2,
+            fontWeight: FontWeight.w700,
+            color: enabled ? primaryColor : AppColors.disabled,
+          ),
+        ),
+        trailing: enabled
+            ? Icon(Icons.chevron_right, color: primaryColor)
+            : Icon(Icons.chevron_right, color: AppColors.placeHolderText),
+        onTap: enabled
+            ? (onTap ?? () => context.go(routeName))
+            : () => MessageWidget.errorMessage(
+                context,
+                AppLocalizations.of(context)!.deactivate_button_title,
+                AppLocalizations.of(context)!.deactivate_button_message,
+                Icon(Icons.error, color: AppColors.error),
+                FlushbarPosition.TOP,
+              ),
+      ),
+    );
+  }
+  */
 }

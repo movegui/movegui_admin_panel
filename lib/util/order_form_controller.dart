@@ -1,4 +1,3 @@
-
 import 'package:movegui_admin_panel/services/form_services/form_service.dart';
 import 'package:movegui_admin_panel/util/address_form_controller.dart';
 import 'package:movegui_admin_panel/util/form_controller.dart';
@@ -14,7 +13,8 @@ abstract class OrderFormController<
   I extends OrderItemModel,
   OM extends OrderModel<I>,
   F extends FormController<M>,
-  FS extends FormService<M,F>>
+  FS extends FormService<M, F>
+>
     extends FormController<OM> {
   final OM order;
   final pickupAddressForm = AddressFormController();
@@ -22,7 +22,7 @@ abstract class OrderFormController<
   AdressModel? selectedPickupAdress;
   AdressModel? selectedDeliveryAdress;
 
-  OrderFormController({required this.order });
+  OrderFormController({required this.order});
 
   void dispose() {
     pickupAddressForm.dispose();
@@ -35,5 +35,4 @@ abstract class OrderFormController<
     pickupAddressForm.clear();
     deliveryAdressForm.clear();
   }
-
 }

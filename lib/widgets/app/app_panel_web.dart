@@ -1,8 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:movegui_admin_panel/consts/widget_constants.dart';
 import 'package:movegui_admin_panel/widgets/app/separator_widget.dart';
 import 'package:movegui_admin_panel/widgets/subtitle_text.dart';
-
 
 class AppPanelWeb extends StatelessWidget {
   final List<Widget> childrens;
@@ -69,7 +68,7 @@ class AppPanelWeb extends StatelessWidget {
                                     ),
                                   ),
                                 ),
-              
+
                                 // Titre centré
                                 Column(
                                   children: [
@@ -77,7 +76,8 @@ class AppPanelWeb extends StatelessWidget {
                                       child: SubtitleTextWidget(
                                         label: title,
                                         fontSize:
-                                            WidgetConstants.subTitleFontSize * 2,
+                                            WidgetConstants.subTitleFontSize *
+                                            2,
                                         color: Colors.white,
                                       ),
                                     ),
@@ -99,7 +99,7 @@ class AppPanelWeb extends StatelessWidget {
                     ),
                   ),
                   ...childrens,
-                  SeparatorWidget(height: WidgetConstants.sepWidgetHeight,)
+                  SeparatorWidget(height: WidgetConstants.sepWidgetHeight),
                 ],
               ),
             ),

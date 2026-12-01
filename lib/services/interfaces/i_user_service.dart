@@ -1,11 +1,8 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:movegui_core/enum/enum_user_role.dart';
 import 'package:movegui_core/models/adress_model.dart';
 import 'package:movegui_core/models/user/user_model.dart';
-
-
-
 
 abstract class IUserService {
   Future<UserModel?> getByUsername(String username);
@@ -20,7 +17,7 @@ abstract class IUserService {
   Future<UserModel?> getCurrentUser(BuildContext context, WidgetRef? ref);
   Future<List<UserModel?>> getSuperAdmins();
   //Future<void> setAdminRole(BuildContext context, String uid);
-  Future<void> setUserRole(BuildContext context , String uid, String role);
+  Future<void> setUserRole(BuildContext context, String uid, String role);
   Future<bool> isAuthorize(UserModel? user);
   Future<bool> isSuperUser(BuildContext context, WidgetRef ref);
   Future<UserModel?> getCurrentUserByMail(String email, WidgetRef ref);
@@ -49,7 +46,7 @@ abstract class IUserService {
   );
   Future<bool> isAdmin(BuildContext context, WidgetRef ref);
   Future<List<UserModel>> getAllModelsByRole(UserRole role);
-    Future<UserModel?> createUserWithoutPassword(
+  Future<UserModel?> createUserWithoutPassword(
     String email,
     UserRole role,
     String firstName,
@@ -60,7 +57,7 @@ abstract class IUserService {
     DateTime birthDate,
   );
 
-    Future<UserModel?> initializeCreatedUserWithLink(
+  Future<UserModel?> initializeCreatedUserWithLink(
     String uuid,
     String email,
     String? resetLink,

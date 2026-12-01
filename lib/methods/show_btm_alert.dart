@@ -1,23 +1,19 @@
+import 'package:material_ui/material_ui.dart';
 
-import 'package:flutter/material.dart';
-
-void showBtmAlert(context , String message){
+void showBtmAlert(BuildContext context, String message) {
   ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
+    SnackBar(
+      elevation: 0,
+      backgroundColor: Colors.transparent,
+      content: Material(
         elevation: 0,
-        backgroundColor: Colors.transparent,
-        content: Material(
-          elevation: 0,
-          color: Colors.red,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(10),
-          ),
-          child: Container(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-            child:  Center(child: Text(message),
-
-            ),
-          ),
+        color: Colors.red,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+          child: Center(child: Text(message)),
         ),
-      ));
+      ),
+    ),
+  );
 }

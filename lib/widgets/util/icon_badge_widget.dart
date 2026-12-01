@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class IconBadgeWidget extends StatelessWidget {
   const IconBadgeWidget({
@@ -21,7 +21,9 @@ class IconBadgeWidget extends StatelessWidget {
       height: surface ?? 52,
       alignment: Alignment.center,
       decoration: BoxDecoration(
-        color: color?.withValues(alpha: 0.13) ?? Theme.of(context).primaryColor.withValues(alpha: 0.13),
+        color:
+            color?.withValues(alpha: 0.13) ??
+            Theme.of(context).primaryColor.withValues(alpha: 0.13),
         shape: BoxShape.circle,
       ),
       child: Icon(icon, color: color, size: size ?? 27),

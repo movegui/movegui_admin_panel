@@ -68,7 +68,7 @@ class PressingSubmitHandler
       reviewCount: form.reviewCount,
       isActive: form.isActive,
       isComplete: form.isCompleted,
-      establishmentCategory: form.establishmentCategory, 
+      establishmentCategory: form.establishmentCategory,
       suppliers: [],
     );
 

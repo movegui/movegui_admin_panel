@@ -1,6 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:faker/faker.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:movegui_admin_panel/services/api_service.dart';
 import 'package:movegui_core/enum/enum_establishment_category.dart';
 import 'package:movegui_core/enum/enum_establishment_type.dart';
@@ -106,7 +106,8 @@ class SeedService {
     rating: 0,
     reviewCount: 0,
     establishmentType: EstablishmentType.laundry,
-    establishmentCategory: EstablishmentCategory.laundry_etablishment, suppliers: [],
+    establishmentCategory: EstablishmentCategory.laundry_etablishment,
+    suppliers: [],
   );
 
   Future<LaundryCatalogItemModel> getGeneratedPressingService() async =>
@@ -123,7 +124,6 @@ class SeedService {
           colorValue: 'blue',
           */
           isActive: true,
-          
         ),
         minPrice: 1000,
         maxPrice: 5000,
@@ -133,8 +133,8 @@ class SeedService {
         createdAt: DateTime.now(),
         description: faker.person.name(),
         isActive: true,
-         productId: '', 
-         establishmentCategory: EstablishmentCategory.laundry_etablishment,
+        productId: '',
+        establishmentCategory: EstablishmentCategory.laundry_etablishment,
       );
 
   Future<PersonModel> getGeneratedPerson() async => PersonModel(
@@ -220,7 +220,7 @@ class SeedService {
         category: faker.company.name(),
         isAvailable: true,
         currency: 'GNF',
-        description: faker.company.name(), 
+        description: faker.company.name(),
         establishmentCategory: EstablishmentCategory.laundry_etablishment,
       );
 }
