@@ -88,7 +88,7 @@ class UserDisplayWidgetState extends State<UserDisplayWidget> {
         DashboardHeader(
           title: widget.title,
           subtitle: widget.subTitle,
-          onPressed: (item) async {
+          onPressed: () async {
             _showCreateMenu(context, widget.title, widget.subTitle);
           },
           buttonText: AppLocalizations.of(context)!.btn_create,

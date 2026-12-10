@@ -75,7 +75,7 @@ class StoreOpenHoursDisplayWidgetState
         DashboardHeader(
           title: widget.title,
           subtitle: widget.subTitle,
-          onPressed: (item) async {},
+          onPressed: () async {},
           buttonText: AppLocalizations.of(context)!.btn_create,
           actions: [],
         ),

@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:movegui_admin_panel/l10n/app_localizations.dart';
+import 'package:movegui_admin_panel/models/dashbord_progression_data_model.dart';
 import 'package:movegui_admin_panel/models/establishment/establishment_details_model.dart';
 import 'package:movegui_admin_panel/models/pressing/pressing_dashboard_model_data.dart';
 import 'package:movegui_admin_panel/models/pressing/pressing_details_model_data.dart';
@@ -11,7 +12,6 @@ import 'package:movegui_admin_panel/viewmodels/module_item_view_model.dart';
 import 'package:movegui_admin_panel/widgets/app/store/store_details_page.dart';
 import 'package:movegui_core/enum/enum_module_type.dart';
 import 'package:movegui_core/enum/enum_user_role.dart';
-import 'package:movegui_core/models/dashboard/dashboard_model_data.dart';
 import 'package:movegui_core/models/dashboard/module_item.dart';
 import 'package:movegui_core/models/laundry/laundry_catalog_item_model.dart';
 import 'package:movegui_core/models/laundry/laundry_model.dart';
@@ -38,7 +38,7 @@ class _PressingDashboardLoader extends StatefulWidget {
     required this.storeId,
   });
 
-  final DashboardModelData stats;
+  final DashbordProgressionDataModel stats;
   final DashboardService service;
   final String storeId;
 

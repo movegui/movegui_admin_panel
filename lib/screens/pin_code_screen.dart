@@ -172,7 +172,7 @@ class _LoginScreenState extends State<ForgetPasswordScreen> {
                               context,
                               MaterialPageRoute(
                                 builder: (context) => const MainScreen(
-                                  pageScreen: DashboardScreen(),
+                                  pageScreen: DashboardScreen(), title: '',
                                 ),
                               ),
                             );

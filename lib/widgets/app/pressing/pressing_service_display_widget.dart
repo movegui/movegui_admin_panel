@@ -14,7 +14,7 @@ import 'package:movegui_admin_panel/widgets/app/dashboard/dashboard_header.dart'
 import 'package:movegui_admin_panel/widgets/app/empty_widget.dart';
 import 'package:movegui_admin_panel/widgets/app/pressing/pressing_service_type_display_widget.dart';
 import 'package:movegui_admin_panel/widgets/app/pressing/pressing_service_list_widget.dart';
-import 'package:movegui_admin_panel/widgets/picker/model_picker.dart';
+import 'package:movegui_admin_panel/widgets/app/shared/picker/model_picker.dart';
 import 'package:movegui_admin_panel/widgets/util/button_widget.dart';
 import 'package:movegui_admin_panel/widgets/util/search_filter_row.dart';
 import 'package:movegui_core/models/laundry/laundry_catalog_item_model.dart';
@@ -178,7 +178,7 @@ class PressingServiceDisplayWidgetState
         DashboardHeader(
           title: widget.title,
           subtitle: widget.subTitle,
-          onPressed: (item) async {
+          onPressed: () async {
             final controllers = [await _addEmptyFormController()];
             await showPressingServiceWidget(
               controllers: controllers,

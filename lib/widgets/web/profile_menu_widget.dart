@@ -152,10 +152,7 @@ class ProfileMenuWidget extends ConsumerWidget {
                 user?.name ?? 'Compte',
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: Theme.of(context).textTheme.bodyMedium!.copyWith(
-                  color: AppColors.onPrimary,
-                  fontSize: 18,
-                ),
+                style: Theme.of(context).textTheme.bodyLarge,
               ),
             ),
 

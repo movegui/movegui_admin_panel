@@ -18,7 +18,7 @@ class PressingConfigPage extends StatelessWidget {
             DashboardHeader(
               title: "Pressing Élégance",
               subtitle: "Gestion complète de votre pressing",
-              onPressed: (item) async {},
+              onPressed: () async {},
             ),
 
             const SizedBox(height: 24),

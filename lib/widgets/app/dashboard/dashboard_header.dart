@@ -1,15 +1,15 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:movegui_admin_panel/consts/app_colors.dart';
 import 'package:movegui_admin_panel/consts/widget_constants.dart';
 import 'package:movegui_admin_panel/l10n/app_localizations.dart';
 import 'package:movegui_admin_panel/responsive.dart';
-import 'package:movegui_admin_panel/widgets/util/button_widget.dart';
-import 'package:movegui_core/models/widget_info.dart';
+import 'package:movegui_admin_panel/widgets/app/shared/button/dashboard_header_button.dart';
 
 class DashboardHeader extends StatelessWidget {
   final String title;
   final String subtitle;
   final String? buttonText;
-  final Future<void> Function(WidgetInfo item) onPressed;
+  final VoidCallback onPressed;
   final List<Widget>? actions;
 
   const DashboardHeader({
@@ -23,103 +23,140 @@ class DashboardHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(WidgetConstants.sepWidget),
-        child: Responsive.isDesktop(context)
-            ? _buidDesktop(context)
-            : _buildMobile(context),
+    return Padding(
+      padding: const EdgeInsets.symmetric(
+        horizontal: WidgetConstants.sepWidget,
+        vertical: 12,
       ),
+      child: Responsive.isDesktop(context)
+          ? _buidDesktop(context)
+          : _buildMobile(context),
     );
   }
 
   Widget _buidDesktop(BuildContext context) {
-    return Row(
-      children: [
-        Navigator.of(context).canPop()
-            ? IconButton(
-                tooltip: AppLocalizations.of(context)!.btn_back,
-                onPressed: () {
-                  Navigator.of(context).pop();
-                },
-                icon: const Icon(Icons.arrow_back),
-              )
-            : SizedBox(),
+    final theme = Theme.of(context);
 
-        const SizedBox(width: 10),
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.center,
+      children: [
+        if (Navigator.of(context).canPop()) ...[
+          IconButton(
+            tooltip: AppLocalizations.of(context)!.btn_back,
+            onPressed: () {
+              Navigator.of(context).pop();
+            },
+            icon: const Icon(Icons.arrow_back_rounded, size: 20),
+          ),
+          const SizedBox(width: 12),
+        ],
 
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
             children: [
-              Text(title, style: Theme.of(context).textTheme.headlineMedium),
-              SizedBox(height: 4),
-              Text(subtitle, style: Theme.of(context).textTheme.bodyMedium),
+              Text(
+                title,
+                style: theme.textTheme.titleLarge?.copyWith(
+                  color: AppColors.primary,
+                  fontSize: 22,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+              const SizedBox(height: 4),
+              Text(
+                subtitle,
+                style: theme.textTheme.bodySmall?.copyWith(
+                  color: AppColors.textSecondary,
+                  fontSize: 13,
+                  fontWeight: FontWeight.w400,
+                ),
+              ),
             ],
           ),
         ),
 
-        ...actions ?? [],
-        const SizedBox(width: 6),
-        ButtonWidget(
+        if (actions != null && actions!.isNotEmpty) ...[
+          ...actions!,
+          const SizedBox(width: 12),
+        ],
+        DashboardHeaderButton(
+          label: buttonText ?? AppLocalizations.of(context)!.btn_create,
+          icon: Icons.add,
           onPressed: onPressed,
-          buttonItem: WidgetInfo(
-            title: buttonText ?? AppLocalizations.of(context)!.btn_create,
-            enabled: true,
-            routeName: '',
-          ),
-          icon: Icon(Icons.add),
-          textStyle: Theme.of(context).textTheme.bodyMedium,
+          width: 130,
         ),
       ],
     );
   }
 
   Widget _buildMobile(BuildContext context) {
+    final theme = Theme.of(context);
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Navigator.of(context).canPop()
-                ? IconButton(
-                    tooltip: AppLocalizations.of(context)!.btn_back,
-                    onPressed: () {
-                      Navigator.of(context).pop();
-                    },
-                    icon: const Icon(Icons.arrow_back),
-                  )
-                : SizedBox(),
-            const SizedBox(width: 10),
+            if (Navigator.of(context).canPop()) ...[
+              IconButton(
+                tooltip: AppLocalizations.of(context)!.btn_back,
+                onPressed: () {
+                  Navigator.of(context).pop();
+                },
+                icon: const Icon(Icons.arrow_back_rounded, size: 20),
+              ),
+              const SizedBox(width: 8),
+            ],
+
             Expanded(
-              child: Text(
-                title,
-                style: Theme.of(context).textTheme.headlineSmall,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    title,
+                    style: theme.textTheme.titleLarge?.copyWith(
+                      color: AppColors.primary,
+                      fontSize: 20,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+
+                  const SizedBox(height: 4),
+
+                  Text(
+                    subtitle,
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      color: AppColors.textSecondary,
+                      fontSize: 12,
+                    ),
+                  ),
+                ],
               ),
             ),
           ],
         ),
-        /*
-        const SizedBox(height: 4),
-        Text(subtitle, style: Theme.of(context).textTheme.bodyMedium),
-        const SizedBox(height: 8),
-        */
+
+        const SizedBox(height: 12),
+
         Align(
           alignment: Alignment.centerRight,
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
+          child: Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            alignment: WrapAlignment.end,
+            crossAxisAlignment: WrapCrossAlignment.center,
             children: [
-              ...actions ?? [],
-              const SizedBox(width: 6),
-              ButtonWidget(
+              ...?actions,
+              DashboardHeaderButton(
+                label: buttonText ?? AppLocalizations.of(context)!.btn_create,
+                icon: Icons.add,
                 onPressed: onPressed,
-                buttonItem: WidgetInfo(
-                  title: buttonText ?? AppLocalizations.of(context)!.btn_create,
-                  enabled: true,
-                  routeName: '',
-                ),
-                icon: const Icon(Icons.add),
-                textStyle: Theme.of(context).textTheme.bodySmall,
+                width: 90,
+                height: 38,
+                fontsize: 14,
               ),
             ],
           ),

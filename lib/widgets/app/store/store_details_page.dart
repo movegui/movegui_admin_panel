@@ -31,7 +31,7 @@ class StoreDetailsPage<M extends EstablishmentModel> extends DashboardPage {
           title: AppLocalizations.of(context)!.pressing_dashboard_title,
           subtitle: AppLocalizations.of(context)!.pressing_dashboard_sub_title,
           buttonText: AppLocalizations.of(context)!.btn_add_pressing,
-          onPressed: (item) async {
+          onPressed: () async {
             context.push(RouteConstants.PRESSING_ADD_ROUTE);
           },
         ),

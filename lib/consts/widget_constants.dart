@@ -11,4 +11,5 @@ class WidgetConstants {
   static const childAspectRatio = 1.2;
   static const mainAxisSpacing = 12.0;
   static const crossAxisSpacing = 12.0;
+  static const dahboardButtonHeight = 48.0;
 }

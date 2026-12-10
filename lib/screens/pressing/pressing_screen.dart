@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 import 'package:movegui_admin_panel/consts/route_constants.dart';
 import 'package:movegui_admin_panel/l10n/app_localizations.dart';
+import 'package:movegui_admin_panel/models/dashbord_progression_data_model.dart';
 import 'package:movegui_admin_panel/models/incomplete_module_configuration_model.dart';
 import 'package:movegui_admin_panel/models/pressing/pressing_dahboard_model.dart';
 import 'package:movegui_admin_panel/models/pressing/pressing_dashboard_model_data.dart';
@@ -15,7 +16,6 @@ import 'package:movegui_admin_panel/viewmodels/module_item_view_model.dart';
 import 'package:movegui_admin_panel/widgets/app/pressing/dashboard/pressing_dashboard_page.dart';
 import 'package:movegui_core/enum/enum_module_type.dart';
 import 'package:movegui_core/enum/enum_user_role.dart';
-import 'package:movegui_core/models/dashboard/dashboard_model_data.dart';
 import 'package:movegui_core/models/dashboard/module_item.dart';
 import 'package:movegui_core/models/laundry/laundry_catalog_item_model.dart';
 import 'package:movegui_core/models/laundry/laundry_model.dart';
@@ -33,7 +33,7 @@ class PressingScreen extends DashboardScreen {
 class _PressingDashboardLoader extends StatefulWidget {
   const _PressingDashboardLoader({required this.stats, required this.service});
 
-  final DashboardModelData stats;
+  final DashbordProgressionDataModel stats;
   final DashboardService service;
 
   @override

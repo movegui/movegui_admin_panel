@@ -5,8 +5,8 @@ import 'package:movegui_admin_panel/l10n/app_localizations.dart';
 import 'package:movegui_admin_panel/responsive.dart';
 import 'package:movegui_admin_panel/util/address_form_controller.dart';
 import 'package:movegui_admin_panel/widgets/input/input_widget.dart';
-import 'package:movegui_admin_panel/widgets/picker/address_type_picker.dart';
-import 'package:movegui_admin_panel/widgets/picker/commune_widget_picker.dart';
+import 'package:movegui_admin_panel/widgets/app/shared/picker/address_type_picker.dart';
+import 'package:movegui_admin_panel/widgets/app/shared/picker/commune_widget_picker.dart';
 import 'package:movegui_admin_panel/widgets/util/layout_buider_widget.dart';
 import 'package:movegui_core/models/adress_model.dart';
 

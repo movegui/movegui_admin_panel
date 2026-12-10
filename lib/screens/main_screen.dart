@@ -12,8 +12,10 @@ import 'package:movegui_core/models/user/user_model.dart';
 import '../responsive.dart';
 
 class MainScreen extends ConsumerStatefulWidget {
-  const MainScreen({super.key, required this.pageScreen});
+  const MainScreen({super.key, required this.pageScreen, required this.title});
+
   final Widget pageScreen;
+  final String title;
 
   @override
   ConsumerState<ConsumerStatefulWidget> createState() => MainScreenState();
@@ -51,15 +53,26 @@ class MainScreenState extends ConsumerState<MainScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: Responsive.isDesktop(context)
-          ? WebAppBar(title: AppLocalizations.of(context)!.movegui_panel)
+          ? WebAppBar(title: widget.title)
           : AppAppbar(
               itemCount: ref.watch(shoppingProviderState).itemCount,
-              title: AppLocalizations.of(context)!.movegui_panel_mobile,
+              title: widget.title,
             ),
 
       drawer: Responsive.isMobile(context) ? DashBoardSideMenu() : null,
+
       body: (currentUser != null && isAuthorize)
-          ? Builder(builder: (context) => SafeArea(child: widget.pageScreen))
+          ? SafeArea(
+              child: Responsive.isDesktop(context)
+                  ? Row(
+                      children: [
+                        DashBoardSideMenu(),
+
+                        Expanded(child: widget.pageScreen),
+                      ],
+                    )
+                  : widget.pageScreen,
+            )
           : Center(
               child: Text(
                 'No Authorization !!!',

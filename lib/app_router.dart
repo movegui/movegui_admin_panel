@@ -5,8 +5,6 @@ import 'package:go_router/go_router.dart';
 import 'package:movegui_admin_panel/consts/route_constants.dart';
 import 'package:movegui_admin_panel/l10n/app_localizations.dart';
 import 'package:movegui_admin_panel/providers/auth_provider.dart';
-import 'package:movegui_admin_panel/providers/providers.dart';
-import 'package:movegui_admin_panel/responsive.dart';
 import 'package:movegui_admin_panel/screens/admin_screen.dart';
 import 'package:movegui_admin_panel/screens/auth/movegui_forgot_password_screen.dart';
 import 'package:movegui_admin_panel/screens/auth/movegui_register_screen.dart';
@@ -25,15 +23,12 @@ import 'package:movegui_admin_panel/screens/pressing/pressing_screen.dart';
 import 'package:movegui_admin_panel/screens/pressing/pressing_services_types_screen.dart';
 import 'package:movegui_admin_panel/widgets/app/admin/add_admin_widget.dart';
 import 'package:movegui_admin_panel/widgets/app/admin/all_admin_widget.dart';
-import 'package:movegui_admin_panel/widgets/app/app_appbar.dart';
 import 'package:movegui_admin_panel/widgets/app/driver/add_driver_widget.dart';
 import 'package:movegui_admin_panel/widgets/app/driver/all_driver_widget.dart';
 import 'package:movegui_admin_panel/widgets/app/employe/add_employe_widget.dart';
 import 'package:movegui_admin_panel/widgets/app/employe/all_employe_widget.dart';
 import 'package:movegui_admin_panel/widgets/app/manager/add_manager_widget.dart';
 import 'package:movegui_admin_panel/widgets/app/manager/all_manager_widget.dart';
-import 'package:movegui_admin_panel/widgets/app/menu/my_menu.dart';
-import 'package:movegui_admin_panel/widgets/web/web_appbar.dart';
 
 class AppRouter {
   static final routerProvider = Provider<GoRouter>((ref) {
@@ -87,11 +82,11 @@ class AppRouter {
           path: RouteConstants.FORGET_PASSWORD_ROUTE,
           builder: (context, state) => MoveguiForgotPasswordScreen(),
         ),
+
         GoRoute(
-          path: RouteConstants.HOME_ROUTE,
-          builder:
-              (context, state) => //  MoveGuiAdminDashboardPage(),
-                  MainScreen(pageScreen: DashboardScreen()),
+          path: RouteConstants.SPLASH_ROUTE,
+          builder: (context, state) =>
+              const Center(child: CircularProgressIndicator()),
         ),
 
         // 🔐 PROTECTED SHELL
@@ -99,7 +94,8 @@ class AppRouter {
           builder: (context, state, child) {
             return Consumer(
               builder: (context, ref, _) {
-                String title;
+                final String title;
+
                 if (state.matchedLocation.startsWith(
                   RouteConstants.STORE_DETAIL_ROUTE,
                 )) {
@@ -107,25 +103,16 @@ class AppRouter {
                 } else {
                   title = getTitle(state.matchedLocation, context, ref);
                 }
-                return Scaffold(
-                  appBar: Responsive.isDesktop(context)
-                      ? WebAppBar(title: title)
-                      : AppAppbar(
-                          itemCount: ref.watch(shoppingProviderState).itemCount,
-                          title: title,
-                        ),
-                  drawer: Responsive.isMobile(context) ? MyMenu() : null,
-                  body: child,
-                );
+
+                return MainScreen(title: title, pageScreen: child);
               },
             );
           },
 
           routes: [
             GoRoute(
-              path: RouteConstants.SPLASH_ROUTE,
-              builder: (context, state) =>
-                  const Center(child: CircularProgressIndicator()),
+              path: RouteConstants.HOME_ROUTE,
+              builder: (context, state) => DashboardScreen(),
             ),
 
             GoRoute(
@@ -152,41 +139,6 @@ class AppRouter {
               path: RouteConstants.PRESSING_TYPE_SERVICE_ROUTE,
               builder: (context, state) => PressingServicesTypesScreen(),
             ),
-            /*
-
-            GoRoute(
-              name: 'storeDetails',
-              path: '${RouteConstants.STORE_DETAIL_ROUTE}/:id',
-              builder: (context, state) {
-                final id = state.pathParameters['id']!;
-                return StoreDetailWidget(storeId: id);
-              },
-            ),
-
-            GoRoute(
-              path: RouteConstants.PROFESSIONEL_ROUTE,
-              builder: (context, state) => ProfessionelScreen(
-                pageScreen: ProfessionnelPage(
-                  addModelWidget: MainPageWidget(
-                    //         widget: ProfessionnelAddWidgetPage(),
-                    buttonItem: ButtonInfo(
-                      title: AppLocalizations.of(context)!.add,
-                      enabled: true,
-                      routeName: RouteConstants.PROFESSIONEL_ADD_ROUTE,
-                    ),
-                  ),
-                  allModelWidget: MainPageWidget(
-                    //    widget: AllProfessionnelWidget(),
-                    buttonItem: ButtonInfo(
-                      title: AppLocalizations.of(context)!.add,
-                      enabled: true,
-                      routeName: RouteConstants.PROFESSIONEL_ALL_ROUTE,
-                    ),
-                  ),
-                ),
-              ),
-            ),
-            */
             GoRoute(
               path: RouteConstants.PROFILE_ROUTE,
               builder: (context, state) {
@@ -314,6 +266,8 @@ class AppRouter {
         return AppLocalizations.of(context)!.manager_add_bar_title;
       case RouteConstants.MANAGER_ALL_ROUTE:
         return AppLocalizations.of(context)!.manager_all_bar_title;
+      case RouteConstants.HOME_ROUTE:
+        return AppLocalizations.of(context)!.dashboard_menu_overview;
       default:
         return '';
     }

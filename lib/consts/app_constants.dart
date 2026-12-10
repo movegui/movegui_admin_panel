@@ -8,8 +8,16 @@ import '../services/assets_manager.dart';
 
 class AppConstants {
   static const name = "MoveGui";
+  static const subTitle = "Administration";
   static const Adresse = "Ratoma";
   static const MAX_ADRESSES = 5;
+  /*
+  static const BI_TODAY = "totday";
+  static const BI_YESTERDAY = "yesterday";
+  static const BI_7_DAYS = "last7days";
+  static const BI_30_DAYS = "last30days";
+    static const BI_90_DAYS = "last90days";
+    */
 
   static const String imageUrl = 'https://i.ibb.co/JM0KMG0/riz-gras.jpg';
   //  'https://i.ibb.co/8r1Ny2n/20-Nike-Air-Force-1-07.png';

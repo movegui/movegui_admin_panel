@@ -12,11 +12,23 @@ class ModuleItemViewModel extends ViewModels<ModuleItem> {
     required this.color,
     required this.value,
     this.onTap,
+    super.subtitle,
+    super.tooltipText,
+    super.subtitleTextStyle,
+    super.titleTextStyle,
+    super.imageUrl,
   });
   final IconData? icon;
   final Color? color;
   final String? value;
   final VoidCallback? onTap;
 
-  static final String commande = 'commande';
+  static final String order = 'order';
+  static final String customer = 'customer';
+  static final String driver = 'driver';
+  static final String revenue = 'revenue';
+  static final String establishment = 'etablissement';
+  static final String activities = 'activities';
+  static final String services = 'services';
+  static final String settings = 'settings';
 }

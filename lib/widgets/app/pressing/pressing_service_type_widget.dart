@@ -4,7 +4,7 @@ import 'package:movegui_admin_panel/consts/widget_constants.dart';
 import 'package:movegui_admin_panel/util/pressing_service_type_form_controller.dart';
 import 'package:movegui_admin_panel/widgets/input/input_name_widget.dart';
 import 'package:movegui_admin_panel/widgets/input/input_widget.dart';
-import 'package:movegui_admin_panel/widgets/picker/price_type_picker.dart';
+import 'package:movegui_admin_panel/widgets/app/shared/picker/price_type_picker.dart';
 import 'package:movegui_admin_panel/widgets/util/layout_buider_widget.dart';
 import 'package:movegui_admin_panel/widgets/util/status_toggle_widget.dart';
 import 'package:movegui_core/models/laundry/laundry_service_type_model.dart';

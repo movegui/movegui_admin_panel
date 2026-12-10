@@ -105,7 +105,7 @@ class AddContactWidgetState extends State<AddContactWidget> {
           DashboardHeader(
             title: widget.title,
             subtitle: widget.subTitle,
-            onPressed: (item) async {
+            onPressed: () async {
               await _addPerson();
             },
             buttonText:

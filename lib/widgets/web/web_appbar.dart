@@ -2,86 +2,88 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:movegui_admin_panel/consts/app_colors.dart';
-import 'package:movegui_admin_panel/consts/app_constants.dart';
 import 'package:movegui_admin_panel/consts/route_constants.dart';
-import 'package:movegui_admin_panel/consts/widget_constants.dart';
 import 'package:movegui_admin_panel/l10n/app_localizations.dart';
 import 'package:movegui_admin_panel/providers/providers.dart';
-import 'package:movegui_admin_panel/widgets/subtitle_text.dart';
-import 'package:movegui_admin_panel/widgets/util/button_widget.dart';
 import 'package:movegui_admin_panel/widgets/web/profile_menu_widget.dart';
-import 'package:movegui_core/models/widget_info.dart';
 
 class WebAppBar extends ConsumerWidget implements PreferredSizeWidget {
   final String title;
-  WebAppBar({super.key, required this.title});
-  final controller = TextEditingController();
-  final focusNode = FocusNode();
+
+  const WebAppBar({super.key, required this.title});
 
   @override
-  Size get preferredSize => Size.fromHeight(kToolbarHeight);
+  Size get preferredSize => const Size.fromHeight(64);
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final user = FirebaseAuth.instance.currentUser;
     final currentUser = ref.watch(userProviderState).user;
-    return Container(
-      color: AppColors.primary,
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 20),
+    final theme = Theme.of(context);
+
+    return Material(
+      color: theme.colorScheme.surface,
+      child: Container(
+        decoration: BoxDecoration(
+          border: Border(
+            bottom: BorderSide(
+              color: theme.dividerColor.withValues(alpha: 0.6),
+            ),
+          ),
+        ),
+        padding: const EdgeInsets.symmetric(horizontal: 24),
         child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Padding(
-              padding: const EdgeInsets.all(8.0),
-              child: ButtonWidget(
-                onPressed: (item) async {
-                  context.push(RouteConstants.HOME_ROUTE);
-                },
-                buttonItem: WidgetInfo(
-                  title: AppConstants.name,
-                  enabled: true,
-                  routeName: '',
-                ),
-                icon: ClipRRect(
-                  borderRadius: BorderRadius.circular(8),
-                  child: Image.asset(
-                    'assets/icons/movegui.jpg',
-                    width: 24,
-                    height: 24,
+            // LEFT
+            Expanded(
+              child: Row(
+                children: [
+                  Text(
+                    'Pilotage',
+                    style: theme.textTheme.bodyMedium?.copyWith(
+                      color: theme.colorScheme.onSurfaceVariant,
+                    ),
                   ),
-                ),
-                textStyle: Theme.of(context).textTheme.headlineMedium!.copyWith(
-                  color: AppColors.onPrimary,
-                ),
+
+                  const SizedBox(width: 10),
+
+                  Icon(
+                    Icons.chevron_right,
+                    size: 18,
+                    color: theme.colorScheme.onSurfaceVariant,
+                  ),
+
+                  const SizedBox(width: 10),
+
+                  Flexible(
+                    child: Text(
+                      title,
+                      overflow: TextOverflow.ellipsis,
+                      style: theme.textTheme.bodyMedium?.copyWith(
+                        fontWeight: FontWeight.w600,
+                        color: theme.colorScheme.onSurface,
+                      ),
+                    ),
+                  ),
+                ],
               ),
             ),
 
-            const SizedBox(width: WidgetConstants.sepWidgetWidth),
-            const Icon(Icons.location_on),
-            //   CurrentPositionWidget(),
-            const SizedBox(width: WidgetConstants.sepWidgetWidth),
+            // RIGHT
+            _EstablishmentSelector(),
 
-            Expanded(
-              child: Center(
-                child: SubtitleTextWidget(
-                  label: title,
-                  color: AppColors.onPrimary,
-                  fontSize: 32,
-                ),
-              ),
+            const SizedBox(width: 12),
+
+            IconButton(
+              tooltip: 'Notifications',
+              onPressed: () {
+                // TODO notifications
+              },
+              icon: const Icon(Icons.notifications_none_rounded),
             ),
 
-            /*
-            Expanded(
-              child: AppSearchWidget(
-                controller: controller,
-                focusNode: focusNode,
-              ),
-            ),
-            */
-            const SizedBox(width: WidgetConstants.sepWidgetWidth),
+            const SizedBox(width: 8),
+
             if (user != null)
               ProfileMenuWidget(user: currentUser)
             else
@@ -95,37 +97,45 @@ class WebAppBar extends ConsumerWidget implements PreferredSizeWidget {
   Widget showConnectionBtn(BuildContext context) {
     return Row(
       children: [
-        Padding(
-          padding: const EdgeInsets.all(8.0),
-          child: ButtonWidget(
-            onPressed: (item) async {
-              context.push(RouteConstants.LOGIN_ROUTE);
-            },
-            buttonItem: WidgetInfo(
-              title: AppLocalizations.of(context)!.label_login_web,
-              enabled: true,
-              routeName: '',
-            ),
-            icon: Icon(Icons.login),
-            textStyle: Theme.of(context).textTheme.headlineSmall,
-          ),
+        TextButton.icon(
+          onPressed: () {
+            context.push(RouteConstants.LOGIN_ROUTE);
+          },
+          icon: const Icon(Icons.login),
+          label: Text(AppLocalizations.of(context)!.label_login_web),
         ),
-        Padding(
-          padding: const EdgeInsets.all(8.0),
-          child: ButtonWidget(
-            onPressed: (item) async {
-              context.push(RouteConstants.REGISTER_ROUTE);
-            },
-            buttonItem: WidgetInfo(
-              title: AppLocalizations.of(context)!.label_registration,
-              enabled: false,
-              routeName: '',
-            ),
-            icon: Icon(Icons.person),
-            textStyle: Theme.of(context).textTheme.headlineSmall,
-          ),
+
+        const SizedBox(width: 8),
+
+        FilledButton.icon(
+          onPressed: () {
+            context.push(RouteConstants.REGISTER_ROUTE);
+          },
+          icon: const Icon(Icons.person_add_outlined),
+          label: Text(AppLocalizations.of(context)!.label_registration),
         ),
       ],
+    );
+  }
+}
+
+class _EstablishmentSelector extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+
+    return OutlinedButton.icon(
+      onPressed: () {
+        // TODO: sélection établissement
+      },
+      icon: const Icon(Icons.storefront_outlined, size: 20),
+      label: const Text('Tous les établissements'),
+      style: OutlinedButton.styleFrom(
+        foregroundColor: theme.colorScheme.onSurface,
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+        side: BorderSide(color: theme.dividerColor),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+      ),
     );
   }
 }

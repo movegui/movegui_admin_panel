@@ -4,6 +4,7 @@ import 'package:movegui_admin_panel/widgets/util/section_container_widget.dart';
 
 class DashBordCards extends ConsumerWidget {
   final String title;
+  final String? subtitle;
   final IconData icon;
   final Widget child;
   final Widget? trailing;
@@ -13,6 +14,7 @@ class DashBordCards extends ConsumerWidget {
     required this.icon,
     required this.child,
     this.trailing,
+    this.subtitle,
     super.key,
   });
 
@@ -31,12 +33,24 @@ class DashBordCards extends ConsumerWidget {
               ),
               const SizedBox(width: 10),
               Expanded(
-                child: Text(
-                  title,
-                  style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                    fontWeight: FontWeight.w700,
-                    color: Theme.of(context).primaryColor,
-                  ),
+                child: Column(
+                  children: [
+                    Text(
+                      title,
+                      style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                        fontWeight: FontWeight.w700,
+                        color: Theme.of(context).primaryColor,
+                      ),
+                    ),
+                    const SizedBox(height: 6),
+                    Text(
+                      subtitle ?? '',
+                      style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                        fontWeight: FontWeight.w700,
+                        color: Colors.grey.shade600,
+                      ),
+                    ),
+                  ],
                 ),
               ),
               ?trailing,

@@ -326,7 +326,7 @@ class MoveGuiDrawer extends ConsumerWidget {
             MenuItem(
               title: l10n.dashboard_menu_all_orders,
               icon: Icons.list_alt,
-              route: '/orders',
+              route: RouteConstants.ORDERS_ROUTE,
               enabled: false,
             ),
             MenuItem(
@@ -395,7 +395,6 @@ class MoveGuiDrawer extends ConsumerWidget {
       ],
     ),
 
-    // Gestion commerciale
     MenuItem(
       title: l10n.dashboard_menu_business_management,
       icon: Icons.business_center_outlined,
@@ -715,23 +714,48 @@ class MoveGuiDrawer extends ConsumerWidget {
     final menuController = ref.read(dashboardMenuProvider);
     final l10n = AppLocalizations.of(context)!;
     final menuItems = _menus(l10n);
-    //  final width = menuState.collapsed ? 82.0 : 280.0;
     final currentUser = ref.watch(userProviderState).user;
+
+    final theme = Theme.of(context);
+    final colorScheme = theme.colorScheme;
+
+    final buttonStyle = Theme.of(context).iconButtonTheme.style?.copyWith(
+      backgroundColor: WidgetStateProperty.resolveWith<Color>((states) {
+        if (states.contains(WidgetState.hovered)) {
+          return AppColors.selectionColor;
+        }
+
+        if (states.contains(WidgetState.pressed)) {
+          return AppColors.selectionColor;
+        }
+
+        return Colors.transparent;
+      }),
+      foregroundColor: WidgetStateProperty.resolveWith<Color>((states) {
+        if (states.contains(WidgetState.hovered)) {
+          return colorScheme.onPrimary;
+        }
+
+        return colorScheme.onSurfaceVariant;
+      }),
+    );
 
     return AnimatedContainer(
       duration: const Duration(milliseconds: 250),
       curve: Curves.easeInOut,
-      width: menuState.collapsed ? 82.0 : 367.0,
-
+      width: menuState.collapsed ? 82.0 : 280.0,
+      decoration: BoxDecoration(
+        color: colorScheme.surface,
+        border: Border(right: BorderSide(color: theme.dividerColor)),
+      ),
       child: Material(
-        color: Theme.of(context).primaryColor,
-        borderRadius: BorderRadius.circular(24),
-        clipBehavior: Clip.antiAlias,
-
+        color: Colors.transparent,
         child: LayoutBuilder(
           builder: (context, constraints) {
+            final isDesktop = Responsive.isDesktop(context);
             final isCollapsed =
-                menuState.collapsed || constraints.maxWidth < 180;
+                isDesktop &&
+                (menuState.collapsed || constraints.maxWidth < 180);
 
             return Column(
               children: [
@@ -742,263 +766,306 @@ class MoveGuiDrawer extends ConsumerWidget {
                   child: AppTitleWidget(isCollapse: isCollapsed),
                 ),
 
-                const Divider(color: Color(0xFFAD5559), height: 1),
+                Divider(color: theme.dividerColor, height: 1),
 
                 const SizedBox(height: WidgetConstants.sepWidget),
 
+                // MENU PRINCIPAL
                 if (!isCollapsed)
-                  MenuSectionTitle(
-                    title: AppLocalizations.of(
-                      context,
-                    )!.menu_principal.toUpperCase(),
-                  ),
+                  MenuSectionTitle(title: l10n.menu_principal.toUpperCase()),
 
                 Expanded(
-                  child: ListView(
-                    padding: const EdgeInsets.symmetric(horizontal: 12),
-                    children: menuItems.map((menu) {
-                      return MenuItemWidget(
-                        menuItem: menu,
-                        isCollapsed: isCollapsed,
-                        expandedItems: menuState.expandedItems,
-                        expansionKey: menu.title,
-                        onExpanded: (key, value) {
-                          menuController.setExpanded(key, value);
-                        },
-                        onNavigate: (menuItem) {
-                          final route = menuItem.route;
+                  child: Scrollbar(
+                    child: ListView(
+                      padding: const EdgeInsets.symmetric(horizontal: 12),
+                      children: menuItems.map((menu) {
+                        return MenuItemWidget(
+                          menuItem: menu,
+                          isCollapsed: isCollapsed,
+                          expandedItems: menuState.expandedItems,
+                          expansionKey: menu.title,
+                          onExpanded: (key, value) {
+                            menuController.setExpanded(key, value);
+                          },
+                          onNavigate: (menuItem) {
+                            final route = menuItem.route;
 
-                          menuController.select(route ?? menuItem.title);
+                            menuController.select(route ?? menuItem.title);
 
-                          if (route != null) {
-                            onNavigate(route);
-                          }
-                        },
-                        selected: menuState.selected,
-                      );
-                    }).toList(),
+                            if (route != null) {
+                              onNavigate(route);
+                            }
+                          },
+                          selected: menuState.selected,
+                        );
+                      }).toList(),
+                    ),
                   ),
                 ),
 
-                if (!isCollapsed)
-                  MenuSectionTitle(
-                    title: AppLocalizations.of(context)!.menu_preferency,
-                  ),
+                // PREFERENCES
+                if (!isCollapsed) MenuSectionTitle(title: l10n.menu_preferency),
 
-                _preferenceItem(
+                _preferenceItemWidget(
+                  context: context,
                   collapsed: isCollapsed,
                   darkMode: menuState.darkMode,
+                  colorScheme: colorScheme,
                   onChanged: (value) {
                     menuController.setDarkMode(value);
                     onThemeChanged?.call(value);
                   },
                 ),
 
-                const Divider(
-                  color: Color(0xFFAD5559),
+                Divider(
+                  color: theme.dividerColor,
                   height: 24,
                   indent: 16,
                   endIndent: 16,
                 ),
 
-                _profile(collapsed: isCollapsed, currentUser: currentUser!),
-
-                const SizedBox(height: 12),
-
-                IconButton(
-                  onPressed: () {
-                    menuController.setCollapsed(!menuState.collapsed);
-                  },
-                  icon: Icon(
-                    menuState.collapsed
-                        ? Icons.keyboard_double_arrow_right
-                        : Icons.keyboard_double_arrow_left,
-                    color: Colors.white,
+                // PROFIL
+                if (currentUser != null)
+                  _profileWidget(
+                    context: context,
+                    collapsed: isCollapsed,
+                    currentUser: currentUser,
+                    colorScheme: colorScheme,
+                    buttonStyle: buttonStyle,
                   ),
-                ),
 
-                const SizedBox(height: 12),
+                const SizedBox(height: 8),
+
+                isDesktop
+                    ? _buildCollapseWidget(
+                        context,
+                        ref,
+                        isCollapsed,
+                        menuState,
+                        menuController,
+                        colorScheme,
+                        buttonStyle,
+                      )
+                    : const SizedBox.shrink(),
+
+                const SizedBox(height: 8),
               ],
             );
           },
         ),
       ),
     );
-
-    /*
-
-    return AnimatedContainer(
-      duration: const Duration(milliseconds: 250),
-      curve: Curves.easeInOut,
-      width: menuState.collapsed ? 82.0 : 367.0,
-      
-      decoration: BoxDecoration(
-        color: Theme.of(context).primaryColor,
-        borderRadius: BorderRadius.circular(24),
-        boxShadow: [
-          BoxShadow(
-            color: Color(0x22000000),
-            blurRadius: 12,
-            offset: Offset(3, 0),
-          ),
-        ],
-      ),
-      
-      child: LayoutBuilder(
-        builder: (context, constraints) {
-          final isCollapsed = menuState.collapsed || constraints.maxWidth < 180;
-
-          return Column(
-            children: [
-              // HEADER
-              Container(
-                height: 82,
-                padding: const EdgeInsets.symmetric(horizontal: 16),
-                child: AppTitleWidget(isCollapse: isCollapsed),
-              ),
-              const Divider(color: Color(0xFFAD5559), height: 1),
-              const SizedBox(height: WidgetConstants.sepWidget),
-              if (!isCollapsed)
-                MenuSectionTitle(
-                  title: AppLocalizations.of(
-                    context,
-                  )!.menu_principal.toUpperCase(),
-                ),
-              Expanded(
-                child: ListView(
-                  padding: const EdgeInsets.symmetric(horizontal: 12),
-                  children: menuItems.map((menu) {
-                    return MenuItemWidget(
-                      menuItem: menu,
-                      isCollapsed: isCollapsed,
-                      expandedItems: menuState.expandedItems,
-                      expansionKey: menu.title,
-                      onExpanded: (key, value) {
-                        menuController.setExpanded(key, value);
-                      },
-                      onNavigate: (menuItem) {
-                        final route = menuItem.route;
-                        menuController.select(route ?? menuItem.title);
-                        if (route != null) onNavigate(route);
-                      },
-                      selected: menuState.selected,
-                    );
-                  }).toList(),
-                ),
-              ),
-
-              // PREFERENCES
-              if (!isCollapsed)
-                MenuSectionTitle(
-                  title: AppLocalizations.of(context)!.menu_preferency,
-                ),
-              _preferenceItem(
-                collapsed: isCollapsed,
-                darkMode: menuState.darkMode,
-                onChanged: (value) {
-                  menuController.setDarkMode(value);
-                  onThemeChanged?.call(value);
-                },
-              ),
-
-              const Divider(
-                color: Color(0xFFAD5559),
-                height: 24,
-                indent: 16,
-                endIndent: 16,
-              ),
-
-              // USER PROFILE
-              _profile(collapsed: isCollapsed, currentUser: currentUser!),
-
-              const SizedBox(height: 12),
-
-              // COLLAPSE BUTTON
-              IconButton(
-                onPressed: () =>
-                    menuController.setCollapsed(!menuState.collapsed),
-                icon: Icon(
-                  menuState.collapsed
-                      ? Icons.keyboard_double_arrow_right
-                      : Icons.keyboard_double_arrow_left,
-                  color: Colors.white,
-                ),
-              ),
-
-              const SizedBox(height: 12),
-            ],
-          );
-        },
-      ),
-    );
-    */
   }
 
-  Widget _preferenceItem({
+  Widget _buildCollapseWidget(
+    BuildContext context,
+    WidgetRef ref,
+    bool isCollapsed,
+    DashboardMenuState menuState,
+    DashboardMenuState menuController,
+    ColorScheme colorScheme,
+    ButtonStyle? buttonStyle,
+  ) {
+    return Padding(
+      padding: EdgeInsets.symmetric(horizontal: isCollapsed ? 8 : 16),
+      child: Align(
+        alignment: Alignment.center,
+
+        child: IconButton(
+          tooltip: isCollapsed
+              ? AppLocalizations.of(context)!.tooltip_btn_menu_colapse_yes
+              : AppLocalizations.of(context)!.tooltip_btn_menu_colapse_no,
+          onPressed: () {
+            menuController.setCollapsed(!menuState.collapsed);
+          },
+          style:
+              buttonStyle ??
+              IconButton.styleFrom(
+                foregroundColor: Theme.of(context).colorScheme.onSurfaceVariant,
+                backgroundColor: Colors.transparent,
+              ),
+
+          /*
+           Theme.of(context).iconButtonTheme.style?.copyWith(
+            backgroundColor: WidgetStateProperty.resolveWith<Color>((states) {
+              if (states.contains(WidgetState.hovered)) {
+                return AppColors.selectionColor;
+              }
+
+              if (states.contains(WidgetState.pressed)) {
+                return AppColors.selectionColor;
+              }
+
+              return Colors.transparent;
+            }),
+            foregroundColor: WidgetStateProperty.resolveWith<Color>((states) {
+              if (states.contains(WidgetState.hovered)) {
+                return colorScheme.onPrimary;
+              }
+
+              return colorScheme.onSurfaceVariant;
+            }),
+          ),
+          */
+          icon: Icon(
+            isCollapsed
+                ? Icons.keyboard_double_arrow_right_rounded
+                : Icons.keyboard_double_arrow_left_rounded,
+            size: 20,
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _preferenceItemWidget({
+    required BuildContext context,
     required bool collapsed,
     required bool darkMode,
     required ValueChanged<bool> onChanged,
+    ColorScheme? colorScheme,
   }) {
-    return ListTile(
-      dense: true,
-      leading: Icon(
-        darkMode ? Icons.dark_mode : Icons.light_mode,
-        color: Colors.white,
-      ),
-      title: collapsed
-          ? null
-          : const Text(
-              'Mode sombre',
-              style: TextStyle(color: Colors.white, fontSize: 13),
-            ),
-      trailing: collapsed
-          ? null
-          : Switch(
-              value: darkMode,
-              activeThumbColor: Colors.white,
-              activeTrackColor: AppColors.selectedColor,
-              onChanged: onChanged,
-            ),
-    );
-  }
-
-  Widget _profile({required bool collapsed, required UserModel currentUser}) {
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 12),
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
       child: ListTile(
         dense: true,
         contentPadding: const EdgeInsets.symmetric(horizontal: 8),
-        leading: const CircleAvatar(
-          backgroundColor: Color(0xFFF5DCDD),
-          child: Icon(Icons.person, color: AppColors.burgundy),
+        leading: Icon(
+          darkMode ? Icons.dark_mode_outlined : Icons.light_mode_outlined,
+          size: 20,
+          color: colorScheme?.onSurfaceVariant ?? Colors.transparent,
         ),
         title: collapsed
             ? null
             : Text(
-                (currentUser.personModel?.name.isNotEmpty ?? false)
-                    ? currentUser.personModel!.name
-                    : currentUser.name.isNotEmpty
-                    ? currentUser.name
-                    : currentUser.role.name,
+                AppLocalizations.of(context)!.dark_mode_title,
                 style: TextStyle(
-                  color: Colors.white,
-                  fontSize: 13,
-                  fontWeight: FontWeight.bold,
+                  color: colorScheme?.onSurfaceVariant ?? Colors.transparent,
+                  fontSize: 14,
+                  fontWeight: FontWeight.w500,
                 ),
-              ),
-        subtitle: collapsed
-            ? null
-            : Text(
-                currentUser.personModel?.email ??
-                    currentUser.personModel?.phone ??
-                    'Email non disponible',
-                style: TextStyle(color: Color(0xFFE8BFC1), fontSize: 10),
               ),
         trailing: collapsed
             ? null
+            : Switch(
+                value: darkMode,
+                onChanged: onChanged,
+                activeThumbColor: Colors.white,
+                activeTrackColor: AppColors.burgundy,
+                inactiveThumbColor:
+                    colorScheme?.onSurfaceVariant ?? Colors.transparent,
+                inactiveTrackColor:
+                    colorScheme?.surfaceContainerHighest ?? Colors.transparent,
+                trackOutlineColor: WidgetStatePropertyAll(
+                  colorScheme?.outlineVariant ?? Colors.transparent,
+                ),
+                trackOutlineWidth: const WidgetStatePropertyAll(1),
+              ),
+      ),
+    );
+  }
+
+  Widget _profileWidget({
+    required BuildContext context,
+    required bool collapsed,
+    required UserModel currentUser,
+    ColorScheme? colorScheme,
+    ButtonStyle? buttonStyle,
+  }) {
+    final displayName = (currentUser.personModel?.name.isNotEmpty ?? false)
+        ? currentUser.personModel!.name
+        : currentUser.name.isNotEmpty
+        ? currentUser.name
+        : currentUser.role.name;
+
+    final contact =
+        currentUser.personModel?.email ??
+        currentUser.personModel?.phone ??
+        'Email non disponible';
+
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 12),
+      child: ListTile(
+        dense: true,
+
+        contentPadding: const EdgeInsets.symmetric(horizontal: 6),
+
+        leading: CircleAvatar(
+          radius: 18,
+          backgroundColor: AppColors.burgundy.withValues(alpha: 0.10),
+          child: Icon(
+            Icons.person_outline,
+            color: colorScheme?.onSurface ?? Colors.transparent,
+            size: 19,
+          ),
+        ),
+
+        title: collapsed
+            ? null
+            : Text(
+                displayName,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  color: colorScheme?.onSurface ?? Colors.transparent,
+                  fontSize: 13,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+
+        subtitle: collapsed
+            ? null
+            : Text(
+                contact,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  color: colorScheme?.onSurfaceVariant ?? Colors.transparent,
+                  fontSize: 10,
+                ),
+              ),
+
+        trailing: collapsed
+            ? null
             : IconButton(
+                tooltip: AppLocalizations.of(context)!.profile_menu_logout,
                 onPressed: onLogout,
-                icon: const Icon(Icons.logout, color: Colors.white, size: 19),
+                style:
+                    buttonStyle ??
+                    IconButton.styleFrom(
+                      foregroundColor: Theme.of(
+                        context,
+                      ).colorScheme.onSurfaceVariant,
+                      backgroundColor: Colors.transparent,
+                    ),
+
+                /*
+                 Theme.of(context).iconButtonTheme.style?.copyWith(
+                  backgroundColor: WidgetStateProperty.resolveWith<Color>((
+                    states,
+                  ) {
+                    if (states.contains(WidgetState.hovered)) {
+                      return AppColors.selectionColor;
+                    }
+
+                    if (states.contains(WidgetState.pressed)) {
+                      return AppColors.selectionColor;
+                    }
+
+                    return Colors.transparent;
+                  }),
+                  foregroundColor: WidgetStateProperty.resolveWith<Color>((
+                    states,
+                  ) {
+                    if (states.contains(WidgetState.hovered)) {
+                      return colorScheme?.onPrimary ?? Colors.transparent;
+                    }
+
+                    return colorScheme?.onSurfaceVariant ?? Colors.transparent;
+                  }),
+                ),
+                */
+                icon: Icon(Icons.logout_rounded),
               ),
       ),
     );

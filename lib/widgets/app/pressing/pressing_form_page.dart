@@ -312,7 +312,7 @@ class PressingFormPageState extends State<PressingFormPage> {
                   subtitle: AppLocalizations.of(
                     context,
                   )!.pressing_add_dashboard_sub_title,
-                  onPressed: (item) async {
+                  onPressed: () async {
                     context.go(RouteConstants.PRESSING_ALL_ROUTE);
                   },
                   buttonText: AppLocalizations.of(context)!.btn_all_cleaners,

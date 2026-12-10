@@ -1,7 +1,10 @@
+import 'dart:math' as math;
+
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:faker/faker.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:movegui_admin_panel/services/api_service.dart';
+import 'package:movegui_admin_panel/widgets/app/shared/order_evolution_panel.dart';
 import 'package:movegui_core/enum/enum_establishment_category.dart';
 import 'package:movegui_core/enum/enum_establishment_type.dart';
 import 'package:movegui_core/enum/enum_user_role.dart';
@@ -223,4 +226,47 @@ class SeedService {
         description: faker.company.name(),
         establishmentCategory: EstablishmentCategory.laundry_etablishment,
       );
+
+  Future<Map<String, int>> orderEvolutionData(
+    OrderEvolutionPeriod period,
+  ) async {
+    final now = DateTime.now();
+
+    final int count = switch (period) {
+      OrderEvolutionPeriod.oneDay => 24,
+      OrderEvolutionPeriod.oneWeek => 7,
+      OrderEvolutionPeriod.oneMonth => 30,
+      OrderEvolutionPeriod.sixMonths => 6,
+      OrderEvolutionPeriod.oneYear => 12,
+      OrderEvolutionPeriod.max => 36,
+    };
+    final random = math.Random(42);
+    final Map<String, int> data = {};
+
+    for (int i = 0; i < count; i++) {
+      late final String key;
+
+      if (period == OrderEvolutionPeriod.oneDay) {
+        key = '${i.toString().padLeft(2, '0')}H';
+      } else {
+        late final DateTime date;
+
+        if (period == OrderEvolutionPeriod.oneWeek ||
+            period == OrderEvolutionPeriod.oneMonth) {
+          date = DateTime(now.year, now.month, now.day - (count - 1 - i));
+        } else {
+          date = DateTime(now.year, now.month - (count - 1 - i), 1);
+        }
+
+        key =
+            '${date.year}-'
+            '${date.month.toString().padLeft(2, '0')}-'
+            '${date.day.toString().padLeft(2, '0')}';
+      }
+
+      data[key] = 5 + random.nextInt(40);
+    }
+
+    return data;
+  }
 }

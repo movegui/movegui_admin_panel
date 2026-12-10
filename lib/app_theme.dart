@@ -3,32 +3,39 @@ import 'package:movegui_admin_panel/consts/app_colors.dart';
 
 class AppTheme {
   static bool isLightTheme = true;
+
   static ThemeData lightTheme = ThemeData(
     useMaterial3: true,
 
-    scaffoldBackgroundColor: const Color.fromARGB(255, 196, 191, 211),
+    scaffoldBackgroundColor: AppColors.lightBackground,
 
-    colorScheme: ColorScheme.light(
+    colorScheme: const ColorScheme.light(
       primary: AppColors.primary,
       onPrimary: AppColors.onPrimary,
       surface: AppColors.card,
       onSurface: AppColors.primary,
       error: AppColors.error,
+      outline: AppColors.border,
+      outlineVariant: AppColors.border,
     ),
 
     cardTheme: _cardTheme(AppColors.card),
+
     inputDecorationTheme: _inputDecorationTheme(),
     elevatedButtonTheme: _elevatedButtonTheme(),
     scrollbarTheme: _scrollbarTheme(),
     textTheme: _textTheme(),
     iconButtonTheme: _iconButtonTheme(),
+
     iconTheme: const IconThemeData(color: AppColors.primary),
+
     dropdownMenuTheme: DropdownMenuThemeData(
       textStyle: _textTheme().bodyMedium,
-      menuStyle: MenuStyle(
-        backgroundColor: WidgetStatePropertyAll(AppColors.primary),
+      menuStyle: const MenuStyle(
+        backgroundColor: WidgetStatePropertyAll(AppColors.card),
       ),
     ),
+
     switchTheme: _switchThemeData(),
   );
 
@@ -146,14 +153,14 @@ class AppTheme {
             return AppColors.selectionColor;
           }
 
-          return AppColors.primary;
+          return Colors.transparent;
         }),
         foregroundColor: WidgetStateProperty.resolveWith<Color>((states) {
           if (states.contains(WidgetState.hovered)) {
             return AppColors.onPrimary;
           }
 
-          return AppColors.onPrimary;
+          return AppColors.primary;
         }),
         iconSize: WidgetStateProperty.all(20),
       ),

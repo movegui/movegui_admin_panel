@@ -21,39 +21,7 @@ class ButtonWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final buttonStyle = Theme.of(context).elevatedButtonTheme.style;
     return ElevatedButton.icon(
-      style: ButtonStyle(
-        padding: WidgetStateProperty.all(const EdgeInsets.all(8.0)),
-        shape: WidgetStateProperty.all(
-          RoundedRectangleBorder(borderRadius: BorderRadius.circular(12.0)),
-        ),
-        backgroundColor: WidgetStateProperty.resolveWith<Color>((states) {
-          if (states.contains(WidgetState.hovered)) {
-            return buttonItem.enabled
-                ? AppColors.selectionColor
-                : AppColors.disabled; // hover color
-          }
-          if (states.contains(WidgetState.pressed)) {
-            return buttonItem.enabled
-                ? AppColors.selectionColor
-                : AppColors.disabled;
-          }
-          return buttonItem.enabled
-              ? (buttonStyle?.backgroundColor?.resolve({}) ??
-                    AppColors.disabled)
-              : AppColors.disabled;
-        }),
-        foregroundColor: WidgetStateProperty.resolveWith<Color>((states) {
-          if (states.contains(WidgetState.hovered)) {
-            return buttonItem.enabled ? AppColors.primary : AppColors.disabled;
-          }
-          return buttonItem.enabled
-              ? (buttonStyle?.backgroundColor?.resolve({}) ??
-                    AppColors.disabled)
-              : AppColors.disabled;
-        }),
-      ),
       icon: icon ?? const SizedBox(),
       label: Text(
         buttonItem.title,

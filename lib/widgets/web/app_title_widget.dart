@@ -8,6 +8,8 @@ class AppTitleWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colorScheme = theme.colorScheme;
     return LayoutBuilder(
       builder: (context, constraints) {
         final showTitle = constraints.maxWidth > 200 && !isCollapse;
@@ -17,7 +19,7 @@ class AppTitleWidget extends StatelessWidget {
               height: 42,
               width: 42,
               decoration: BoxDecoration(
-                color: Colors.white,
+                color: colorScheme.surface,
                 borderRadius: BorderRadius.circular(12),
               ),
               alignment: Alignment.center,
@@ -39,15 +41,18 @@ class AppTitleWidget extends StatelessWidget {
                   children: [
                     Text(
                       AppConstants.name,
-                      style: TextStyle(
-                        color: Theme.of(context).colorScheme.onPrimary,
-                        fontSize: 27,
+                      style: theme.textTheme.bodyLarge?.copyWith(
+                        color: colorScheme.onSurface,
                         fontWeight: FontWeight.bold,
+                        fontSize: 32,
                       ),
                     ),
                     Text(
-                      'Administration',
-                      style: TextStyle(color: Color(0xFFE8BFC1), fontSize: 18),
+                      AppConstants.subTitle,
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        color: colorScheme.onSurfaceVariant,
+                        fontSize: 18,
+                      ),
                     ),
                   ],
                 ),

@@ -59,4 +59,7 @@ class RouteConstants {
   static const NOTIFICATIONS_ROUTE = '/notifications';
   static const ORDERS_ROUTE = '/orders';
   static const DELIVERIES_ROUTE = '/deliveries';
+  static const USERS_ROUTE = '/users';
+  static const ESTABLISHMENTS_ROUTE = '/establishments';
+  static const Activities_ROUTE = '/activities';
 }

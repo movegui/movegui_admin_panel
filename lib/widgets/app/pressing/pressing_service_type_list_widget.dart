@@ -81,7 +81,7 @@ class PressingServiceTypeListWidgetState
           subtitle: AppLocalizations.of(
             context,
           )!.pressing_service_type_add_dashboard_sub_title,
-          onPressed: (item) async {
+          onPressed: () async {
             await addService();
           },
           buttonText: AppLocalizations.of(context)!.btn_create,

@@ -20,7 +20,7 @@ import 'package:movegui_admin_panel/widgets/app/dashboard/dashboard_page.dart';
 import 'package:movegui_admin_panel/widgets/app/module_configuration_widget.dart';
 import 'package:movegui_admin_panel/widgets/app/pressing/dashboard/pressing_kpi_card.dart';
 import 'package:movegui_admin_panel/widgets/app/pressing/pressing_service_type_list_widget.dart';
-import 'package:movegui_admin_panel/widgets/picker/model_picker.dart';
+import 'package:movegui_admin_panel/widgets/app/shared/picker/model_picker.dart';
 import 'package:movegui_admin_panel/widgets/util/button_widget.dart';
 import 'package:movegui_admin_panel/widgets/util/form_card_widget.dart';
 import 'package:movegui_admin_panel/widgets/util/search_filter_row.dart';
@@ -66,7 +66,7 @@ class ModelTypesDahsboardPage<M extends TypesModel> extends DashboardPage {
             context,
           )!.pressing_services_types_subtitle,
           buttonText: AppLocalizations.of(context)!.btn_create,
-          onPressed: (item) async {
+          onPressed: () async {
             final seedService = getIt<SeedService>();
             final formController = PressingServiceTypeFormController();
             LaundryServiceTypeModel? serviceTypeDataTest;

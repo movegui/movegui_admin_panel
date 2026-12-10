@@ -1304,6 +1304,12 @@ class AppLocalizationsFr extends AppLocalizations {
   String get tooltip_delete => 'Supprimer';
 
   @override
+  String get tooltip_btn_menu_colapse_yes => 'Developpe the menu';
+
+  @override
+  String get tooltip_btn_menu_colapse_no => 'Reduce the menu';
+
+  @override
   String get profile_menu_invite_people => 'Inviter un proche';
 
   @override
@@ -1331,7 +1337,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get profile_menu_delete_account => 'Supprimer Compte';
 
   @override
-  String get profile_menu_logout => 'Deconnexion';
+  String get profile_menu_logout => 'Déconnexion';
 
   @override
   String get profile_menu_login => 'Connexion';
@@ -1416,7 +1422,7 @@ class AppLocalizationsFr extends AppLocalizations {
       'Merci de nous faire confiance l\'équipe MoveGui';
 
   @override
-  String get dashbord_movegui_title => 'Tableau de Configuration MoveGui';
+  String get dashbord_movegui_title => 'Tableau de bord';
 
   @override
   String get dashbord_movegui_sub_title =>
@@ -1605,4 +1611,55 @@ class AppLocalizationsFr extends AppLocalizations {
   String recent_activity_description_updated(Object establishmentName) {
     return '$establishmentName à été modifié avec success';
   }
+
+  @override
+  String get dark_mode_title => 'Mode Sombre';
+
+  @override
+  String get today_title => 'Aujourd\'hui';
+
+  @override
+  String get income_title => 'Revenus';
+
+  @override
+  String get income_subtitle => 'Revenus générés par les commandes';
+
+  @override
+  String get activities_title => 'Activités';
+
+  @override
+  String get last_7_days => '7 derniers jours';
+
+  @override
+  String get yesterday => 'Hier';
+
+  @override
+  String get last_30_days => '30 derniers jours';
+
+  @override
+  String get last_90_days => '90 derniers jours';
+
+  @override
+  String get period_title => 'Période';
+
+  @override
+  String get order_evolution_title => 'Évolution des commandes';
+
+  @override
+  String get oneDay => '1J';
+
+  @override
+  String get oneWeek => '1S';
+
+  @override
+  String get oneMonth => '1M';
+
+  @override
+  String get sixMonths => '6M';
+
+  @override
+  String get oneYear => '1Y';
+
+  @override
+  String get max => 'MAX';
 }

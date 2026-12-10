@@ -55,7 +55,7 @@ class AllPressingPageState extends ConsumerState<AllPressingPage> {
           subtitle: AppLocalizations.of(
             context,
           )!.pressing_all_dashboard_sub_title,
-          onPressed: (item) async {
+          onPressed: () async {
             context.go(RouteConstants.PRESSING_ADD_ROUTE);
           },
           buttonText: AppLocalizations.of(context)!.btn_add_pressing,
