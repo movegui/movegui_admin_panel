@@ -11,5 +11,6 @@ class SuppliersService extends ModelService<SupplierModel> {
   }
 
   @override
-  SupplierModel Function(Map<String, dynamic> json) get fromJson => SupplierModel.fromJson;
+  SupplierModel Function(Map<String, dynamic> json) get fromJson =>
+      SupplierModel.fromJson;
 }

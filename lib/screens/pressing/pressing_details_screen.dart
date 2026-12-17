@@ -143,8 +143,7 @@ class _PressingDashboardLoaderState extends State<_PressingDashboardLoader> {
     );
   }
 
-
-/*
+  /*
   Future<List<ModuleItemViewModel>> getConfiguredModules(
     PressingDashboardModelData data,
   ) async {

@@ -22,7 +22,8 @@ class _FilterWidgetState extends State<FilterWidget> {
   @override
   void initState() {
     super.initState();
-    selectedFilter = widget.initialFilter ??
+    selectedFilter =
+        widget.initialFilter ??
         (widget.filters.isNotEmpty ? widget.filters.first : null);
   }
 
@@ -54,10 +55,7 @@ class _FilterWidgetState extends State<FilterWidget> {
       },
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 200),
-        padding: const EdgeInsets.symmetric(
-          horizontal: 13,
-          vertical: 8,
-        ),
+        padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 8),
         decoration: BoxDecoration(
           color: active
               ? Theme.of(context).primaryColor

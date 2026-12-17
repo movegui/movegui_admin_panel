@@ -12,8 +12,6 @@ import 'package:movegui_admin_panel/widgets/app/dashboard/dashbord_content_page.
 import 'package:movegui_admin_panel/widgets/app/menu/menu_item.dart';
 import 'package:movegui_admin_panel/widgets/app/shared/picker/business_analytics_picker_widget.dart';
 
-
-
 class DashboardPage extends StatelessWidget {
   const DashboardPage({super.key, required this.stats, required this.service});
   final DashbordProgressionDataModel stats;
@@ -71,7 +69,7 @@ class DashboardPage extends StatelessWidget {
                 height: WidgetConstants.dahboardButtonHeight,
                 child: BusinessAnalyticsPickerWidget(
                   onPeriodChanged: (ModelViewModel? value) {
-               //    print('value change');
+                    //    print('value change');
                   },
                 ),
               ),

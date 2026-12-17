@@ -6,22 +6,13 @@ class TableHeaderWidget extends StatelessWidget {
 
   const TableHeaderWidget({super.key, required this.headerNames});
 
-  static const TextStyle _headerStyle = TextStyle(
-    fontSize: 12,
-    fontWeight: FontWeight.w600,
-    color: Color(0xFF64748B),
-  );
-
   @override
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 6),
       child: Row(
         children: [
-          ...headerNames.map(
-            (header) =>
-                DisplayWidgetTitle(text: header),
-          ),
+          ...headerNames.map((header) => DisplayWidgetTitle(text: header)),
         ],
       ),
     );

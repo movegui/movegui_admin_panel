@@ -22,7 +22,7 @@ class AlertsPanel extends StatelessWidget {
             )
           : Column(
               children: modules
-                  .map((module) => PanelItemWidget(viewModel: module,))
+                  .map((module) => PanelItemWidget(viewModel: module))
                   .toList(),
             ),
     );

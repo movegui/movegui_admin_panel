@@ -55,49 +55,57 @@ void initServices(Env env) {
     () => SuperMarktsService(api: api, seedService: getIt<SeedService>()),
   );
   getIt.registerLazySingleton<EstablishmentMembersService>(
-    () => EstablishmentMembersService(api: api, seedService: getIt<SeedService>()),
+    () => EstablishmentMembersService(
+      api: api,
+      seedService: getIt<SeedService>(),
+    ),
   );
   getIt.registerLazySingleton<PressingService>(
     () => PressingService(
       api: api,
       userService: UserService(api: api, seedService: getIt<SeedService>()),
       fromJsonService: LaundryCatalogItemModel.fromJson,
-      establishmentMembersService: EstablishmentMembersService(api: api, seedService: getIt<SeedService>()),
-      seedService: getIt<SeedService>()
+      establishmentMembersService: EstablishmentMembersService(
+        api: api,
+        seedService: getIt<SeedService>(),
+      ),
+      seedService: getIt<SeedService>(),
     ),
   );
   getIt.registerLazySingleton<ProfessionnelService>(
     () => ProfessionnelService(api: api, seedService: getIt<SeedService>()),
   );
   getIt.registerLazySingleton<PressingServicesTypesService>(
-    () => PressingServicesTypesService(api: api, seedService: getIt<SeedService>()),
+    () => PressingServicesTypesService(
+      api: api,
+      seedService: getIt<SeedService>(),
+    ),
   );
-  getIt.registerLazySingleton<UserService>(() => UserService(api: api, seedService: getIt<SeedService>()));
+  getIt.registerLazySingleton<UserService>(
+    () => UserService(api: api, seedService: getIt<SeedService>()),
+  );
   getIt.registerLazySingleton<ImageService>(() => ImageService());
   getIt.registerLazySingleton<AddressService>(() => AddressService(api: api));
   getIt.registerLazySingleton<SeedService>(
     () => SeedService(api: api, faker: Faker()),
   );
-      getIt.registerLazySingleton<RecentActiviesService>(
-    () => RecentActiviesService(
-      api: api,
-      seedService: getIt<SeedService>(),
-    ),
+  getIt.registerLazySingleton<RecentActiviesService>(
+    () => RecentActiviesService(api: api, seedService: getIt<SeedService>()),
   );
   getIt.registerLazySingleton<DashboardService>(
     () => DashboardService(
       api: api,
       seedService: getIt<SeedService>(),
       userService: getIt<UserService>(),
-      recentActiviesService: getIt<RecentActiviesService>()
+      recentActiviesService: getIt<RecentActiviesService>(),
     ),
   );
-    getIt.registerLazySingleton<DashboardService<EstablishmentOrderViewModel>>(
+  getIt.registerLazySingleton<DashboardService<EstablishmentOrderViewModel>>(
     () => DashboardService(
       api: api,
       seedService: getIt<SeedService>(),
       userService: getIt<UserService>(),
-       recentActiviesService: getIt<RecentActiviesService>()
+      recentActiviesService: getIt<RecentActiviesService>(),
     ),
   );
 

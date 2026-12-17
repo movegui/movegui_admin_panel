@@ -6,5 +6,5 @@ abstract class Env {
   AppEnv get currentEnv;
   String get port;
   String get baseUrl => '$apiUrl:$port';
-   bool get enableDemoData;
+  bool get enableDemoData;
 }

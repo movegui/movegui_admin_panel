@@ -28,7 +28,7 @@ class _CardsGridState extends State<CardsGrid> {
       AppLocalizations.of(context)!.module_pastry_name,
       AppLocalizations.of(context)!.module_super_market_name,
       AppLocalizations.of(context)!.module_pressing_name,
-      AppLocalizations.of(context)!.module_profession_name,
+      AppLocalizations.of(context)!.module_professional_name,
     ];
     return myTitles;
   }

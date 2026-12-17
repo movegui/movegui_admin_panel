@@ -1,4 +1,3 @@
-
 import 'package:movegui_admin_panel/viewmodels/module_item_view_model.dart';
 import 'package:movegui_core/enum/enum_kpi_type.dart';
 import 'package:movegui_core/enum/enum_module_type.dart';

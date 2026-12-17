@@ -1,4 +1,3 @@
-
 import 'package:material_ui/material_ui.dart';
 import 'package:movegui_admin_panel/methods/functions.dart';
 import 'package:movegui_admin_panel/viewmodels/establishment_order_view_model.dart';
@@ -11,10 +10,7 @@ class TableDashboardRowWidget<M extends EstablishmentOrderViewModel>
     extends StatelessWidget {
   final M order;
 
-  const TableDashboardRowWidget({
-    super.key,
-    required this.order,
-  });
+  const TableDashboardRowWidget({super.key, required this.order});
 
   @override
   Widget build(BuildContext context) {
@@ -26,23 +22,17 @@ class TableDashboardRowWidget<M extends EstablishmentOrderViewModel>
     const secondaryTextColor = Color(0xFF858585);
 
     return Container(
-      padding: const EdgeInsets.symmetric(
-        vertical: 10,
-      ),
+      padding: const EdgeInsets.symmetric(vertical: 10),
       decoration: const BoxDecoration(
         color: Colors.white,
-        border: Border(
-          bottom: BorderSide(
-            color: Color(0xFFEEEEEE),
-            width: 1,
-          ),
-        ),
+        border: Border(bottom: BorderSide(color: Color(0xFFEEEEEE), width: 1)),
       ),
       child: Row(
         children: [
           // Date
           DisplayWidget(
-            text: '$day ${order.createdAt.hour.toString().padLeft(2, '0')}:'
+            text:
+                '$day ${order.createdAt.hour.toString().padLeft(2, '0')}:'
                 '${order.createdAt.minute.toString().padLeft(2, '0')}',
             color: secondaryTextColor,
           ),
@@ -72,11 +62,7 @@ class TableDashboardRowWidget<M extends EstablishmentOrderViewModel>
           ),
 
           // Statut
-          Expanded(
-            child: StatusOrderWidget(
-              status: order.status,
-            ),
-          ),
+          Expanded(child: StatusOrderWidget(status: order.status)),
         ],
       ),
     );

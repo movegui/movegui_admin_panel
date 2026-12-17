@@ -581,8 +581,8 @@ class DashboardService<M extends OrderViewModel> extends AbstractService {
     return userService.getCustomerData(customerId: customerId);
   }
 
- Stream<List<RecentActivityViewModel>> getRecentActivities() {
-    return  recentActiviesService.getRecentActivities();
+  Stream<List<RecentActivityViewModel>> getRecentActivities() {
+    return recentActiviesService.getRecentActivities();
   }
 
   @override

@@ -11,5 +11,6 @@ class RestaurantsService extends ModelService<RestaurantModel> {
   }
 
   @override
-  RestaurantModel Function(Map<String, dynamic> json) get fromJson => RestaurantModel.fromJson;
+  RestaurantModel Function(Map<String, dynamic> json) get fromJson =>
+      RestaurantModel.fromJson;
 }

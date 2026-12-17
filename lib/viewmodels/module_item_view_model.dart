@@ -66,5 +66,4 @@ class ModuleItemViewModel extends ViewModels<ModuleItem<Model>> {
       moduleType: moduleType,
     );
   }
-
 }

@@ -18,12 +18,11 @@ abstract class EstablishmentService<
     required super.seedService,
     required this.establishmentMembersService,
     required this.userService,
-    this.fromJsonService, 
+    this.fromJsonService,
   });
   final S Function(Map<String, dynamic> json)? fromJsonService;
   final EstablishmentMembersService establishmentMembersService;
   final UserService userService;
-
 
   Future<M> addServices(M model, List<S>? services) async {
     for (final service in services!) {
@@ -60,7 +59,7 @@ abstract class EstablishmentService<
   }
 
   Future<List<UserModel>?> getStaff(M model) async {
-    final members = await establishmentMembersService.getMembers(model.id, );
+    final members = await establishmentMembersService.getMembers(model.id);
     final staff = await Future.wait(
       members.map((member) async {
         try {
@@ -72,5 +71,4 @@ abstract class EstablishmentService<
     );
     return staff.whereType<UserModel>().toList();
   }
-  
 }

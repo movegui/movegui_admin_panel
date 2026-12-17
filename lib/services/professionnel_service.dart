@@ -11,5 +11,6 @@ class ProfessionnelService extends ModelService<ProfessionalModel> {
   }
 
   @override
-  ProfessionalModel Function(Map<String, dynamic> json) get fromJson => ProfessionalModel.fromJson;
+  ProfessionalModel Function(Map<String, dynamic> json) get fromJson =>
+      ProfessionalModel.fromJson;
 }

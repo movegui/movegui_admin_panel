@@ -4,7 +4,10 @@ import 'package:movegui_core/models/laundry/laundry_service_type_model.dart';
 
 class PressingServicesTypesService
     extends TypesService<LaundryServiceTypeModel> {
-  PressingServicesTypesService({required super.api, required super.seedService});
+  PressingServicesTypesService({
+    required super.api,
+    required super.seedService,
+  });
 
   @override
   String getCollectionName() {
@@ -12,5 +15,6 @@ class PressingServicesTypesService
   }
 
   @override
-  LaundryServiceTypeModel Function(Map<String, dynamic> json) get fromJson => LaundryServiceTypeModel.fromJson;
+  LaundryServiceTypeModel Function(Map<String, dynamic> json) get fromJson =>
+      LaundryServiceTypeModel.fromJson;
 }

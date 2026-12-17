@@ -11,5 +11,6 @@ class SuperMarktsService extends ModelService<SuperMarktModel> {
   }
 
   @override
-  SuperMarktModel Function(Map<String, dynamic> json) get fromJson => SuperMarktModel.fromJson;
+  SuperMarktModel Function(Map<String, dynamic> json) get fromJson =>
+      SuperMarktModel.fromJson;
 }

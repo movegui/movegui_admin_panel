@@ -31,5 +31,6 @@ class PressingService
   }
 
   @override
-  LaundryModel Function(Map<String, dynamic> json) get fromJson => LaundryModel.fromJson;
+  LaundryModel Function(Map<String, dynamic> json) get fromJson =>
+      LaundryModel.fromJson;
 }

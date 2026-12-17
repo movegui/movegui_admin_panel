@@ -26,16 +26,10 @@ class RecentActivityWidget extends StatelessWidget {
       onTap: () => onActivityTap?.call(activity),
       borderRadius: BorderRadius.circular(10),
       child: Container(
-        padding: const EdgeInsets.symmetric(
-          horizontal: 4,
-          vertical: 12,
-        ),
+        padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 12),
         decoration: const BoxDecoration(
           border: Border(
-            bottom: BorderSide(
-              color: Color(0xFFEEEEEE),
-              width: 1,
-            ),
+            bottom: BorderSide(color: Color(0xFFEEEEEE), width: 1),
           ),
         ),
         child: Row(
@@ -142,11 +136,6 @@ class RecentActivityWidget extends StatelessWidget {
     );
   }
 }
-
-
-
-
-
 
 /*
 import 'package:material_ui/material_ui.dart';

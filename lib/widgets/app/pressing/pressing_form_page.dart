@@ -91,7 +91,7 @@ class PressingFormPageState extends State<PressingFormPage> {
   Future<void> initEditMode() async {
     final pressingId = widget.pressingId;
     if (pressingId != null) {
-      pressingModel = await pressingService.getModelById(pressingId,);
+      pressingModel = await pressingService.getModelById(pressingId);
       final services = await pressingService.getAllServices(pressingId);
       formController.services?.addAll(services);
       await formController.setData(pressingModel);
@@ -238,7 +238,9 @@ class PressingFormPageState extends State<PressingFormPage> {
       context.go(RouteConstants.PRESSING_ROUTE);
     } catch (e) {
       try {
-        final pressing = await pressingService.getModelById(formController.id ?? Uuid().v4());
+        final pressing = await pressingService.getModelById(
+          formController.id ?? Uuid().v4(),
+        );
         pressing.isActive = false;
         pressing.isComplete = false;
         await pressingService.addModel(pressing);
@@ -588,7 +590,7 @@ class PressingFormPageState extends State<PressingFormPage> {
     return ResponsiveGrid(
       isVertical: true,
       children: [
-/*
+        /*
         SizedBox(
           height: 160,
           child: KpiCard(

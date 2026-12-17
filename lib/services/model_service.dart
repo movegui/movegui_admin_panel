@@ -3,12 +3,11 @@ import 'package:movegui_admin_panel/exception/app_exception.dart';
 import 'package:movegui_admin_panel/services/abstract_service.dart';
 import 'package:movegui_core/models/model.dart';
 
-abstract class ModelService<M extends Model> extends AbstractService{
-
+abstract class ModelService<M extends Model> extends AbstractService {
   ModelService({required super.api, required super.seedService});
   M Function(Map<String, dynamic> json) get fromJson;
 
-  Future<M> addModel(M model,) async {
+  Future<M> addModel(M model) async {
     await FirebaseFirestore.instance
         .collection(getCollectionName())
         .doc(model.id)
@@ -27,7 +26,7 @@ abstract class ModelService<M extends Model> extends AbstractService{
         .toList();
   }
 
-  Future<List<M>> getByName(String name,) async {
+  Future<List<M>> getByName(String name) async {
     final snapshot = await FirebaseFirestore.instance
         .collection(getCollectionName())
         .where('name', isEqualTo: name)
@@ -38,12 +37,12 @@ abstract class ModelService<M extends Model> extends AbstractService{
         .toList();
   }
 
-  Future<M> getModelById(String id,) async {
+  Future<M> getModelById(String id) async {
     final snapshot = await FirebaseFirestore.instance
         .collection(getCollectionName())
         .doc(id)
         .get();
-            if (!snapshot.exists ) {
+    if (!snapshot.exists) {
       throw NotDataFoundException(message: 'Data not found: $id');
     }
     return fromJson(snapshot.data()!);

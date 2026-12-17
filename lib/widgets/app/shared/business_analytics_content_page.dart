@@ -117,7 +117,10 @@ class BusinessAnalyticsContentPage extends StatelessWidget {
             SizedBox(width: WidgetConstants.sepWidget),
             Expanded(
               flex: 3,
-              child: SizedBox(height: 340, child: EstablishmentServicesPanel(stats: stats)),
+              child: SizedBox(
+                height: 340,
+                child: EstablishmentServicesPanel(stats: stats),
+              ),
             ),
           ],
         );

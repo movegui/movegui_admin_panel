@@ -2,7 +2,11 @@ import 'package:material_ui/material_ui.dart';
 import 'package:movegui_admin_panel/widgets/app/shared/kpi_card.dart';
 
 class PressingKpiCard extends KpiCard {
-  const PressingKpiCard({super.key, required super.item, required super.progress});
+  const PressingKpiCard({
+    super.key,
+    required super.item,
+    required super.progress,
+  });
 
   @override
   Widget build(BuildContext context) {

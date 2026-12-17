@@ -106,4 +106,3 @@ class _RecentOrderPanelState extends State<RecentOrderPanel> {
     );
   }
 }
-

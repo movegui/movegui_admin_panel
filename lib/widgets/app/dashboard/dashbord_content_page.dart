@@ -5,7 +5,6 @@ import 'package:movegui_admin_panel/services/dashboard_service.dart';
 import 'package:movegui_admin_panel/widgets/app/shared/activities_content_page.dart';
 import 'package:movegui_admin_panel/widgets/app/shared/business_analytics_content_page.dart';
 import 'package:movegui_admin_panel/widgets/app/shared/kpis_content_page.dart';
-import 'package:movegui_admin_panel/widgets/app/shared/monitor_content_page.dart';
 
 class DashboardContentPage extends StatelessWidget {
   final double width;
@@ -30,7 +29,7 @@ class DashboardContentPage extends StatelessWidget {
         const SizedBox(height: WidgetConstants.sepWidget * 0.5),
         BusinessAnalyticsContentPage(stats: stats),
         const SizedBox(height: WidgetConstants.sepWidget * 0.5),
-        ActivitiesContentPage(service: service,),
+        ActivitiesContentPage(service: service),
         const SizedBox(height: WidgetConstants.sepWidget * 0.5),
         /*
         MonitorContentPage(onShowCreateMenu: onShowCreateMenu),

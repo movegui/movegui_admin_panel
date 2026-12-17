@@ -20,7 +20,8 @@ class DashboardScreen<M extends OrderViewModel> extends StatefulWidget {
   State<StatefulWidget> createState() => DashboardScreenState();
 }
 
-class DashboardScreenState<M extends OrderViewModel> extends State<DashboardScreen<M>> {
+class DashboardScreenState<M extends OrderViewModel>
+    extends State<DashboardScreen<M>> {
   late final DashboardService<M> service;
   late final Future<DashbordProgressionDataModel> stats;
   late SeedService seedService;
@@ -32,7 +33,6 @@ class DashboardScreenState<M extends OrderViewModel> extends State<DashboardScre
     seedService = getIt<SeedService>();
     stats = loadDashbordData();
   }
-
 
   Future<DashbordProgressionDataModel> loadDashbordData() async {
     if (service.api.env.enableDemoData) {

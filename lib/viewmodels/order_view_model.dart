@@ -36,7 +36,7 @@ class OrderViewModel {
     required OrderStatus status,
     required String routeName,
     required DateTime createdAt,
-    required UserViewModel userViewModel
+    required UserViewModel userViewModel,
   }) => OrderViewModel._(
     viewModel: ModuleItemViewModel(
       title: title,
@@ -46,7 +46,10 @@ class OrderViewModel {
       isActive: true,
     ),
     orderId: orderId,
-    userViewModel: UserViewModel(firstname: userViewModel.firstname, lastname: userViewModel.lastname),
+    userViewModel: UserViewModel(
+      firstname: userViewModel.firstname,
+      lastname: userViewModel.lastname,
+    ),
     total: total,
     status: status,
     createdAt: createdAt,

@@ -63,7 +63,10 @@ class OrderStatusPanel extends StatelessWidget {
         children: statusItems
             .map(
               (orderStatus) => ListTile(
-                title: PanelItemWidget(viewModel: orderStatus.viewModel, color: orderStatus.status.color,),
+                title: PanelItemWidget(
+                  viewModel: orderStatus.viewModel,
+                  color: orderStatus.status.color,
+                ),
                 onTap: orderStatus.viewModel.onTap,
               ),
             )

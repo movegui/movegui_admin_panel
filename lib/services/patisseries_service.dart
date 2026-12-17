@@ -11,6 +11,6 @@ class PatisseriesService extends ModelService<PatisserieModel> {
   }
 
   @override
-  PatisserieModel Function(Map<String, dynamic> json) get fromJson => PatisserieModel.fromJson;
-
+  PatisserieModel Function(Map<String, dynamic> json) get fromJson =>
+      PatisserieModel.fromJson;
 }
