@@ -232,7 +232,7 @@ class AppRouter {
       case RouteConstants.PRODUCT_ROUTE:
         return AppLocalizations.of(context)!.module_product_name;
       case RouteConstants.PROFESSIONEL_ROUTE:
-        return AppLocalizations.of(context)!.module_profession_name;
+        return AppLocalizations.of(context)!.module_professional_name;
       case RouteConstants.PROFILE_ROUTE:
         return AppLocalizations.of(context)!.profile_title;
       case RouteConstants.RECIPE_ROUTER:

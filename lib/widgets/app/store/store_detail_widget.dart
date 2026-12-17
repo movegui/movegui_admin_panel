@@ -3,7 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:movegui_admin_panel/consts/route_constants.dart';
 import 'package:movegui_admin_panel/l10n/app_localizations.dart';
 import 'package:movegui_admin_panel/responsive.dart';
-import 'package:movegui_admin_panel/viewmodels/module_item_view_model.dart';
+import 'package:movegui_admin_panel/viewmodels/kpi_view_model.dart';
 import 'package:movegui_admin_panel/widgets/app/pressing/dashboard/pressing_kpi_card.dart';
 import 'package:movegui_admin_panel/widgets/app/store/store_employe_widget.dart';
 import 'package:movegui_admin_panel/widgets/app/store/store_info_widget.dart';
@@ -16,7 +16,7 @@ import 'package:movegui_core/models/user/user_model.dart';
 import 'package:movegui_core/models/widget_info.dart';
 
 class StoreDetailWidget<M extends EstablishmentModel> extends StatelessWidget {
-  final List<ModuleItemViewModel> staticsItems;
+  final List<KpiViewModel> staticsItems;
   final M model;
   final List<UserModel> staff;
 
@@ -49,7 +49,7 @@ class StoreDetailWidget<M extends EstablishmentModel> extends StatelessWidget {
     );
   }
 
-  Widget _buildStatisticsSection(List<ModuleItemViewModel> items) {
+  Widget _buildStatisticsSection(List<KpiViewModel> items) {
     return LayoutBuilder(
       builder: (context, constraints) {
         const spacing = 12.0;
@@ -65,7 +65,7 @@ class StoreDetailWidget<M extends EstablishmentModel> extends StatelessWidget {
             for (final item in items)
               SizedBox(
                 width: width,
-                child: PressingKpiCard(item: item),
+                child: PressingKpiCard(item: item, progress: 0.0),
               ),
           ],
         );

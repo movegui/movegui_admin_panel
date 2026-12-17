@@ -12,4 +12,7 @@ class EnvDev extends Env {
 
   @override
   String get port => "5001";
+
+  @override
+  bool get enableDemoData => true;
 }

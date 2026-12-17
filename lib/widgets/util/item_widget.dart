@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:movegui_admin_panel/consts/widget_constants.dart';
-import 'package:movegui_admin_panel/widgets/util/icon_badge_widget.dart';
+import 'package:movegui_admin_panel/widgets/app/shared/util/icon_badge_widget.dart';
 
 class ItemWidget extends StatelessWidget {
   const ItemWidget({

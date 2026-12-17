@@ -11,6 +11,7 @@ import 'package:movegui_admin_panel/l10n/app_localizations.dart';
 import 'package:movegui_admin_panel/providers/providers.dart';
 import 'package:movegui_admin_panel/services/interfaces/i_user_service.dart';
 import 'package:movegui_admin_panel/services/model_service.dart';
+import 'package:movegui_admin_panel/viewmodels/user_view_model.dart';
 import 'package:movegui_core/consts/movegui_collections.dart';
 import 'package:movegui_core/enum/enum_user_role.dart';
 import 'package:movegui_core/models/adress_model.dart';
@@ -21,35 +22,7 @@ import 'package:uuid/uuid.dart';
 
 class UserService extends ModelService<UserModel> implements IUserService {
   final auth = FirebaseAuth.instance;
-  UserService({required super.api, required super.fromJson});
-
-  @override
-  Future<UserModel> addModel(UserModel model) async {
-    await FirebaseFirestore.instance
-        .collection(getCollectionName())
-        .doc(model.id)
-        .set(model.toJson());
-    return model;
-  }
-
-  @override
-  Future<List<UserModel>> allModels() async {
-    final snapshot = await FirebaseFirestore.instance
-        .collection(getCollectionName())
-        .get();
-
-    return snapshot.docs.map((doc) => UserModel.fromJson(doc.data())).toList();
-  }
-
-  @override
-  Future<List<UserModel>> getByName(String name) async {
-    final snapshot = await FirebaseFirestore.instance
-        .collection(getCollectionName())
-        .where('name', isEqualTo: name)
-        .get();
-
-    return snapshot.docs.map((doc) => UserModel.fromJson(doc.data())).toList();
-  }
+  UserService({required super.api, required super.seedService});
 
   @override
   String getCollectionName() {
@@ -450,19 +423,6 @@ class UserService extends ModelService<UserModel> implements IUserService {
   }
 
   @override
-  Future<UserModel> getModelById(String id) async {
-    final snapshot = await FirebaseFirestore.instance
-        .collection(getCollectionName())
-        .doc(id)
-        .get();
-    final userData = snapshot.data();
-    if (!snapshot.exists || userData == null) {
-      throw NotDataFoundException(message: 'User not found: $id');
-    }
-    return UserModel.fromJson({...userData, 'id': snapshot.id});
-  }
-
-  @override
   Future<UserModel?> createUserWithoutPassword(
     String email,
     UserRole role,
@@ -562,23 +522,22 @@ class UserService extends ModelService<UserModel> implements IUserService {
         .delete();
   }
 
-  /*
   @override
-  Future<void> createSuperUser(BuildContext context,  UserModel? user) async{
-            final superAdmins = await getSuperAdmins();
-        if (superAdmins.isEmpty) {
-          await setSuperAdminRole(context, user!.id);
-          user.role = UserRole.SuperAdmin.name;
-        } else if (superAdmins.length > 1) {
-          MessageWidget.errorMessage(
-            context,
-            AppLocalizations.of(context)!.error_register_with_phone_title,
-            AppLocalizations.of(context)!.error_application,
-            Icon(Icons.error, color: AppColors.error),
-            FlushbarPosition.TOP,
-          );
-          return;
-        }
+  UserModel Function(Map<String, dynamic> json) get fromJson =>
+      UserModel.fromJson;
+
+  Future<UserViewModel> getCustomerData({required String customerId}) async {
+    final snapshot = await FirebaseFirestore.instance
+        .collection(MoveGuiCollections.COLLECTION_USERS)
+        .doc(customerId)
+        .get();
+
+    final data = snapshot.data();
+
+    if (data == null) {
+      throw StateError('Customer not found: $customerId');
+    }
+
+    return UserViewModel.fromJson(data);
   }
-  */
 }

@@ -31,13 +31,13 @@ class AppConstants {
 
   static Future<List<String>> daysOfWeek(BuildContext context) async {
     return [
-      AppLocalizations.of(context)!.day_lundi,
-      AppLocalizations.of(context)!.day_mardi,
-      AppLocalizations.of(context)!.day_mercredi,
-      AppLocalizations.of(context)!.day_jeudi,
-      AppLocalizations.of(context)!.day_vendredi,
-      AppLocalizations.of(context)!.day_samedi,
-      AppLocalizations.of(context)!.day_dimanche,
+      AppLocalizations.of(context)!.day_monday,
+      AppLocalizations.of(context)!.day_tuessday,
+      AppLocalizations.of(context)!.day_wednesday,
+      AppLocalizations.of(context)!.day_thursday,
+      AppLocalizations.of(context)!.day_friday,
+      AppLocalizations.of(context)!.day_saturday,
+      AppLocalizations.of(context)!.day_sunday,
     ];
   }
 
@@ -350,7 +350,7 @@ class ProfessionConstants extends StoreConstants {
 
   @override
   String getNameLabelText(BuildContext context) {
-    return AppLocalizations.of(context)!.module_profession_name;
+    return AppLocalizations.of(context)!.module_professional_name;
   }
 
   @override
@@ -386,7 +386,7 @@ class ProfessionConstants extends StoreConstants {
 
   @override
   String getStoreCategory(BuildContext context) {
-    return AppLocalizations.of(context)!.module_profession_name;
+    return AppLocalizations.of(context)!.module_professional_name;
   }
 
   @override

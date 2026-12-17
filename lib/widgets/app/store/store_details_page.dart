@@ -3,7 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:movegui_admin_panel/consts/route_constants.dart';
 import 'package:movegui_admin_panel/consts/widget_constants.dart';
 import 'package:movegui_admin_panel/l10n/app_localizations.dart';
-import 'package:movegui_admin_panel/viewmodels/module_item_view_model.dart';
+import 'package:movegui_admin_panel/viewmodels/kpi_view_model.dart';
 import 'package:movegui_admin_panel/widgets/app/dashboard/dashboard_header.dart';
 import 'package:movegui_admin_panel/widgets/app/dashboard/dashboard_page.dart';
 import 'package:movegui_admin_panel/widgets/app/store/store_detail_widget.dart';
@@ -11,7 +11,7 @@ import 'package:movegui_core/models/establishment/establishment_model.dart';
 import 'package:movegui_core/models/user/user_model.dart';
 
 class StoreDetailsPage<M extends EstablishmentModel> extends DashboardPage {
-  final List<ModuleItemViewModel> staticsItems;
+  final List<KpiViewModel> staticsItems;
   final M model;
   final List<UserModel> staff;
 

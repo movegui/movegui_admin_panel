@@ -29,21 +29,17 @@ import 'package:movegui_admin_panel/services/seed_service.dart';
 import 'package:movegui_admin_panel/services/user_service.dart';
 import 'package:movegui_admin_panel/util/pressing_form_controller.dart';
 import 'package:movegui_admin_panel/util/pressing_submit_handler.dart';
-import 'package:movegui_admin_panel/viewmodels/module_item_view_model.dart';
 import 'package:movegui_admin_panel/widgets/app/auth/validate_and_cancel_button.dart';
 import 'package:movegui_admin_panel/widgets/app/dashboard/dashboard_header.dart';
-import 'package:movegui_admin_panel/widgets/app/dashboard/panel/order_status_panel.dart';
 import 'package:movegui_admin_panel/widgets/app/pressing/pressing_service_display_widget.dart';
 import 'package:movegui_admin_panel/widgets/app/service_card.dart';
+import 'package:movegui_admin_panel/widgets/app/shared/order_status_panel.dart';
 import 'package:movegui_admin_panel/widgets/app/store/store_open_hours_display_widget.dart';
 import 'package:movegui_admin_panel/widgets/app/store/store_widget.dart';
-import 'package:movegui_admin_panel/widgets/app/dashboard/kpi_card.dart';
 import 'package:movegui_admin_panel/widgets/app/users/user_display_widget.dart';
-import 'package:movegui_core/enum/enum_module_type.dart';
 import 'package:movegui_core/enum/enum_user_role.dart';
 import 'package:movegui_core/models/adress_model.dart';
 import 'package:movegui_core/models/dashboard/dashboard_model_data.dart';
-import 'package:movegui_core/models/dashboard/module_item.dart';
 import 'package:movegui_core/models/laundry/laundry_catalog_item_model.dart';
 import 'package:movegui_core/models/laundry/laundry_model.dart';
 import 'package:movegui_core/models/open_hours_model.dart';
@@ -95,7 +91,7 @@ class PressingFormPageState extends State<PressingFormPage> {
   Future<void> initEditMode() async {
     final pressingId = widget.pressingId;
     if (pressingId != null) {
-      pressingModel = await pressingService.getModelById(pressingId);
+      pressingModel = await pressingService.getModelById(pressingId,);
       final services = await pressingService.getAllServices(pressingId);
       formController.services?.addAll(services);
       await formController.setData(pressingModel);
@@ -242,7 +238,7 @@ class PressingFormPageState extends State<PressingFormPage> {
       context.go(RouteConstants.PRESSING_ROUTE);
     } catch (e) {
       try {
-        final pressing = await pressingService.getModelById(formController.id!);
+        final pressing = await pressingService.getModelById(formController.id ?? Uuid().v4());
         pressing.isActive = false;
         pressing.isComplete = false;
         await pressingService.addModel(pressing);
@@ -592,6 +588,7 @@ class PressingFormPageState extends State<PressingFormPage> {
     return ResponsiveGrid(
       isVertical: true,
       children: [
+/*
         SizedBox(
           height: 160,
           child: KpiCard(
@@ -684,6 +681,7 @@ class PressingFormPageState extends State<PressingFormPage> {
             //  color: AppColors.successGreen,
           ),
         ),
+        */
       ],
     );
   }

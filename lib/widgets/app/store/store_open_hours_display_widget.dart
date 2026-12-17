@@ -45,13 +45,13 @@ class StoreOpenHoursDisplayWidgetState
     final localizations = AppLocalizations.of(context)!;
 
     return [
-      localizations.day_lundi,
-      localizations.day_mardi,
-      localizations.day_mercredi,
-      localizations.day_jeudi,
-      localizations.day_vendredi,
-      localizations.day_samedi,
-      localizations.day_dimanche,
+      localizations.day_monday,
+      localizations.day_tuessday,
+      localizations.day_wednesday,
+      localizations.day_thursday,
+      localizations.day_friday,
+      localizations.day_saturday,
+      localizations.day_sunday,
     ].map((day) {
       return OpenHoursModel(
         day: day,

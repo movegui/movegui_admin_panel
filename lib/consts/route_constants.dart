@@ -62,4 +62,5 @@ class RouteConstants {
   static const USERS_ROUTE = '/users';
   static const ESTABLISHMENTS_ROUTE = '/establishments';
   static const Activities_ROUTE = '/activities';
+  static const PHARMACY_ROUTE = '/pharmacy';
 }

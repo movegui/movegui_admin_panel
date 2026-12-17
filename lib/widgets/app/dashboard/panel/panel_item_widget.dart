@@ -3,30 +3,47 @@ import 'package:movegui_admin_panel/consts/app_colors.dart';
 import 'package:movegui_admin_panel/viewmodels/module_item_view_model.dart';
 
 class PanelItemWidget extends StatelessWidget {
-  final ModuleItemViewModel moduleItem;
-
-  const PanelItemWidget({super.key, required this.moduleItem});
-
+  final ModuleItemViewModel viewModel;
+  final Color? color;
+  const PanelItemWidget({super.key, required this.viewModel, this.color});
   @override
   Widget build(BuildContext context) {
+    final usedColor = viewModel.model.isActive == true
+        ? color ?? Theme.of(context).colorScheme.primary
+        : AppColors.disabled;
+
     return Row(
       children: [
-        SizedBox(width: 12, height: 12),
+        Container(
+          width: 8,
+          height: 8,
+          decoration: BoxDecoration(color: usedColor, shape: BoxShape.circle),
+        ),
         const SizedBox(width: 12),
         Expanded(
           child: Text(
-            moduleItem.title.isEmpty ? moduleItem.model.name : moduleItem.title,
+            viewModel.title.isEmpty ? viewModel.model.name : viewModel.title,
             style: TextStyle(
-              fontWeight: FontWeight.w600,
-              color: moduleItem.model.isActive == true
-                  ? Theme.of(context).colorScheme.primary
-                  : AppColors.disabled,
+              fontSize: 18,
+              fontWeight: FontWeight.w500,
+              color: usedColor,
             ),
           ),
         ),
-        Text(
-          moduleItem.value ?? '',
-          style: TextStyle(fontWeight: FontWeight.w900, fontSize: 18),
+        Container(
+          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+          decoration: BoxDecoration(
+            color: usedColor.withValues(alpha: 0.08),
+            borderRadius: BorderRadius.circular(8),
+          ),
+          child: Text(
+            viewModel.value ?? '',
+            style: TextStyle(
+              fontSize: 14,
+              fontWeight: FontWeight.w600,
+              color: usedColor,
+            ),
+          ),
         ),
       ],
     );

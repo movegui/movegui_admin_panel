@@ -590,6 +590,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get error_duree_invalide => 'Durée invalide';
 
   @override
+  String get error_loading_orders => 'Impossible de charger les commandes';
+
+  @override
   String get tooltip_duree_invalide => 'Veuillez saisir une durée';
 
   @override
@@ -824,7 +827,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get module_wholesaler_name => 'Grossiste';
 
   @override
-  String get module_profession_name => 'Metiers';
+  String get module_professional_name => 'Metiers';
 
   @override
   String get module_fast_food_name => 'Fast Food';
@@ -867,6 +870,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get module_services_name => 'Services';
+
+  @override
+  String get module_other_name => 'Autre';
 
   @override
   String get module_configuration_title => 'Modules de configuration';
@@ -1382,27 +1388,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get menu_menu => 'Menus';
 
   @override
-  String get day_lundi => 'Lundi';
-
-  @override
-  String get day_mardi => 'Mardi';
-
-  @override
-  String get day_mercredi => 'Mercredi';
-
-  @override
-  String get day_jeudi => 'Jeudi';
-
-  @override
-  String get day_vendredi => 'Vendredi';
-
-  @override
-  String get day_samedi => 'Samedi';
-
-  @override
-  String get day_dimanche => 'Dimanche';
-
-  @override
   String get days => 'Jours';
 
   @override
@@ -1410,6 +1395,13 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get last_orders_subtitle => 'la liste de vos dernières Commandes';
+
+  @override
+  String get last_empty_orders_title => 'Aucune commande récente';
+
+  @override
+  String get last_empty_orders_subtitle =>
+      'Les dernières commandes apparaîtront ici.';
 
   @override
   String get message_movegui_title => '<p>Bienvenue sur Movegui</p>';
@@ -1613,6 +1605,9 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get recent_activity_title => 'Récente Activités';
+
+  @override
   String get dark_mode_title => 'Mode Sombre';
 
   @override
@@ -1646,6 +1641,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get order_evolution_title => 'Évolution des commandes';
 
   @override
+  String get order_id => 'Nr Commande';
+
+  @override
   String get oneDay => '1J';
 
   @override
@@ -1662,4 +1660,43 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get max => 'MAX';
+
+  @override
+  String get no_order_title => 'Aucune Commande';
+
+  @override
+  String get no_order_subtitle => 'Il n\'y a pas de commandes à afficher.';
+
+  @override
+  String get day_monday => 'Lundi';
+
+  @override
+  String get day_tuessday => 'Mardi';
+
+  @override
+  String get day_wednesday => 'Mercrédi';
+
+  @override
+  String get day_thursday => 'Jeudi';
+
+  @override
+  String get day_friday => 'Vendredi';
+
+  @override
+  String get day_saturday => 'Samedi';
+
+  @override
+  String get day_sunday => 'Dimanche';
+
+  @override
+  String get customer => 'Client';
+
+  @override
+  String get establishment => 'Etablissement';
+
+  @override
+  String get amount => 'Montant';
+
+  @override
+  String get see_all => 'Voir Tout →';
 }

@@ -5,8 +5,8 @@ import 'package:movegui_admin_panel/consts/widget_constants.dart';
 import 'package:movegui_admin_panel/l10n/app_localizations.dart';
 import 'package:movegui_admin_panel/models/incomplete_module_configuration_model.dart';
 import 'package:movegui_admin_panel/responsive.dart';
+import 'package:movegui_admin_panel/viewmodels/kpi_view_model.dart';
 import 'package:movegui_admin_panel/viewmodels/module_configuration_item_view_model.dart';
-import 'package:movegui_admin_panel/viewmodels/module_item_view_model.dart';
 import 'package:movegui_admin_panel/widgets/app/dashboard/dashboard_header.dart';
 import 'package:movegui_admin_panel/widgets/app/dashboard/dashboard_page.dart';
 import 'package:movegui_admin_panel/widgets/app/empty_widget.dart';
@@ -29,7 +29,7 @@ class PressingDashboardPage extends DashboardPage {
   final List<ModuleConfigurationItemModel> configurationModules;
   final List<IncompleteModuleConfigurationModel<LaundryModel>>
   incompletesPressings;
-  final List<ModuleItemViewModel> staticsItems;
+  final List<KpiViewModel> staticsItems;
 
   @override
   Widget build(BuildContext context) {
@@ -81,7 +81,7 @@ class PressingConfigurationPage extends StatelessWidget {
   final VoidCallback? onConfigureDelivery;
   final ValueChanged<IncompleteModuleConfigurationModel<LaundryModel>>?
   onConfigurePressing;
-  final List<ModuleItemViewModel> staticsItems;
+  final List<KpiViewModel> staticsItems;
 
   @override
   Widget build(BuildContext context) {
@@ -130,7 +130,7 @@ class PressingConfigurationPage extends StatelessWidget {
     );
   }
 
-  Widget _buildStatisticsSection(List<ModuleItemViewModel> items) {
+  Widget _buildStatisticsSection(List<KpiViewModel> items) {
     return LayoutBuilder(
       builder: (context, constraints) {
         const spacing = 12.0;
@@ -146,7 +146,7 @@ class PressingConfigurationPage extends StatelessWidget {
             for (final item in items)
               SizedBox(
                 width: width,
-                child: PressingKpiCard(item: item),
+                child: PressingKpiCard(item: item, progress: 0.0),
               ),
           ],
         );

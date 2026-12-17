@@ -3,12 +3,14 @@ import 'package:material_ui/material_ui.dart';
 import 'package:movegui_admin_panel/models/dashbord_progression_data_model.dart';
 import 'package:movegui_admin_panel/services/dashboard_service.dart';
 import 'package:movegui_admin_panel/services/register_services.dart';
+import 'package:movegui_admin_panel/services/seed_service.dart';
+import 'package:movegui_admin_panel/viewmodels/order_view_model.dart';
 import 'package:movegui_admin_panel/widgets/app/dashboard/dashboard_page.dart';
 
-class DashboardScreen extends StatefulWidget {
+class DashboardScreen<M extends OrderViewModel> extends StatefulWidget {
   final Widget Function(
     DashbordProgressionDataModel models,
-    DashboardService service,
+    DashboardService<M> service,
   )?
   pageBuilder;
 
@@ -18,16 +20,26 @@ class DashboardScreen extends StatefulWidget {
   State<StatefulWidget> createState() => DashboardScreenState();
 }
 
-class DashboardScreenState extends State<DashboardScreen> {
-  late final DashboardService service;
+class DashboardScreenState<M extends OrderViewModel> extends State<DashboardScreen<M>> {
+  late final DashboardService<M> service;
   late final Future<DashbordProgressionDataModel> stats;
+  late SeedService seedService;
 
   @override
   void initState() {
     super.initState();
+    service = getIt<DashboardService<M>>();
+    seedService = getIt<SeedService>();
+    stats = loadDashbordData();
+  }
 
-    service = getIt<DashboardService>();
-    stats = service.loadDashboardItems(FirebaseFirestore.instance);
+
+  Future<DashbordProgressionDataModel> loadDashbordData() async {
+    if (service.api.env.enableDemoData) {
+      return seedService.loadDashboardItems();
+    } else {
+      return service.loadDashboardItems(FirebaseFirestore.instance);
+    }
   }
 
   @override
@@ -43,9 +55,7 @@ class DashboardScreenState extends State<DashboardScreen> {
           if (snapshot.hasError) {
             return Center(child: Text(snapshot.error.toString()));
           }
-
           final stats = snapshot.data ?? DashbordProgressionDataModel.empty();
-
           return widget.pageBuilder?.call(stats, service) ??
               DashboardPage(stats: stats, service: service);
         },

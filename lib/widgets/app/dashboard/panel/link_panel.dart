@@ -2,7 +2,6 @@ import 'package:material_ui/material_ui.dart';
 import 'package:movegui_admin_panel/widgets/app/dashboard/dashbord_cards.dart';
 import 'package:movegui_admin_panel/widgets/app/dashboard/panel/empty_panel.dart';
 import 'package:movegui_admin_panel/widgets/app/dashboard/panel/panel_item_name.dart';
-import 'package:movegui_core/enum/enum_module_type.dart';
 import 'package:movegui_core/models/dashboard/module_item.dart';
 
 class LinkPanel extends StatelessWidget {
@@ -16,6 +15,7 @@ class LinkPanel extends StatelessWidget {
     final modules =
         items ??
         [
+          /*
           ModuleItem(
             name: 'Ajouter un établissement',
             /*
@@ -72,6 +72,7 @@ class LinkPanel extends StatelessWidget {
             isActive: false,
             type: ModuleType.laundry,
           ),
+          */
         ];
 
     if (modules.isEmpty) {

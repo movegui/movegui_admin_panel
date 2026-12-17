@@ -5,7 +5,7 @@ import 'package:movegui_admin_panel/l10n/app_localizations.dart';
 import 'package:movegui_admin_panel/models/incomplete_module_configuration_model.dart';
 import 'package:movegui_admin_panel/responsive.dart';
 import 'package:movegui_admin_panel/widgets/util/button_widget.dart';
-import 'package:movegui_admin_panel/widgets/util/display_widget.dart';
+import 'package:movegui_admin_panel/widgets/app/shared/util/display_widget.dart';
 import 'package:movegui_core/models/widget_info.dart';
 
 class PressingIncompletTabRowWidget extends StatelessWidget {

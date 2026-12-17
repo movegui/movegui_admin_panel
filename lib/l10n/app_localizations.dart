@@ -1124,6 +1124,12 @@ abstract class AppLocalizations {
   /// **'Invalid duration'**
   String get error_duree_invalide;
 
+  /// No description provided for @error_loading_orders.
+  ///
+  /// In en, this message translates to:
+  /// **'Impossible loading orders'**
+  String get error_loading_orders;
+
   /// No description provided for @tooltip_duree_invalide.
   ///
   /// In en, this message translates to:
@@ -1580,11 +1586,11 @@ abstract class AppLocalizations {
   /// **'Wholesaler'**
   String get module_wholesaler_name;
 
-  /// No description provided for @module_profession_name.
+  /// No description provided for @module_professional_name.
   ///
   /// In en, this message translates to:
   /// **'Professions'**
-  String get module_profession_name;
+  String get module_professional_name;
 
   /// No description provided for @module_fast_food_name.
   ///
@@ -1669,6 +1675,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Services'**
   String get module_services_name;
+
+  /// No description provided for @module_other_name.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get module_other_name;
 
   /// No description provided for @module_configuration_title.
   ///
@@ -2666,48 +2678,6 @@ abstract class AppLocalizations {
   /// **'Menus'**
   String get menu_menu;
 
-  /// No description provided for @day_lundi.
-  ///
-  /// In en, this message translates to:
-  /// **'Monday'**
-  String get day_lundi;
-
-  /// No description provided for @day_mardi.
-  ///
-  /// In en, this message translates to:
-  /// **'Tuesday'**
-  String get day_mardi;
-
-  /// No description provided for @day_mercredi.
-  ///
-  /// In en, this message translates to:
-  /// **'Wednesday'**
-  String get day_mercredi;
-
-  /// No description provided for @day_jeudi.
-  ///
-  /// In en, this message translates to:
-  /// **'Thursday'**
-  String get day_jeudi;
-
-  /// No description provided for @day_vendredi.
-  ///
-  /// In en, this message translates to:
-  /// **'Friday'**
-  String get day_vendredi;
-
-  /// No description provided for @day_samedi.
-  ///
-  /// In en, this message translates to:
-  /// **'Saturday'**
-  String get day_samedi;
-
-  /// No description provided for @day_dimanche.
-  ///
-  /// In en, this message translates to:
-  /// **'Sunday'**
-  String get day_dimanche;
-
   /// No description provided for @days.
   ///
   /// In en, this message translates to:
@@ -2725,6 +2695,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Last orders list'**
   String get last_orders_subtitle;
+
+  /// No description provided for @last_empty_orders_title.
+  ///
+  /// In en, this message translates to:
+  /// **'No Recent Orders'**
+  String get last_empty_orders_title;
+
+  /// No description provided for @last_empty_orders_subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Orders will be shown here'**
+  String get last_empty_orders_subtitle;
 
   /// No description provided for @message_movegui_title.
   ///
@@ -3080,6 +3062,12 @@ abstract class AppLocalizations {
   /// **'{establishmentName} was updated succesfully'**
   String recent_activity_description_updated(Object establishmentName);
 
+  /// No description provided for @recent_activity_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent Activities'**
+  String get recent_activity_title;
+
   /// No description provided for @dark_mode_title.
   ///
   /// In en, this message translates to:
@@ -3146,6 +3134,12 @@ abstract class AppLocalizations {
   /// **'Order Evolution'**
   String get order_evolution_title;
 
+  /// No description provided for @order_id.
+  ///
+  /// In en, this message translates to:
+  /// **'Order Id'**
+  String get order_id;
+
   /// No description provided for @oneDay.
   ///
   /// In en, this message translates to:
@@ -3181,6 +3175,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'MAX'**
   String get max;
+
+  /// No description provided for @no_order_title.
+  ///
+  /// In en, this message translates to:
+  /// **'No Order'**
+  String get no_order_title;
+
+  /// No description provided for @no_order_subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No Order to show'**
+  String get no_order_subtitle;
+
+  /// No description provided for @day_monday.
+  ///
+  /// In en, this message translates to:
+  /// **'Monday'**
+  String get day_monday;
+
+  /// No description provided for @day_tuessday.
+  ///
+  /// In en, this message translates to:
+  /// **'Tuesday'**
+  String get day_tuessday;
+
+  /// No description provided for @day_wednesday.
+  ///
+  /// In en, this message translates to:
+  /// **'Wednesday'**
+  String get day_wednesday;
+
+  /// No description provided for @day_thursday.
+  ///
+  /// In en, this message translates to:
+  /// **'Thursday'**
+  String get day_thursday;
+
+  /// No description provided for @day_friday.
+  ///
+  /// In en, this message translates to:
+  /// **'Friday'**
+  String get day_friday;
+
+  /// No description provided for @day_saturday.
+  ///
+  /// In en, this message translates to:
+  /// **'Saturday'**
+  String get day_saturday;
+
+  /// No description provided for @day_sunday.
+  ///
+  /// In en, this message translates to:
+  /// **'Sunday'**
+  String get day_sunday;
+
+  /// No description provided for @customer.
+  ///
+  /// In en, this message translates to:
+  /// **'Customer'**
+  String get customer;
+
+  /// No description provided for @establishment.
+  ///
+  /// In en, this message translates to:
+  /// **'Establishment'**
+  String get establishment;
+
+  /// No description provided for @amount.
+  ///
+  /// In en, this message translates to:
+  /// **'Amont'**
+  String get amount;
+
+  /// No description provided for @see_all.
+  ///
+  /// In en, this message translates to:
+  /// **'See All →'**
+  String get see_all;
 }
 
 class _AppLocalizationsDelegate

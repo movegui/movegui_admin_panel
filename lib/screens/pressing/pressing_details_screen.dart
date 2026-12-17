@@ -1,23 +1,18 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:movegui_admin_panel/l10n/app_localizations.dart';
 import 'package:movegui_admin_panel/models/dashbord_progression_data_model.dart';
 import 'package:movegui_admin_panel/models/establishment/establishment_details_model.dart';
-import 'package:movegui_admin_panel/models/pressing/pressing_dashboard_model_data.dart';
 import 'package:movegui_admin_panel/models/pressing/pressing_details_model_data.dart';
 import 'package:movegui_admin_panel/screens/dashboard_screen.dart';
 import 'package:movegui_admin_panel/services/dashboard_service.dart';
 import 'package:movegui_admin_panel/services/pressing_service.dart';
 import 'package:movegui_admin_panel/services/register_services.dart';
-import 'package:movegui_admin_panel/viewmodels/module_item_view_model.dart';
+import 'package:movegui_admin_panel/viewmodels/kpi_view_model.dart';
 import 'package:movegui_admin_panel/widgets/app/store/store_details_page.dart';
-import 'package:movegui_core/enum/enum_module_type.dart';
 import 'package:movegui_core/enum/enum_user_role.dart';
-import 'package:movegui_core/models/dashboard/module_item.dart';
 import 'package:movegui_core/models/laundry/laundry_catalog_item_model.dart';
 import 'package:movegui_core/models/laundry/laundry_model.dart';
 
 import 'package:movegui_core/models/user/user_model.dart';
-import 'package:uuid/uuid.dart';
 
 class PressingDetailsScreen extends DashboardScreen {
   final String storeId;
@@ -148,39 +143,28 @@ class _PressingDashboardLoaderState extends State<_PressingDashboardLoader> {
     );
   }
 
+
+/*
   Future<List<ModuleItemViewModel>> getConfiguredModules(
     PressingDashboardModelData data,
   ) async {
     return [
       ModuleItemViewModel(
-        model: ModuleItem(
-          name: AppLocalizations.of(
-            context,
-          )!.module_configuration_item_pressing_title,
-          description: AppLocalizations.of(
-            context,
-          )!.module_configuration_item_pressing_subtitle,
-          id: Uuid().v4(),
-          createdAt: DateTime.now(),
-          isActive: data.totalPressings > 0,
-          type: ModuleType.pastry,
-        ),
-        icon: Icons.dry_cleaning,
-        color: const Color(0xFFD81B60),
+
         value: '${data.totalPressings}',
-        title: '',
-        enabled: true,
-        routeName: '',
-        /*
-        valueLabel: AppLocalizations.of(
+        title: AppLocalizations.of(
           context,
         )!.module_configuration_item_pressing_title,
-        buttonLabel: AppLocalizations.of(context)!.btn_manage,
-        onPressed: () => context.go(RouteConstants.PRESSING_ALL_ROUTE),
-        */
+        subtitle: AppLocalizations.of(
+          context,
+        )!.module_configuration_item_pressing_subtitle,
+        routeName: '',
+        moduleType: ModuleType.laundry,
+        isActive: true,
       ),
 
       ModuleItemViewModel(
+        /*
         model: ModuleItem(
           name: AppLocalizations.of(
             context,
@@ -193,6 +177,7 @@ class _PressingDashboardLoaderState extends State<_PressingDashboardLoader> {
           isActive: data.serviceTypes > 0,
           type: ModuleType.laundry,
         ),
+        */
         icon: Icons.layers_rounded,
         color: const Color(0xFF1976D2),
         value: '${data.serviceTypes}',
@@ -269,11 +254,13 @@ class _PressingDashboardLoaderState extends State<_PressingDashboardLoader> {
       ),
     ];
   }
+  */
 
-  Future<List<ModuleItemViewModel>> getStaticItems(
+  Future<List<KpiViewModel>> getStaticItems(
     PressingDetailsModelData data,
   ) async {
     return [
+      /*
       ModuleItemViewModel(
         title: AppLocalizations.of(
           context,
@@ -435,6 +422,7 @@ class _PressingDashboardLoaderState extends State<_PressingDashboardLoader> {
         color: const Color(0xFF1976D2),
         value: '${data.totalServices}',
       ),
+      */
     ];
   }
 }

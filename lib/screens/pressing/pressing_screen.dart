@@ -1,6 +1,4 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:go_router/go_router.dart';
-import 'package:movegui_admin_panel/consts/route_constants.dart';
 import 'package:movegui_admin_panel/l10n/app_localizations.dart';
 import 'package:movegui_admin_panel/models/dashbord_progression_data_model.dart';
 import 'package:movegui_admin_panel/models/incomplete_module_configuration_model.dart';
@@ -11,16 +9,13 @@ import 'package:movegui_admin_panel/services/dashboard_service.dart';
 import 'package:movegui_admin_panel/services/pressing_service.dart';
 import 'package:movegui_admin_panel/services/register_services.dart';
 import 'package:movegui_admin_panel/util/pressing_completion.dart';
+import 'package:movegui_admin_panel/viewmodels/kpi_view_model.dart';
 import 'package:movegui_admin_panel/viewmodels/module_configuration_item_view_model.dart';
-import 'package:movegui_admin_panel/viewmodels/module_item_view_model.dart';
 import 'package:movegui_admin_panel/widgets/app/pressing/dashboard/pressing_dashboard_page.dart';
-import 'package:movegui_core/enum/enum_module_type.dart';
 import 'package:movegui_core/enum/enum_user_role.dart';
-import 'package:movegui_core/models/dashboard/module_item.dart';
 import 'package:movegui_core/models/laundry/laundry_catalog_item_model.dart';
 import 'package:movegui_core/models/laundry/laundry_model.dart';
 import 'package:movegui_core/models/user/user_model.dart';
-import 'package:uuid/uuid.dart';
 
 class PressingScreen extends DashboardScreen {
   PressingScreen({super.key})
@@ -155,6 +150,7 @@ class _PressingDashboardLoaderState extends State<_PressingDashboardLoader> {
     PressingDashboardModelData data,
   ) async {
     return [
+      /*
       ModuleConfigurationItemModel(
         item: ModuleItem(
           name: AppLocalizations.of(
@@ -250,6 +246,7 @@ class _PressingDashboardLoaderState extends State<_PressingDashboardLoader> {
         buttonLabel: AppLocalizations.of(context)!.btn_see,
         onPressed: () => context.go(RouteConstants.PRESSING_ALL_ROUTE),
       ),
+      */
     ];
   }
 
@@ -312,10 +309,11 @@ class _PressingDashboardLoaderState extends State<_PressingDashboardLoader> {
     return incompletePressings;
   }
 
-  Future<List<ModuleItemViewModel>> getStaticItems(
+  Future<List<KpiViewModel>> getStaticItems(
     PressingDashboardModelData data,
   ) async {
     return [
+      /*
       ModuleItemViewModel(
         title: AppLocalizations.of(context)!.static_module_item_pressing_title,
         enabled: true,
@@ -403,6 +401,7 @@ class _PressingDashboardLoaderState extends State<_PressingDashboardLoader> {
         color: const Color(0xFF1976D2),
         value: '${data.configuredServices}',
       ),
+      */
     ];
   }
 }

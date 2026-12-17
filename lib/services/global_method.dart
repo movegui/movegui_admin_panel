@@ -2,7 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart';
 import 'package:movegui_admin_panel/consts/app_constants.dart';
 import 'package:movegui_admin_panel/responsive.dart';
-import 'package:movegui_admin_panel/widgets/util/display_widget.dart';
+import 'package:movegui_admin_panel/widgets/app/shared/util/display_widget.dart';
 import 'package:movegui_admin_panel/widgets/util/status_widget.dart';
 import 'package:movegui_core/models/user/user_model.dart';
 import '../widgets/text_widget.dart';

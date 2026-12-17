@@ -15,9 +15,13 @@ class EmptyPanel extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Column(
+      mainAxisAlignment: MainAxisAlignment.center,
+      mainAxisSize: MainAxisSize.min,
       children: [
+        /*
         Icon(icon, size: 42, color: Colors.black26),
         const SizedBox(height: 10),
+        */
         Text(title, style: const TextStyle(fontWeight: FontWeight.w800)),
         const SizedBox(height: 4),
         Text(

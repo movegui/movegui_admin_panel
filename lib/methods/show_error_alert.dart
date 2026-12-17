@@ -5,7 +5,7 @@ void showErrorAlertBar(BuildContext context, String message) {
   CherryToast.error(
     backgroundColor: Theme.of(context).cardColor,
     actionHandler: () {},
-    action: Text(message, style: const TextStyle(color: Colors.blue)),
+    action: Text(message, style: const TextStyle(color: Colors.red)),
     title: const Text(''),
     enableIconAnimation: false,
     // displayTitle: false,

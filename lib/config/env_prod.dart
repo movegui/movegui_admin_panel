@@ -12,4 +12,7 @@ class EnvProd extends Env {
 
   @override
   String get port => "5000";
+
+  @override
+  bool get enableDemoData => false;
 }

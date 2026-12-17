@@ -4,18 +4,28 @@ import 'package:material_ui/material_ui.dart';
 import 'package:movegui_admin_panel/models/dashbord_progression_data_model.dart';
 import 'package:movegui_admin_panel/models/progression_data_count_model.dart';
 import 'package:movegui_admin_panel/models/progression_data_model_revenue.dart';
-import 'package:movegui_admin_panel/services/api_service.dart';
-import 'package:movegui_admin_panel/viewmodels/order_evolution_label_view_model.dart';
+import 'package:movegui_admin_panel/services/abstract_service.dart';
+import 'package:movegui_admin_panel/services/recent_activities_service.dart';
+import 'package:movegui_admin_panel/services/user_service.dart';
+import 'package:movegui_admin_panel/viewmodels/order_view_model.dart';
+import 'package:movegui_admin_panel/viewmodels/recent_activity_view_model.dart';
+import 'package:movegui_admin_panel/viewmodels/user_view_model.dart';
 import 'package:movegui_admin_panel/widgets/app/shared/order_evolution_panel.dart';
 import 'package:movegui_core/consts/movegui_collections.dart';
 import 'package:movegui_core/enum/enum_order_status.dart';
 import 'package:movegui_core/enum/enum_user_role.dart';
 import 'package:movegui_core/models/dashboard/dashboard_model_data.dart';
 
-class DashboardService {
-  final ApiService api;
+class DashboardService<M extends OrderViewModel> extends AbstractService {
+  final UserService userService;
+  final RecentActiviesService recentActiviesService;
 
-  DashboardService({required this.api});
+  DashboardService({
+    required super.api,
+    required super.seedService,
+    required this.userService,
+    required this.recentActiviesService,
+  });
 
   Future<DashbordProgressionDataModel> loadDashboardItems(
     FirebaseFirestore firestore,
@@ -530,11 +540,7 @@ class DashboardService {
   // PERIOD SELECTION
   // =====================================================
 
-  Future<Map<String, int>> getOrdersEvolution(
-    OrderEvolutionLabelViewModel viewModel,
-  ) {
-    final period = viewModel.period;
-
+  Future<Map<String, int>> getOrdersEvolution(OrderEvolutionPeriod period) {
     switch (period) {
       case OrderEvolutionPeriod.oneDay:
         return _getOneDayOrdersEvolution();
@@ -549,6 +555,39 @@ class DashboardService {
       case OrderEvolutionPeriod.max:
         return _getMaxOrdersEvolution();
     }
+  }
+
+  Stream<List<M>> getLatestOrders({
+    int limit = 5,
+    required M Function(Map<String, dynamic>) fromJson,
+  }) {
+    return FirebaseFirestore.instance
+        .collection(getCollectionName())
+        .orderBy('createdAt', descending: true)
+        .limit(limit)
+        .snapshots()
+        .asyncMap((snapshots) async {
+          if (snapshots.docs.isEmpty) {
+            if (api.env.enableDemoData) {
+              return (await seedService.getLatestOrders().first).cast<M>();
+            }
+            return [];
+          }
+          return snapshots.docs.map((doc) => fromJson(doc.data())).toList();
+        });
+  }
+
+  Future<UserViewModel> getCustomerData({required String customerId}) {
+    return userService.getCustomerData(customerId: customerId);
+  }
+
+ Stream<List<RecentActivityViewModel>> getRecentActivities() {
+    return  recentActiviesService.getRecentActivities();
+  }
+
+  @override
+  String getCollectionName() {
+    return MoveGuiCollections.COLLECTION_ORDERS;
   }
 }
 

@@ -6,6 +6,8 @@ class DisplayWidget extends StatelessWidget {
   final TextAlign? textAlign;
   final double? fontSize;
   final FontWeight? fontWeight;
+  final int flex;
+  final Color? color;
 
   const DisplayWidget({
     super.key,
@@ -13,6 +15,8 @@ class DisplayWidget extends StatelessWidget {
     this.textAlign = TextAlign.center,
     this.fontSize,
     this.fontWeight,
+    this.flex = 1,
+    this.color,
   });
   @override
   Widget build(BuildContext context) {
@@ -21,11 +25,21 @@ class DisplayWidget extends StatelessWidget {
         ? textTheme.bodyMedium
         : textTheme.bodySmall;
 
-    return Text(
-      text ?? '',
-      textAlign: textAlign,
-      style: textStyle?.copyWith(fontSize: fontSize, fontWeight: fontWeight),
-      overflow: TextOverflow.ellipsis,
+    return Expanded(
+      flex: flex,
+      child: Padding(
+        padding: const EdgeInsets.all(4.0),
+        child: Text(
+          text ?? '',
+          textAlign: textAlign,
+          style: textStyle?.copyWith(
+            fontSize: fontSize,
+            fontWeight: fontWeight,
+            color: color,
+          ),
+          overflow: TextOverflow.ellipsis,
+        ),
+      ),
     );
   }
 }

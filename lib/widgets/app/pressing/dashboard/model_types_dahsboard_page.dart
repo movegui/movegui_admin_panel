@@ -13,8 +13,8 @@ import 'package:movegui_admin_panel/services/my_app_functions.dart';
 import 'package:movegui_admin_panel/services/register_services.dart';
 import 'package:movegui_admin_panel/services/seed_service.dart';
 import 'package:movegui_admin_panel/util/pressing_service_type_form_controller.dart';
+import 'package:movegui_admin_panel/viewmodels/kpi_view_model.dart';
 import 'package:movegui_admin_panel/viewmodels/module_configuration_item_view_model.dart';
-import 'package:movegui_admin_panel/viewmodels/module_item_view_model.dart';
 import 'package:movegui_admin_panel/widgets/app/dashboard/dashboard_header.dart';
 import 'package:movegui_admin_panel/widgets/app/dashboard/dashboard_page.dart';
 import 'package:movegui_admin_panel/widgets/app/module_configuration_widget.dart';
@@ -45,7 +45,7 @@ class ModelTypesDahsboardPage<M extends TypesModel> extends DashboardPage {
     required this.onChangeStatus,
     required this.onRegister,
   });
-  final List<ModuleItemViewModel> staticsItems;
+  final List<KpiViewModel> staticsItems;
   final List<ModuleConfigurationItemModel<M>> modules;
   final List<M> types;
   final M selectedType;
@@ -224,7 +224,7 @@ class TypesConfigurationPage<M extends TypesModel> extends StatelessWidget {
   });
 
   final List<LaundryServiceTypeModel>? selectedTypes;
-  final List<ModuleItemViewModel> staticsItems;
+  final List<KpiViewModel> staticsItems;
   final List<ModuleConfigurationItemModel<M>> modules;
   final List<M> types;
   final DashboardModelData stats;
@@ -268,7 +268,7 @@ class TypesConfigurationPage<M extends TypesModel> extends StatelessWidget {
     );
   }
 
-  Widget _buildStatisticsSection(List<ModuleItemViewModel> items) {
+  Widget _buildStatisticsSection(List<KpiViewModel> items) {
     return LayoutBuilder(
       builder: (context, constraints) {
         const spacing = 12.0;
@@ -284,7 +284,7 @@ class TypesConfigurationPage<M extends TypesModel> extends StatelessWidget {
             for (final item in items)
               SizedBox(
                 width: width,
-                child: PressingKpiCard(item: item),
+                child: PressingKpiCard(item: item, progress: 0.0),
               ),
           ],
         );

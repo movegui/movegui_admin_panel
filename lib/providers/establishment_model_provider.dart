@@ -5,6 +5,7 @@ import 'package:movegui_core/models/establishment/establishment_model.dart';
 import 'package:movegui_admin_panel/services/pressing_service.dart';
 import 'package:movegui_admin_panel/services/register_services.dart';
 
+
 class EstablishmentModelProvider with ChangeNotifier {
   final pressingService = getIt<PressingService>();
   String _storeId = "";

@@ -1,15 +1,14 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:movegui_admin_panel/services/api_service.dart';
+import 'package:movegui_admin_panel/exception/app_exception.dart';
+import 'package:movegui_admin_panel/services/abstract_service.dart';
 import 'package:movegui_core/models/model.dart';
 
-abstract class ModelService<M extends Model> {
-  final ApiService api;
-  ModelService({required this.fromJson, required this.api});
-  final M Function(Map<String, dynamic> json) fromJson;
+abstract class ModelService<M extends Model> extends AbstractService{
 
-  String getCollectionName();
+  ModelService({required super.api, required super.seedService});
+  M Function(Map<String, dynamic> json) get fromJson;
 
-  Future<M> addModel(M model) async {
+  Future<M> addModel(M model,) async {
     await FirebaseFirestore.instance
         .collection(getCollectionName())
         .doc(model.id)
@@ -28,7 +27,7 @@ abstract class ModelService<M extends Model> {
         .toList();
   }
 
-  Future<List<M>> getByName(String name) async {
+  Future<List<M>> getByName(String name,) async {
     final snapshot = await FirebaseFirestore.instance
         .collection(getCollectionName())
         .where('name', isEqualTo: name)
@@ -39,11 +38,14 @@ abstract class ModelService<M extends Model> {
         .toList();
   }
 
-  Future<M> getModelById(String id) async {
+  Future<M> getModelById(String id,) async {
     final snapshot = await FirebaseFirestore.instance
         .collection(getCollectionName())
         .doc(id)
         .get();
+            if (!snapshot.exists ) {
+      throw NotDataFoundException(message: 'Data not found: $id');
+    }
     return fromJson(snapshot.data()!);
   }
 

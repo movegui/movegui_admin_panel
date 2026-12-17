@@ -10,7 +10,7 @@ class PressingService
     implements IPressingServices {
   PressingService({
     required super.api,
-    required super.fromJson,
+    required super.seedService,
     required super.establishmentMembersService,
     required super.userService,
     required super.fromJsonService,
@@ -29,4 +29,7 @@ class PressingService
         .where((service) => service.serviceType.id == selectedServiceType?.id)
         .toList();
   }
+
+  @override
+  LaundryModel Function(Map<String, dynamic> json) get fromJson => LaundryModel.fromJson;
 }

@@ -1,7 +1,6 @@
 import 'package:faker/faker.dart';
 import 'package:get_it/get_it.dart';
 import 'package:movegui_admin_panel/config/env.dart';
-
 import 'package:movegui_admin_panel/services/address_service.dart';
 import 'package:movegui_admin_panel/services/api_service.dart';
 import 'package:movegui_admin_panel/services/dashboard_service.dart';
@@ -18,6 +17,7 @@ import 'package:movegui_admin_panel/services/patisseries_service.dart';
 import 'package:movegui_admin_panel/services/pressing_service.dart';
 import 'package:movegui_admin_panel/services/pressing_services_types_service.dart';
 import 'package:movegui_admin_panel/services/professionnel_service.dart';
+import 'package:movegui_admin_panel/services/recent_activities_service.dart';
 import 'package:movegui_admin_panel/services/restaurants_service.dart';
 import 'package:movegui_admin_panel/services/seed_service.dart';
 import 'package:movegui_admin_panel/services/super_markts_service.dart';
@@ -30,17 +30,9 @@ import 'package:movegui_admin_panel/util/pressing_service_form_controller.dart';
 import 'package:movegui_admin_panel/util/pressing_service_type_form_controller.dart';
 import 'package:movegui_admin_panel/util/product_form_controller.dart';
 import 'package:movegui_admin_panel/util/user_form_controller.dart';
-import 'package:movegui_core/models/establishment/establishment_members_model.dart';
+import 'package:movegui_admin_panel/viewmodels/establishment_order_view_model.dart';
 import 'package:movegui_core/models/laundry/laundry_catalog_item_model.dart';
-import 'package:movegui_core/models/laundry/laundry_model.dart';
 import 'package:movegui_core/models/laundry/laundry_product_model.dart';
-import 'package:movegui_core/models/laundry/laundry_service_type_model.dart';
-import 'package:movegui_core/models/patisserie_model.dart';
-import 'package:movegui_core/models/professional_model.dart';
-import 'package:movegui_core/models/restaurant_model.dart';
-import 'package:movegui_core/models/super_markt_model.dart';
-import 'package:movegui_core/models/supplier_model.dart';
-import 'package:movegui_core/models/user/user_model.dart';
 
 final getIt = GetIt.instance;
 
@@ -49,57 +41,66 @@ void initServices(Env env) {
   final api = ApiService(env);
 
   getIt.registerLazySingleton<SuppliersService>(
-    () => SuppliersService(api: api, fromJson: SupplierModel.fromJson),
+    () => SuppliersService(api: api, seedService: getIt<SeedService>()),
   );
 
   getIt.registerLazySingleton<RestaurantsService>(
-    () => RestaurantsService(api: api, fromJson: RestaurantModel.fromJson),
+    () => RestaurantsService(api: api, seedService: getIt<SeedService>()),
   );
 
   getIt.registerLazySingleton<PatisseriesService>(
-    () => PatisseriesService(api: api, fromJson: PatisserieModel.fromJson),
+    () => PatisseriesService(api: api, seedService: getIt<SeedService>()),
   );
   getIt.registerLazySingleton<SuperMarktsService>(
-    () => SuperMarktsService(api: api, fromJson: SuperMarktModel.fromJson),
+    () => SuperMarktsService(api: api, seedService: getIt<SeedService>()),
   );
   getIt.registerLazySingleton<EstablishmentMembersService>(
-    () => EstablishmentMembersService(
-      api: api,
-      fromJson: EstablishmentMembersModel.fromJson,
-    ),
+    () => EstablishmentMembersService(api: api, seedService: getIt<SeedService>()),
   );
   getIt.registerLazySingleton<PressingService>(
     () => PressingService(
       api: api,
-      fromJson: LaundryModel.fromJson,
-      userService: UserService(api: api, fromJson: UserModel.fromJson),
+      userService: UserService(api: api, seedService: getIt<SeedService>()),
       fromJsonService: LaundryCatalogItemModel.fromJson,
-      establishmentMembersService: EstablishmentMembersService(
-        fromJson: EstablishmentMembersModel.fromJson,
-        api: api,
-      ),
+      establishmentMembersService: EstablishmentMembersService(api: api, seedService: getIt<SeedService>()),
+      seedService: getIt<SeedService>()
     ),
   );
   getIt.registerLazySingleton<ProfessionnelService>(
-    () => ProfessionnelService(api: api, fromJson: ProfessionalModel.fromJson),
+    () => ProfessionnelService(api: api, seedService: getIt<SeedService>()),
   );
   getIt.registerLazySingleton<PressingServicesTypesService>(
-    () => PressingServicesTypesService(
-      api: api,
-      fromJson: LaundryServiceTypeModel.fromJson,
-    ),
+    () => PressingServicesTypesService(api: api, seedService: getIt<SeedService>()),
   );
-  getIt.registerLazySingleton<UserService>(
-    () => UserService(api: api, fromJson: UserModel.fromJson),
-  );
+  getIt.registerLazySingleton<UserService>(() => UserService(api: api, seedService: getIt<SeedService>()));
   getIt.registerLazySingleton<ImageService>(() => ImageService());
   getIt.registerLazySingleton<AddressService>(() => AddressService(api: api));
   getIt.registerLazySingleton<SeedService>(
     () => SeedService(api: api, faker: Faker()),
   );
-  getIt.registerLazySingleton<DashboardService>(
-    () => DashboardService(api: api),
+      getIt.registerLazySingleton<RecentActiviesService>(
+    () => RecentActiviesService(
+      api: api,
+      seedService: getIt<SeedService>(),
+    ),
   );
+  getIt.registerLazySingleton<DashboardService>(
+    () => DashboardService(
+      api: api,
+      seedService: getIt<SeedService>(),
+      userService: getIt<UserService>(),
+      recentActiviesService: getIt<RecentActiviesService>()
+    ),
+  );
+    getIt.registerLazySingleton<DashboardService<EstablishmentOrderViewModel>>(
+    () => DashboardService(
+      api: api,
+      seedService: getIt<SeedService>(),
+      userService: getIt<UserService>(),
+       recentActiviesService: getIt<RecentActiviesService>()
+    ),
+  );
+
   getIt.registerLazySingleton<AdressFormService>(
     () => AdressFormService(
       api: api,

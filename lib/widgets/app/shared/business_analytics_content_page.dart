@@ -2,10 +2,11 @@ import 'package:material_ui/material_ui.dart';
 import 'package:movegui_admin_panel/consts/widget_constants.dart';
 import 'package:movegui_admin_panel/l10n/app_localizations.dart';
 import 'package:movegui_admin_panel/models/dashbord_progression_data_model.dart';
+import 'package:movegui_admin_panel/responsive.dart';
 import 'package:movegui_admin_panel/viewmodels/order_evolution_label_view_model.dart';
-import 'package:movegui_admin_panel/widgets/app/dashboard/panel/order_status_panel.dart';
-import 'package:movegui_admin_panel/widgets/app/dashboard/panel/services_panel.dart';
+import 'package:movegui_admin_panel/widgets/app/shared/establishment_services_panel.dart';
 import 'package:movegui_admin_panel/widgets/app/shared/order_evolution_panel.dart';
+import 'package:movegui_admin_panel/widgets/app/shared/order_status_panel.dart';
 import 'package:movegui_core/models/model.dart';
 import 'package:uuid/uuid.dart';
 
@@ -81,7 +82,7 @@ class BusinessAnalyticsContentPage extends StatelessWidget {
     ];
     return LayoutBuilder(
       builder: (context, constraints) {
-        final horizontal = constraints.maxWidth >= 1000;
+        final horizontal = Responsive.isDesktop(context);
 
         if (!horizontal) {
           return Column(
@@ -90,7 +91,7 @@ class BusinessAnalyticsContentPage extends StatelessWidget {
               SizedBox(height: WidgetConstants.sepWidget),
               OrderStatusPanel(stats: stats),
               SizedBox(height: WidgetConstants.sepWidget),
-              ServicesPanel(stats: stats),
+              EstablishmentServicesPanel(stats: stats),
             ],
           );
         }
@@ -98,13 +99,26 @@ class BusinessAnalyticsContentPage extends StatelessWidget {
         return Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Expanded(flex: 4, child: OrderEvolutionPanel(labels: labels)),
-            SizedBox(width: 16),
-
-            Expanded(flex: 3, child: OrderStatusPanel(stats: stats)),
-            SizedBox(width: 16),
-
-            Expanded(flex: 3, child: ServicesPanel(stats: stats)),
+            Expanded(
+              flex: 4,
+              child: SizedBox(
+                height: 340,
+                child: OrderEvolutionPanel(labels: labels),
+              ),
+            ),
+            SizedBox(width: WidgetConstants.sepWidget),
+            Expanded(
+              flex: 3,
+              child: SizedBox(
+                height: 340,
+                child: OrderStatusPanel(stats: stats),
+              ),
+            ),
+            SizedBox(width: WidgetConstants.sepWidget),
+            Expanded(
+              flex: 3,
+              child: SizedBox(height: 340, child: EstablishmentServicesPanel(stats: stats)),
+            ),
           ],
         );
       },

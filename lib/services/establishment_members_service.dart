@@ -5,7 +5,7 @@ import 'package:movegui_core/models/establishment/establishment_members_model.da
 
 class EstablishmentMembersService
     extends ModelService<EstablishmentMembersModel> {
-  EstablishmentMembersService({required super.fromJson, required super.api});
+  EstablishmentMembersService({ required super.api, required super.seedService});
 
   @override
   String getCollectionName() {
@@ -31,4 +31,7 @@ class EstablishmentMembersService
         .map((doc) => fromJson({...doc.data(), 'id': doc.id}))
         .toList();
   }
+
+  @override
+  EstablishmentMembersModel Function(Map<String, dynamic> json) get fromJson => EstablishmentMembersModel.fromJson;
 }

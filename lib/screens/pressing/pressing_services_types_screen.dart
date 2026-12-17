@@ -9,13 +9,12 @@ import 'package:movegui_admin_panel/services/form_services/pressing_services_typ
 import 'package:movegui_admin_panel/services/pressing_services_types_service.dart';
 import 'package:movegui_admin_panel/services/register_services.dart';
 import 'package:movegui_admin_panel/util/pressing_service_type_form_controller.dart';
+import 'package:movegui_admin_panel/viewmodels/kpi_view_model.dart';
 import 'package:movegui_admin_panel/viewmodels/module_configuration_item_view_model.dart';
-import 'package:movegui_admin_panel/viewmodels/module_item_view_model.dart';
 import 'package:movegui_admin_panel/widgets/app/pressing/dashboard/model_types_dahsboard_page.dart';
 import 'package:movegui_core/enum/enum_module_type.dart';
 import 'package:movegui_core/models/dashboard/module_item.dart';
 import 'package:movegui_core/models/laundry/laundry_service_type_model.dart';
-import 'package:uuid/uuid.dart';
 
 class PressingServicesTypesScreen extends DashboardScreen {
   PressingServicesTypesScreen({super.key})
@@ -222,7 +221,7 @@ class _PressingDashboardLoaderState extends State<_PressingDashboardLoader> {
                     value: '${type.servicesCount}',
               icon: type.icon,
               */
-              type: ModuleType.laundry,
+              type: ModuleType.config,
             ),
             valueLabel: AppLocalizations.of(context)!.store_services_title,
             buttonLabel: '',
@@ -254,10 +253,11 @@ class _PressingDashboardLoaderState extends State<_PressingDashboardLoader> {
         .toList();
   }
 
-  Future<List<ModuleItemViewModel>> getStaticItems(
+  Future<List<KpiViewModel>> getStaticItems(
     ServicesTypesDashboardModelData dashboardData,
   ) async {
     return [
+      /*
       ModuleItemViewModel(
         title: '',
         enabled: true,
@@ -318,6 +318,7 @@ class _PressingDashboardLoaderState extends State<_PressingDashboardLoader> {
         color: const Color(0xFFDC2626),
         value: '${dashboardData.totalInactiveTypes}',
       ),
+      */
     ];
   }
 

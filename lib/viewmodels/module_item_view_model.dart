@@ -1,9 +1,12 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:movegui_core/enum/enum_module_type.dart';
+import 'package:movegui_core/extension/module_type_ui_extension.dart';
 import 'package:movegui_core/models/dashboard/module_item.dart';
+import 'package:movegui_core/models/model.dart';
 import 'package:movegui_core/viewmodels/view_models.dart';
 
-class ModuleItemViewModel extends ViewModels<ModuleItem> {
-  ModuleItemViewModel({
+class ModuleItemViewModel extends ViewModels<ModuleItem<Model>> {
+  ModuleItemViewModel._({
     required super.title,
     required super.enabled,
     required super.routeName,
@@ -11,6 +14,7 @@ class ModuleItemViewModel extends ViewModels<ModuleItem> {
     required this.icon,
     required this.color,
     required this.value,
+    required this.moduleType,
     this.onTap,
     super.subtitle,
     super.tooltipText,
@@ -18,17 +22,49 @@ class ModuleItemViewModel extends ViewModels<ModuleItem> {
     super.titleTextStyle,
     super.imageUrl,
   });
+
   final IconData? icon;
   final Color? color;
   final String? value;
   final VoidCallback? onTap;
+  final ModuleType moduleType;
 
-  static final String order = 'order';
-  static final String customer = 'customer';
-  static final String driver = 'driver';
-  static final String revenue = 'revenue';
-  static final String establishment = 'etablissement';
-  static final String activities = 'activities';
-  static final String services = 'services';
-  static final String settings = 'settings';
+  factory ModuleItemViewModel({
+    required String title,
+    required String routeName,
+    required String value,
+    required ModuleType moduleType,
+    required bool isActive,
+    VoidCallback? onTap,
+    String? subtitle,
+    String? tooltipText,
+    TextStyle? subtitleTextStyle,
+    TextStyle? titleTextStyle,
+    String? imageUrl,
+  }) {
+    return ModuleItemViewModel._(
+      title: title,
+      enabled: isActive,
+      routeName: routeName,
+      model: ModuleItem<Model>(
+        type: moduleType,
+        id: moduleType.name,
+        name: 'ViewModel_${moduleType.name}',
+        createdAt: DateTime.now(),
+        description: '',
+        isActive: isActive,
+      ),
+      value: value,
+      icon: moduleType.icon,
+      color: moduleType.color,
+      onTap: onTap,
+      subtitle: subtitle,
+      tooltipText: tooltipText,
+      subtitleTextStyle: subtitleTextStyle?.getTextStyle(),
+      titleTextStyle: titleTextStyle?.getTextStyle(),
+      imageUrl: imageUrl,
+      moduleType: moduleType,
+    );
+  }
+
 }

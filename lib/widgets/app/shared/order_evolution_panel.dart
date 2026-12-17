@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:fl_chart/fl_chart.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:movegui_admin_panel/consts/widget_constants.dart';
 import 'package:movegui_admin_panel/l10n/app_localizations.dart';
 import 'package:movegui_admin_panel/services/dashboard_service.dart';
 import 'package:movegui_admin_panel/services/register_services.dart';
@@ -31,7 +32,6 @@ class _OrderEvolutionPanelState extends State<OrderEvolutionPanel> {
   List<FlSpot> _spots = [];
   bool _isLoading = false;
   int _requestId = 0;
-  static const bool _demoMode = true;
   bool _initialized = false;
   List<String> _spotLabels = [];
 
@@ -88,13 +88,8 @@ class _OrderEvolutionPanelState extends State<OrderEvolutionPanel> {
     try {
       final Map<String, int> data;
 
-      if (_demoMode) {
-        data = await _generateDemoData(label.period);
-      } else {
-        data = await service.getOrdersEvolution(label);
-      }
-
       if (!mounted || requestId != _requestId) return;
+      data = await _getOrdersEvolutionData(label.period);
 
       final entries = data.entries.toList()
         ..sort((a, b) => a.key.compareTo(b.key));
@@ -124,10 +119,14 @@ class _OrderEvolutionPanelState extends State<OrderEvolutionPanel> {
     }
   }
 
-  Future<Map<String, int>> _generateDemoData(
+  Future<Map<String, int>> _getOrdersEvolutionData(
     OrderEvolutionPeriod period,
   ) async {
-    return seedService.orderEvolutionData(period);
+    if (service.api.env.enableDemoData) {
+      return await seedService.getOrdersEvolution(period);
+    } else {
+      return await service.getOrdersEvolution(period);
+    }
   }
 
   double get _minY {
@@ -164,20 +163,35 @@ class _OrderEvolutionPanelState extends State<OrderEvolutionPanel> {
         final selected = label == _selectedLabel;
 
         return OutlinedButton(
-          onPressed: () {
-            selected || _isLoading ? null : () => getOrderData(label);
-          },
+          onPressed: selected || _isLoading
+              ? null
+              : () {
+                  setState(() {
+                    _selectedLabel = label;
+                  });
+
+                  getOrderData(label);
+                },
           style: OutlinedButton.styleFrom(
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
             minimumSize: Size.zero,
             tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+
+            // Fond de la sélection
             backgroundColor: selected
-                ? _chartColor.withValues(alpha: 0.06)
+                ? _chartColor.withValues(alpha: 0.08)
                 : Colors.transparent,
-            foregroundColor: selected ? _chartColor : Colors.grey.shade600,
+
+            // Couleur du texte
+            foregroundColor: selected ? _chartColor : Colors.grey.shade700,
+
+            // Bordure
             side: BorderSide(
               color: selected ? _chartColor : Colors.transparent,
+              width: 1,
             ),
+
+            // Coins arrondis
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(20),
             ),
@@ -260,20 +274,24 @@ class _OrderEvolutionPanelState extends State<OrderEvolutionPanel> {
           leftTitles: AxisTitles(
             sideTitles: SideTitles(
               showTitles: true,
-              reservedSize: 45,
+              reservedSize: 42,
               interval: math.max((_maxY - _minY) / 3, 1),
               getTitlesWidget: (value, meta) {
-                if (value < 0) {
-                  return const SizedBox.shrink();
-                }
-                return Text(
-                  value.toInt().toString(),
-                  style: TextStyle(color: Colors.grey.shade500, fontSize: 10),
+                return SideTitleWidget(
+                  meta: meta,
+                  space: 10,
+                  child: Text(
+                    value.toInt().toString(),
+                    style: TextStyle(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w500,
+                      color: Colors.grey.shade700,
+                    ),
+                  ),
                 );
               },
             ),
           ),
-
           rightTitles: AxisTitles(sideTitles: SideTitles(showTitles: false)),
         ),
 
@@ -367,20 +385,13 @@ class _OrderEvolutionPanelState extends State<OrderEvolutionPanel> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          SizedBox(
-            height: 240,
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(8, 0, 12, 4),
-              child: _buildChart(),
-            ),
-          ),
-
-          const SizedBox(height: 6),
-
+          SizedBox(height: 240, child: _buildChart()),
+          const SizedBox(height: WidgetConstants.sepWidget),
           Padding(
             padding: const EdgeInsets.only(top: 2, bottom: 2, left: 40),
             child: _buildPeriodButtons(),
           ),
+
           // Boutons à la place de l'axe X
         ],
       ),

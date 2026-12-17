@@ -3,10 +3,18 @@ import 'dart:math' as math;
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:faker/faker.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:movegui_admin_panel/models/dashbord_progression_data_model.dart';
+import 'package:movegui_admin_panel/models/progression_data_count_model.dart';
+import 'package:movegui_admin_panel/models/progression_data_model_revenue.dart';
 import 'package:movegui_admin_panel/services/api_service.dart';
+import 'package:movegui_admin_panel/viewmodels/establishment_order_view_model.dart';
+import 'package:movegui_admin_panel/viewmodels/recent_activity_view_model.dart';
+import 'package:movegui_admin_panel/viewmodels/user_view_model.dart';
 import 'package:movegui_admin_panel/widgets/app/shared/order_evolution_panel.dart';
+import 'package:movegui_core/enum/enum_activity_type.dart';
 import 'package:movegui_core/enum/enum_establishment_category.dart';
 import 'package:movegui_core/enum/enum_establishment_type.dart';
+import 'package:movegui_core/enum/enum_order_status.dart';
 import 'package:movegui_core/enum/enum_user_role.dart';
 import 'package:movegui_core/models/adress_model.dart';
 import 'package:movegui_core/models/geo_cordinates_model.dart';
@@ -32,13 +40,6 @@ class SeedService {
     createdAt: DateTime.now(),
     description: faker.company.random.fromPattern(['description']),
     address: await getgeneratedAdress(),
-    /*
-    staff: [
-      await getGeneratedUserModel(UserRole.Owner),
-      await getGeneratedUserModel(UserRole.Manager),
-      await getGeneratedUserModel(UserRole.Employe),
-    ],
-    */
     email: faker.internet.email(),
     imageUrl: faker.image.toString(),
     phone: faker.phoneNumber.de(),
@@ -227,7 +228,7 @@ class SeedService {
         establishmentCategory: EstablishmentCategory.laundry_etablishment,
       );
 
-  Future<Map<String, int>> orderEvolutionData(
+  Future<Map<String, int>> getOrdersEvolution(
     OrderEvolutionPeriod period,
   ) async {
     final now = DateTime.now();
@@ -268,5 +269,191 @@ class SeedService {
     }
 
     return data;
+  }
+
+  Future<DashbordProgressionDataModel> loadDashboardItems() async {
+    try {
+      return DashbordProgressionDataModel(
+        totalOrders: 5,
+        pendingOrders: 3,
+        preparingOrders: 4,
+        deliveringOrders: 5,
+        completedOrders: 2,
+        cancelledOrders: 1,
+        totalCustomers: 5,
+        totalDrivers: 11,
+        onlineDrivers: 3,
+        restaurants: 0,
+        pressings: 2,
+        supermarkets: 0,
+        pharmacies: 0,
+        totalRevenue: 10000,
+        totalEstablishments: 2,
+
+        order: ProgressionDataCountModel(
+          todayCount: 25,
+          yesterdayCount: 10,
+          beforeCount: 35,
+          weekCount: 65,
+          monthCount: 250,
+          yearCount: 389,
+        ),
+        customer: ProgressionDataCountModel(
+          todayCount: 5,
+          yesterdayCount: 15,
+          beforeCount: 30,
+          weekCount: 47,
+          monthCount: 58,
+          yearCount: 152,
+        ),
+        establishment: ProgressionDataCountModel(
+          todayCount: 2,
+          yesterdayCount: 0,
+          beforeCount: 0,
+          weekCount: 2,
+          monthCount: 2,
+          yearCount: 2,
+        ),
+        revenue: ProgressionDataModelRevenue(
+          todayRevenue: 1000,
+          yesterdayRevenue: 2000,
+          beforeRevenue: 3000,
+          weekRevenue: 8000,
+          montRevenue: 8000,
+          yearRevenue: 8000,
+        ),
+      );
+    } catch (e) {
+      // Comportement existant conservé. En production, journaliser l'erreur.
+      return DashbordProgressionDataModel.empty();
+    }
+  }
+
+  Stream<List<EstablishmentOrderViewModel>> getLatestOrders() {
+    return Stream.value(<EstablishmentOrderViewModel>[
+      EstablishmentOrderViewModel(
+        title: faker.lorem.word(),
+        orderId: faker.guid.guid(),
+        userViewModel: UserViewModel(
+          firstname: faker.person.firstName(),
+          lastname: faker.person.firstName(),
+        ),
+        total: double.parse(
+          faker.randomGenerator
+              .decimal(min: 100, scale: 10000)
+              .toStringAsFixed(2),
+        ),
+        status: OrderStatus.pending,
+        routeName: '',
+        establishmentType: EstablishmentType.laundry,
+        createdAt: DateTime.now(),
+      ),
+      EstablishmentOrderViewModel(
+        title: faker.lorem.word(),
+        orderId: faker.guid.guid(),
+        userViewModel: UserViewModel(
+          firstname: faker.person.firstName(),
+          lastname: faker.person.firstName(),
+        ),
+        total: double.parse(
+          faker.randomGenerator
+              .decimal(min: 100, scale: 10000)
+              .toStringAsFixed(2),
+        ),
+        status: OrderStatus.completed,
+        routeName: '',
+        establishmentType: EstablishmentType.pastry,
+        createdAt: DateTime.now(),
+      ),
+      EstablishmentOrderViewModel(
+        title: faker.lorem.word(),
+        orderId: faker.guid.guid(),
+        userViewModel: UserViewModel(
+          firstname: faker.person.firstName(),
+          lastname: faker.person.firstName(),
+        ),
+        total: double.parse(
+          faker.randomGenerator
+              .decimal(min: 100, scale: 10000)
+              .toStringAsFixed(2),
+        ),
+        status: OrderStatus.processing,
+        routeName: '',
+        establishmentType: EstablishmentType.restaurant,
+        createdAt: DateTime.now(),
+      ),
+      EstablishmentOrderViewModel(
+        title: faker.lorem.word(),
+        orderId: faker.guid.guid(),
+        userViewModel: UserViewModel(
+          firstname: faker.person.firstName(),
+          lastname: faker.person.firstName(),
+        ),
+        total: double.parse(
+          faker.randomGenerator
+              .decimal(min: 100, scale: 10000)
+              .toStringAsFixed(2),
+        ),
+        status: OrderStatus.cancelled,
+        routeName: '',
+        establishmentType: EstablishmentType.pharmacy,
+        createdAt: DateTime.now(),
+      ),
+    ]);
+  }
+
+  Future<List<RecentActivityViewModel>> getRecentActivities() async {
+    return [
+      RecentActivityViewModel(
+        title: faker.lorem.word(),
+        routeName: '',
+        value: 'la valeur',
+        isActive: true,
+        reference: 'la reference',
+        type: ActivityType.order,
+        status: ActivityStatus.completed,
+        createdAt: DateTime.now(),
+      ),
+      RecentActivityViewModel(
+        title: faker.lorem.word(),
+        routeName: '',
+        value: 'la valeur',
+        isActive: true,
+        reference: 'la reference',
+        type: ActivityType.establishment,
+        status: ActivityStatus.created,
+        createdAt: DateTime.now(),
+      ),
+      RecentActivityViewModel(
+        title: faker.lorem.word(),
+        routeName: '',
+        value: 'la valeur',
+        isActive: true,
+        reference: 'la reference',
+        type: ActivityType.user,
+        status: ActivityStatus.registed,
+        createdAt: DateTime.now(),
+      ),
+      RecentActivityViewModel(
+        title: faker.lorem.word(),
+        routeName: '',
+        value: 'la valeur',
+        isActive: true,
+        reference: 'la reference',
+        type: ActivityType.delivery,
+        status: ActivityStatus.updated,
+        createdAt: DateTime.now(),
+      ),
+      RecentActivityViewModel(
+        title: faker.lorem.word(),
+        routeName: '',
+        value: 'la valeur',
+        isActive: true,
+        reference: 'la reference',
+        type: ActivityType.payment,
+        status: ActivityStatus.paid,
+        createdAt: DateTime.now(),
+      ),
+    ];
   }
 }
