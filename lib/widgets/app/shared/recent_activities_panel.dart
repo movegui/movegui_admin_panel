@@ -56,10 +56,15 @@ class _RecentActivitiesPanelState extends State<RecentActivitiesPanel> {
           }
 
           if (snapshot.hasError) {
-            showErrorAlertBar(
-              context,
-              AppLocalizations.of(context)!.error_loading_orders,
-            );
+            WidgetsBinding.instance.addPostFrameCallback((_) {
+              if (!mounted) {
+                return;
+              }
+              showErrorAlertBar(
+                context,
+               snapshot.error.toString() // AppLocalizations.of(context)!.error_loading_orders,
+              );
+            });
           }
 
           final activities = snapshot.data ?? [];

@@ -16,8 +16,6 @@ import 'package:movegui_admin_panel/error/message_widget.dart';
 import 'package:movegui_admin_panel/l10n/app_localizations.dart';
 import 'package:movegui_admin_panel/methods/show_btm_alert.dart';
 import 'package:movegui_admin_panel/methods/show_alert.dart';
-import 'package:movegui_admin_panel/responsive.dart';
-import 'package:movegui_admin_panel/responsive_grid.dart';
 import 'package:movegui_admin_panel/services/dashboard_service.dart';
 import 'package:movegui_admin_panel/services/establishment_members_service.dart';
 import 'package:movegui_admin_panel/services/form_services/pressing_form_service.dart';
@@ -29,14 +27,15 @@ import 'package:movegui_admin_panel/services/seed_service.dart';
 import 'package:movegui_admin_panel/services/user_service.dart';
 import 'package:movegui_admin_panel/util/pressing_form_controller.dart';
 import 'package:movegui_admin_panel/util/pressing_submit_handler.dart';
+import 'package:movegui_admin_panel/viewmodels/config_view_model.dart';
 import 'package:movegui_admin_panel/widgets/app/auth/validate_and_cancel_button.dart';
 import 'package:movegui_admin_panel/widgets/app/dashboard/dashboard_header.dart';
 import 'package:movegui_admin_panel/widgets/app/pressing/pressing_service_display_widget.dart';
 import 'package:movegui_admin_panel/widgets/app/service_card.dart';
-import 'package:movegui_admin_panel/widgets/app/shared/order_status_panel.dart';
 import 'package:movegui_admin_panel/widgets/app/store/store_open_hours_display_widget.dart';
 import 'package:movegui_admin_panel/widgets/app/store/store_widget.dart';
 import 'package:movegui_admin_panel/widgets/app/users/user_display_widget.dart';
+import 'package:movegui_core/enum/enum_config_type.dart';
 import 'package:movegui_core/enum/enum_user_role.dart';
 import 'package:movegui_core/models/adress_model.dart';
 import 'package:movegui_core/models/dashboard/dashboard_model_data.dart';
@@ -136,27 +135,93 @@ class PressingFormPageState extends State<PressingFormPage> {
         inAsyncCall: isLoading,
         child: LayoutBuilder(
           builder: (context, constraints) {
-            if (!Responsive.isDesktop(context)) {
-              return _buidContent();
-            }
-            return Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Expanded(child: _buidContent()),
-                SizedBox(
-                  width: 340,
-                  child: SingleChildScrollView(
-                    padding: const EdgeInsets.fromLTRB(16, 24, 24, 24),
+            return SafeArea(
+              child: SingleChildScrollView(
+                child: Center(
+                  child: Form(
+                    key: formKey,
                     child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
-                        itemsWidget(stats, dashboardService),
-                        const SizedBox(height: 16),
-                        OrderStatusPanel(stats: stats),
+                        DashboardHeader(
+                          title: AppLocalizations.of(
+                            context,
+                          )!.pressing_add_dashboard_title,
+                          subtitle: AppLocalizations.of(
+                            context,
+                          )!.pressing_add_dashboard_sub_title,
+                          onPressed: () async {
+                            context.go(RouteConstants.PRESSING_ALL_ROUTE);
+                          },
+                          buttonText: AppLocalizations.of(
+                            context,
+                          )!.btn_all_cleaners,
+                        ),
+
+                        const SizedBox(height: WidgetConstants.sepWidget),
+                        StoreWidget(
+                          storeConstants: PressingConstants(),
+                          formController: formController,
+                          onPickImage: pickAnImage,
+                          onRemoveImage: () {
+                            setState(() {
+                              formController.pickedImage = null;
+                              formController.webImage = Uint8List(8);
+                            });
+                          },
+                          onAdressTypeChange: (AdressType? value) {
+                            setState(() {
+                              formController.addressForm.selectedType = value!;
+                            });
+                          },
+                          onCommuneChange: (String? value) {
+                            setState(() {
+                              formController.addressForm.selectedMunicipality =
+                                  value!;
+                            });
+                          },
+                          //    textColor: AppColors.textColor,
+                          onHoursChanged: (List<OpenHoursModel> hours) {
+                            setState(() {
+                              formController.weeklyHours = hours;
+                            });
+                          },
+                          onStatusChanged: (bool value) {
+                            setState(() {
+                              formController.isActive = value;
+                            });
+                          },
+                        ),
+
+                        const SizedBox(height: WidgetConstants.sepWidget),
+                        _buildServiceCard(
+                          context,
+                          formController.staff ?? [],
+                          formController.services ?? [],
+                        ),
+                        const SizedBox(height: WidgetConstants.sepWidget),
+                        ValidateAndCancelButton(
+                          onValidate: (WidgetInfo item) async {
+                            await _onSubmit();
+                          },
+                          onCancel: (WidgetInfo item) async {
+                            if (context.canPop()) {
+                              context.pop();
+                            } else {
+                              context.go(
+                                widget.isEditing
+                                    ? RouteConstants.PRESSING_ALL_ROUTE
+                                    : RouteConstants.PRESSING_ROUTE,
+                              );
+                            }
+                          },
+                        ),
                       ],
                     ),
                   ),
+                  //    ),
                 ),
-              ],
+              ),
             );
           },
         ),
@@ -294,94 +359,6 @@ class PressingFormPageState extends State<PressingFormPage> {
     }
   }
 
-  Widget _buidContent() {
-    return SafeArea(
-      child: SingleChildScrollView(
-        child: Center(
-          child: Form(
-            key: formKey,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                DashboardHeader(
-                  title: AppLocalizations.of(
-                    context,
-                  )!.pressing_add_dashboard_title,
-                  subtitle: AppLocalizations.of(
-                    context,
-                  )!.pressing_add_dashboard_sub_title,
-                  onPressed: () async {
-                    context.go(RouteConstants.PRESSING_ALL_ROUTE);
-                  },
-                  buttonText: AppLocalizations.of(context)!.btn_all_cleaners,
-                ),
-
-                const SizedBox(height: WidgetConstants.sepWidget),
-                StoreWidget(
-                  storeConstants: PressingConstants(),
-                  formController: formController,
-                  onPickImage: pickAnImage,
-                  onRemoveImage: () {
-                    setState(() {
-                      formController.pickedImage = null;
-                      formController.webImage = Uint8List(8);
-                    });
-                  },
-                  onAdressTypeChange: (AdressType? value) {
-                    setState(() {
-                      formController.addressForm.selectedType = value!;
-                    });
-                  },
-                  onCommuneChange: (String? value) {
-                    setState(() {
-                      formController.addressForm.selectedMunicipality = value!;
-                    });
-                  },
-                  //    textColor: AppColors.textColor,
-                  onHoursChanged: (List<OpenHoursModel> hours) {
-                    setState(() {
-                      formController.weeklyHours = hours;
-                    });
-                  },
-                  onStatusChanged: (bool value) {
-                    setState(() {
-                      formController.isActive = value;
-                    });
-                  },
-                ),
-
-                const SizedBox(height: WidgetConstants.sepWidget),
-                _buildServiceCard(
-                  context,
-                  formController.staff ?? [],
-                  formController.services ?? [],
-                ),
-                const SizedBox(height: WidgetConstants.sepWidget),
-                ValidateAndCancelButton(
-                  onValidate: (WidgetInfo item) async {
-                    await _onSubmit();
-                  },
-                  onCancel: (WidgetInfo item) async {
-                    if (context.canPop()) {
-                      context.pop();
-                    } else {
-                      context.go(
-                        widget.isEditing
-                            ? RouteConstants.PRESSING_ALL_ROUTE
-                            : RouteConstants.PRESSING_ROUTE,
-                      );
-                    }
-                  },
-                ),
-              ],
-            ),
-          ),
-          //    ),
-        ),
-      ),
-    );
-  }
-
   Widget _buildServiceCard(
     BuildContext context,
     List<UserModel> users,
@@ -405,285 +382,202 @@ class PressingFormPageState extends State<PressingFormPage> {
       runSpacing: 3,
       children: [
         ServiceCard(
-          title: AppLocalizations.of(context)!.module_owner_name,
-          icon: Icons.admin_panel_settings,
-          count: owners.length,
-          color: Colors.blue,
-          onPress: () => MyAppFunctions.showMoveguiDialog(
-            context,
-            UserDisplayWidget(
-              users: owners,
-              title: AppLocalizations.of(context)!.owner_add_dashboard_title,
-              subTitle: AppLocalizations.of(
+          service: ConfigViewModel(
+            title: AppLocalizations.of(context)!.module_owner_name,
+            value:
+                '${owners.length} ${AppLocalizations.of(context)!.module_owner_name} (s)',
+            isActive: owners.isEmpty ? false : true,
+            onTap: () {
+              MyAppFunctions.showMoveguiDialog(
                 context,
-              )!.owner_add_dashboard_sub_title,
-              onRegister: (List<UserModel>? newOwners) {
-                setState(() {
-                  users.addAll(newOwners ?? []);
-                });
-                context.pop();
-              },
-              onDelete: (int index) {
-                setState(() {
-                  users.removeAt(index);
-                });
-              },
-              onChangeStatus: (int index) {
-                setState(() {
-                  users[index].isActive = !(users[index].isActive ?? true);
-                });
-              },
-            ),
-            Theme.of(context).colorScheme.surface,
-            [],
+                UserDisplayWidget(
+                  users: owners,
+                  title: AppLocalizations.of(
+                    context,
+                  )!.owner_add_dashboard_title,
+                  subTitle: AppLocalizations.of(
+                    context,
+                  )!.owner_add_dashboard_sub_title,
+                  onRegister: (List<UserModel>? newOwners) {
+                    setState(() {
+                      users.addAll(newOwners ?? []);
+                    });
+                    context.pop();
+                  },
+                  onDelete: (int index) {
+                    setState(() {
+                      users.removeAt(index);
+                    });
+                  },
+                  onChangeStatus: (int index) {
+                    setState(() {
+                      users[index].isActive = !(users[index].isActive ?? true);
+                    });
+                  },
+                ),
+                Theme.of(context).colorScheme.surface,
+                [],
+              );
+            },
+            config: ConfigType.owner,
           ),
         ),
-        ServiceCard(
-          title: AppLocalizations.of(context)!.module_manager_name,
-          icon: Icons.supervisor_account,
-          count: managers.length,
-          color: Colors.purple,
-          onPress: () => MyAppFunctions.showMoveguiDialog(
-            context,
-            UserDisplayWidget(
-              users: managers,
-              title: AppLocalizations.of(context)!.manager_add_dashboard_title,
-              subTitle: AppLocalizations.of(
-                context,
-              )!.manager_add_dashboard_sub_title,
-              onRegister: (List<UserModel>? newManagers) {
-                setState(() {
-                  users.addAll(newManagers ?? []);
-                });
-              },
-              onDelete: (int index) {
-                setState(() {
-                  users.removeAt(index);
-                });
-              },
-              onChangeStatus: (int index) {
-                setState(() {
-                  users[index].isActive = !(users[index].isActive ?? true);
-                });
-              },
-            ),
-            Theme.of(context).colorScheme.surface,
-            [],
-          ),
-        ),
-        ServiceCard(
-          title: AppLocalizations.of(context)!.module_employe_name,
-          icon: Icons.badge,
-          count: employees.length,
-          color: Colors.green,
-          onPress: () => MyAppFunctions.showMoveguiDialog(
-            context,
-            UserDisplayWidget(
-              users: employees,
-              title: AppLocalizations.of(context)!.employe_add_dashboard_title,
-              subTitle: AppLocalizations.of(
-                context,
-              )!.employe_add_dashboard_sub_title,
-              onRegister: (List<UserModel>? newEmployees) {
-                setState(() {
-                  users.addAll(newEmployees ?? []);
-                });
-              },
-              onDelete: (int index) {
-                setState(() {
-                  users.removeAt(index);
-                });
-              },
-              onChangeStatus: (int index) {
-                setState(() {
-                  users[index].isActive = !(users[index].isActive ?? true);
-                });
-              },
-            ),
-            Theme.of(context).colorScheme.surface,
-            [],
-          ),
-        ),
-        ServiceCard(
-          title: AppLocalizations.of(context)!.module_services_name,
-          icon: Icons.room_service,
-          count: servicesModels.length,
-          color: Colors.orange,
-          onPress: () => MyAppFunctions.showMoveguiDialog(
-            context,
-            PressingServiceDisplayWidget(
-              services: servicesModels,
-              title: AppLocalizations.of(
-                context,
-              )!.pressing_services_dashboard_title,
-              subTitle: AppLocalizations.of(
-                context,
-              )!.pressing_services_dashboard_sub_title,
-              onRegister: (List<LaundryCatalogItemModel>? newServices) {
-                setState(() {
-                  for (final newService in newServices ?? []) {
-                    final index = servicesModels.indexWhere(
-                      (service) => service.id == newService.id,
-                    );
 
-                    if (index == -1) {
-                      servicesModels.add(newService);
-                    } else {
-                      servicesModels[index] = newService;
-                    }
-                  }
-                });
-              },
-              onDelete: (int index) {
-                setState(() {
-                  servicesModels.removeAt(index);
-                });
-              },
-              onChangeStatus: (int index) {
-                setState(() {
-                  servicesModels[index].isActive =
-                      !(servicesModels[index].isActive ?? true);
-                });
-              },
-            ),
-            Theme.of(context).colorScheme.surface,
-            [],
-          ),
-        ),
         ServiceCard(
-          title: AppLocalizations.of(context)!.open_hours_title,
-          icon: Icons.access_time,
-          color: const Color.fromARGB(255, 12, 206, 19),
-          onPress: () => MyAppFunctions.showMoveguiDialog(
-            context,
-            StoreOpenHoursDisplayWidget(
-              openingHours: formController.weeklyHours,
-              openingHoursChanged: (List<OpenHoursModel> newHoures) {},
-              title: AppLocalizations.of(context)!.open_hours_title,
-              subTitle: AppLocalizations.of(context)!.open_hours_sub_title,
-              onRegister: (List<OpenHoursModel>? newOpeningHours) {
-                if (newOpeningHours != null && newOpeningHours.isNotEmpty) {
+          service: ConfigViewModel(
+            title: AppLocalizations.of(context)!.module_manager_name,
+            value:
+                '${managers.length} ${AppLocalizations.of(context)!.module_manager_name} (s)',
+            isActive: managers.isEmpty ? false : true,
+            onTap: () => MyAppFunctions.showMoveguiDialog(
+              context,
+              UserDisplayWidget(
+                users: managers,
+                title: AppLocalizations.of(
+                  context,
+                )!.manager_add_dashboard_title,
+                subTitle: AppLocalizations.of(
+                  context,
+                )!.manager_add_dashboard_sub_title,
+                onRegister: (List<UserModel>? newManagers) {
                   setState(() {
-                    formController.weeklyHours = newOpeningHours;
+                    users.addAll(newManagers ?? []);
                   });
-                }
-              },
+                },
+                onDelete: (int index) {
+                  setState(() {
+                    users.removeAt(index);
+                  });
+                },
+                onChangeStatus: (int index) {
+                  setState(() {
+                    users[index].isActive = !(users[index].isActive ?? true);
+                  });
+                },
+              ),
+              Theme.of(context).colorScheme.surface,
+              [],
             ),
-
-            Theme.of(context).colorScheme.surface,
-            [],
+            config: ConfigType.manager,
           ),
-          subtitleText: '$openTxt  $openDays / 7 $daysTxt',
         ),
+
         ServiceCard(
-          title: AppLocalizations.of(context)!.module_add_name,
-          icon: Icons.add_business,
-          color: Colors.cyan,
-          onPress: () {},
-          subtitleText: ' ',
-        ),
-      ],
-    );
-  }
-
-  Widget itemsWidget(DashboardModelData stats, DashboardService service) {
-    return ResponsiveGrid(
-      isVertical: true,
-      children: [
-        /*
-        SizedBox(
-          height: 160,
-          child: KpiCard(
-            item: ModuleItemViewModel(
-              title: '',
-              enabled: true,
-              routeName: '',
-              model: ModuleItem(
-                name: 'commande',
-                description: '${stats.pendingOrders} en attente',
-                id: Uuid().v4(),
-                createdAt: DateTime.now(),
-                isActive: true,
-                type: ModuleType.kpi,
+          service: ConfigViewModel(
+            title: AppLocalizations.of(context)!.module_employe_name,
+            value:
+                '${employees.length} ${AppLocalizations.of(context)!.module_employe_name} (s)',
+            isActive: employees.isEmpty ? false : true,
+            onTap: () => MyAppFunctions.showMoveguiDialog(
+              context,
+              UserDisplayWidget(
+                users: employees,
+                title: AppLocalizations.of(
+                  context,
+                )!.employe_add_dashboard_title,
+                subTitle: AppLocalizations.of(
+                  context,
+                )!.employe_add_dashboard_sub_title,
+                onRegister: (List<UserModel>? newEmployees) {
+                  setState(() {
+                    users.addAll(newEmployees ?? []);
+                  });
+                },
+                onDelete: (int index) {
+                  setState(() {
+                    users.removeAt(index);
+                  });
+                },
+                onChangeStatus: (int index) {
+                  setState(() {
+                    users[index].isActive = !(users[index].isActive ?? true);
+                  });
+                },
               ),
-              icon: Icons.receipt_long_rounded,
-              color: Color(0xFFA3171F),
-              value: '${stats.totalOrders}',
+              Theme.of(context).colorScheme.surface,
+              [],
             ),
-
-            //      color: AppColors.moveGuiRed,
+            config: ConfigType.employe,
           ),
         ),
-        SizedBox(
-          height: 160,
-          child: KpiCard(
-            item: ModuleItemViewModel(
-              title: '',
-              enabled: true,
-              routeName: '',
-              model: ModuleItem(
-                name: 'Clients',
-                description: 'Utilisateurs clients',
-                id: Uuid().v4(),
-                createdAt: DateTime.now(),
-                isActive: true,
-                type: ModuleType.laundry,
-              ),
-              icon: Icons.people_alt_rounded,
-              color: Colors.lightBlue,
-              value: '${stats.totalCustomers}',
-            ),
 
-            //  color: const Color(0xFF6A1B9A),
+        ServiceCard(
+          service: ConfigViewModel(
+            title: AppLocalizations.of(context)!.module_services_name,
+            value:
+                '${servicesModels.length} ${AppLocalizations.of(context)!.module_services_name} (s)',
+            isActive: servicesModels.isEmpty ? false : true,
+            onTap: () => MyAppFunctions.showMoveguiDialog(
+              context,
+              PressingServiceDisplayWidget(
+                services: servicesModels,
+                title: AppLocalizations.of(
+                  context,
+                )!.pressing_services_dashboard_title,
+                subTitle: AppLocalizations.of(
+                  context,
+                )!.pressing_services_dashboard_sub_title,
+                onRegister: (List<LaundryCatalogItemModel>? newServices) {
+                  setState(() {
+                    for (final newService in newServices ?? []) {
+                      final index = servicesModels.indexWhere(
+                        (service) => service.id == newService.id,
+                      );
+
+                      if (index == -1) {
+                        servicesModels.add(newService);
+                      } else {
+                        servicesModels[index] = newService;
+                      }
+                    }
+                  });
+                },
+                onDelete: (int index) {
+                  setState(() {
+                    servicesModels.removeAt(index);
+                  });
+                },
+                onChangeStatus: (int index) {
+                  setState(() {
+                    servicesModels[index].isActive =
+                        !(servicesModels[index].isActive ?? true);
+                  });
+                },
+              ),
+              Theme.of(context).colorScheme.surface,
+              [],
+            ),
+            config: ConfigType.laundry_service,
           ),
         ),
-        SizedBox(
-          height: 160,
-          child: KpiCard(
-            item: ModuleItemViewModel(
-              title: '',
-              enabled: true,
-              routeName: '',
-              model: ModuleItem(
-                name: 'Livreurs',
-                description: '${stats.onlineDrivers} connectés',
-                id: Uuid().v4(),
-                createdAt: DateTime.now(),
-                isActive: true,
-                type: ModuleType.laundry,
-              ),
-              icon: Icons.delivery_dining_rounded,
-              color: Color(0xFF0D9488),
-              value: '${stats.totalDrivers}',
-            ),
 
-            //   color: AppColors.infoBlue,
+        ServiceCard(
+          service: ConfigViewModel(
+            title: AppLocalizations.of(context)!.open_hours_title,
+            value: '$openTxt  $openDays / 7 $daysTxt',
+            isActive: openDays > DateTime.now().weekday,
+            onTap: () => MyAppFunctions.showMoveguiDialog(
+              context,
+              StoreOpenHoursDisplayWidget(
+                openingHours: formController.weeklyHours,
+                openingHoursChanged: (List<OpenHoursModel> newHoures) {},
+                title: AppLocalizations.of(context)!.open_hours_title,
+                subTitle: AppLocalizations.of(context)!.open_hours_sub_title,
+                onRegister: (List<OpenHoursModel>? newOpeningHours) {
+                  if (newOpeningHours != null && newOpeningHours.isNotEmpty) {
+                    setState(() {
+                      formController.weeklyHours = newOpeningHours;
+                    });
+                  }
+                },
+              ),
+
+              Theme.of(context).colorScheme.surface,
+              [],
+            ),
+            config: ConfigType.open_hours,
           ),
         ),
-        SizedBox(
-          height: 160,
-          child: KpiCard(
-            item: ModuleItemViewModel(
-              title: '',
-              enabled: true,
-              routeName: '',
-              model: ModuleItem(
-                name: 'Revenus',
-                description: 'Total commandes payées',
-                id: Uuid().v4(),
-                createdAt: DateTime.now(),
-                isActive: true,
-                type: ModuleType.laundry,
-              ),
-              icon: Icons.monetization_on_rounded,
-              color: Color(0xFFF28C18),
-              value: service.formatGnf(stats.totalRevenue),
-            ),
-
-            //  color: AppColors.successGreen,
-          ),
-        ),
-        */
       ],
     );
   }

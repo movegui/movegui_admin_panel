@@ -41,7 +41,7 @@ class SeedService {
     description: faker.company.random.fromPattern(['description']),
     address: await getgeneratedAdress(),
     email: faker.internet.email(),
-    imageUrl: faker.image.toString(),
+    imageUrl: '',
     phone: faker.phoneNumber.de(),
     weeklyHours: [
       OpenHoursModel(

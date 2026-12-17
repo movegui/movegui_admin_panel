@@ -1,21 +1,28 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:movegui_admin_panel/consts/app_colors.dart';
+import 'package:movegui_admin_panel/viewmodels/config_view_model.dart';
+import 'package:movegui_core/extension/config_type_ui_extension.dart';
 
 class ServiceCard extends StatelessWidget {
+  final ConfigViewModel service;
+  /*
   final String title;
   final String? subtitleText;
   final IconData icon;
   final int? count;
   final Color color;
   final VoidCallback onPress;
+  */
   const ServiceCard({
     super.key,
+    required this.service,
+    /*
     required this.title,
     required this.icon,
     this.count,
     required this.color,
     this.subtitleText,
     required this.onPress,
+    */
   });
 
   @override
@@ -23,60 +30,46 @@ class ServiceCard extends StatelessWidget {
     return SizedBox(
       width: 220,
       child: Card(
+        color: service.config.color.withValues(alpha: 0.10),
         child: ListTile(
           leading: CircleAvatar(
-            backgroundColor: color.withValues(alpha: .15),
-            child: Icon(icon, color: color),
+            backgroundColor: service.config.color.withValues(alpha: 0.10),
+            child: Icon(service.config.icon, color: service.config.color),
           ),
           title: Text(
-            title,
+            service.viewModel.title,
             style: Theme.of(
               context,
-            ).textTheme.bodyMedium?.copyWith(color: color),
+            ).textTheme.bodyMedium?.copyWith(color: service.config.color),
+            maxLines: 1,
+             overflow: TextOverflow.ellipsis,
+            
           ),
-          subtitle: subtitleText != null
+          /*
+          subtitle: service.viewModel.subtitle != null && (service.viewModel.subtitle?.isNotEmpty ?? false)
               ? Text(
-                  "$subtitleText",
+                  service.viewModel.subtitle ?? '',
                   style: Theme.of(
                     context,
-                  ).textTheme.bodySmall?.copyWith(color: color),
+                  ).textTheme.bodySmall?.copyWith(color: service.config.color),
+                  maxLines: 1,
+                   overflow: TextOverflow.ellipsis,
                 )
-              : Text(
-                  "$count $title",
+              : 
+              */
+              subtitle: Text(
+                  service.viewModel.value ?? '',
                   style: Theme.of(
                     context,
-                  ).textTheme.bodySmall?.copyWith(color: color),
+                  ).textTheme.bodySmall?.copyWith(color: service.config.color),
+                  maxLines: 1,
+                   overflow: TextOverflow.ellipsis,
                 ),
-          onTap: onPress,
-          hoverColor: AppColors.selectionColor,
+
+          onTap: service.viewModel.onTap,
+          hoverColor: service.config.color.withValues(alpha: 0.30),
         ),
       ),
     );
   }
-  /*
-  Widget _addServiceCard() {
-    return SizedBox(
-      width: 220,
-      child: Card(
-        child: InkWell(
-          onTap: () {},
-          borderRadius: BorderRadius.circular(12),
-          child: const SizedBox(
-            height: 80,
-            child: Center(
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Icon(Icons.add_circle_outline),
-                  SizedBox(width: 8),
-                  Text("Ajouter un service"),
-                ],
-              ),
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-  */
 }

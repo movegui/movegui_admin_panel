@@ -218,7 +218,7 @@
     "@pressing_dashboard_title": {},
     "pressing_dashboard_sub_title": "Administration globale des pressings MoveGui",
     "@pressing_dashboard_sub_title": {},
-    "pressing_add_dashboard_title": "Informations Pressing",
+    "pressing_add_dashboard_title": "Ajouter un pressing",
     "@pressing_add_dashboard_title": {},
     "pressing_add_dashboard_sub_title": "Ajouter les détails de l'entreprise, les coordonnées et les services.",
     "@pressing_add_dashboard_sub_title": {},
@@ -456,6 +456,8 @@
     "@btn_delete": {},
     "btn_delete_adress": "Supprimer l'adresse",
     "@btn_delete_adress": {},
+    "btn_delete_image": "Supprimer l'image",
+    "@btn_delete_image": {},
     "btn_delete_contact": "Supprimer le contact",
     "@btn_delete_contact": {},
     "btn_update": "Modifier",
@@ -1140,5 +1142,11 @@
     "amount": "Montant",
     "@amount": {},
     "see_all": "Voir Tout →",
-    "@see_all": {}
+    "@see_all": {},
+    "image_size_text": "'JPG ou PNG, jusqu’à 5 Mo'",
+    "@image_size_text": {},
+    "select_text": "Cliquez pour sélectionner",
+    "@select_text": {},
+    "adress_type_title": "Type d'Adresse",
+    "@adress_type_title": {}
 }

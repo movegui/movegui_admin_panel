@@ -1,7 +1,8 @@
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:firebase_core/firebase_core.dart';
 
 import 'package:flutter_localizations/flutter_localizations.dart'
-    hide GlobalMaterialLocalizations;
+    hide GlobalMaterialLocalizations, GlobalCupertinoLocalizations;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:material_ui/material_ui.dart';
@@ -85,6 +86,31 @@ class _MoveguiAdminAppState extends ConsumerState<MoveguiAdminApp> {
     final themeState = ref.watch(themeProvider);
 
     return MaterialApp.router(
+  debugShowCheckedModeBanner: false,
+  localizationsDelegates: const [
+    AppLocalizations.delegate,
+    GlobalMaterialLocalizations.delegate,
+    GlobalWidgetsLocalizations.delegate,
+    GlobalCupertinoLocalizations.delegate,
+  ],
+  locale: const Locale('fr'),
+  supportedLocales: const [
+    Locale('en'),
+    Locale('fr'),
+  ],
+  title: 'Movegui Panel',
+  theme: Styles.themeData(
+    themeState,
+    isDarkTheme: themeState.isDarkTheme,
+    context: context,
+  ),
+  themeMode: ThemeMode.system,
+  routerConfig: router,
+);
+
+
+/*
+    return MaterialApp.router(
       debugShowCheckedModeBanner: false,
       localizationsDelegates: const [
         AppLocalizations.delegate,
@@ -108,6 +134,7 @@ class _MoveguiAdminAppState extends ConsumerState<MoveguiAdminApp> {
       themeMode: ThemeMode.system,
       routerConfig: router,
     );
+    */
   }
 
   /*

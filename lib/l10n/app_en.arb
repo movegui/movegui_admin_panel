@@ -218,7 +218,7 @@
     "@pressing_dashboard_title": {},
     "pressing_dashboard_sub_title": "Global administration of MoveGui dry cleaners",
     "@pressing_dashboard_sub_title": {},
-    "pressing_add_dashboard_title": "Dry Cleaner Information",
+    "pressing_add_dashboard_title": "Add a Dry Cleaner",
     "@pressing_add_dashboard_title": {},
     "pressing_add_dashboard_sub_title": "Add the business details, contacts and services.",
     "@pressing_add_dashboard_sub_title": {},
@@ -464,6 +464,8 @@
     "@btn_update": {},
     "btn_delete_adress": "Delete the adress",
     "@btn_delete_adress": {},
+        "btn_delete_image": "Delete image",
+    "@btn_delete_image": {},
     "btn_delete_contact": "Delete the contact",
     "@btn_delete_contact": {},
     "btn_back": "back",
@@ -1141,5 +1143,12 @@
     "amount": "Amont",
     "@amount": {},
     "see_all": "See All →",
-    "@see_all": {}
+    "@see_all": {},
+       "image_size_text": "'JPG ou PNG, until 5 Mo'",
+    "@image_size_text": {},
+        "select_text": "Clic here to Select",
+    "@select_text": {},
+        "adress_type_title": "Adress Type",
+    "@adress_type_title": {}
+
 }

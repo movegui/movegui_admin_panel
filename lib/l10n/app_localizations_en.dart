@@ -351,7 +351,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Global administration of MoveGui dry cleaners';
 
   @override
-  String get pressing_add_dashboard_title => 'Dry Cleaner Information';
+  String get pressing_add_dashboard_title => 'Add a Dry Cleaner';
 
   @override
   String get pressing_add_dashboard_sub_title =>
@@ -652,6 +652,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get btn_delete_adress => 'Delete the adress';
+
+  @override
+  String get btn_delete_image => 'Delete image';
 
   @override
   String get btn_delete_contact => 'Delete the contact';
@@ -1687,4 +1690,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get see_all => 'See All →';
+
+  @override
+  String get image_size_text => '\'JPG ou PNG, until 5 Mo\'';
+
+  @override
+  String get select_text => 'Clic here to Select';
+
+  @override
+  String get adress_type_title => 'Adress Type';
 }

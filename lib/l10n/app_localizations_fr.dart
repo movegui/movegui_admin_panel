@@ -355,7 +355,7 @@ class AppLocalizationsFr extends AppLocalizations {
       'Administration globale des pressings MoveGui';
 
   @override
-  String get pressing_add_dashboard_title => 'Informations Pressing';
+  String get pressing_add_dashboard_title => 'Ajouter un pressing';
 
   @override
   String get pressing_add_dashboard_sub_title =>
@@ -657,6 +657,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get btn_delete_adress => 'Supprimer l\'adresse';
+
+  @override
+  String get btn_delete_image => 'Supprimer l\'image';
 
   @override
   String get btn_delete_contact => 'Supprimer le contact';
@@ -1699,4 +1702,13 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get see_all => 'Voir Tout →';
+
+  @override
+  String get image_size_text => '\'JPG ou PNG, jusqu’à 5 Mo\'';
+
+  @override
+  String get select_text => 'Cliquez pour sélectionner';
+
+  @override
+  String get adress_type_title => 'Type d\'Adresse';
 }

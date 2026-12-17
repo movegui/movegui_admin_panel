@@ -133,32 +133,6 @@ class StoreWidget extends StatelessWidget {
         ),
       ],
     );
-
-    /*
-    return Flex(
-      direction: isDesktop ? Axis.horizontal : Axis.vertical,
-      children: [
-        if (isDesktop)
-          Expanded(
-            child: SectionHeaderWidget(
-              icon: Icons.info,
-              title: AppLocalizations.of(context)!.store_information_title,
-              subtitle: AppLocalizations.of(
-                context,
-              )!.store_information_subtitle,
-              iconColor: Colors.blueAccent,
-            ),
-          )
-        else
-          SectionHeaderWidget(
-            icon: Icons.storefront_outlined,
-            title: AppLocalizations.of(context)!.store_information_title,
-            subtitle: AppLocalizations.of(context)!.store_information_subtitle,
-          ),
-        StatusSwitchWidget(value: formController.isActive ?? false, onChanged: onStatusChanged),
-      ],
-    );
-    */
   }
 
   Widget _buildInformationSection(BuildContext context, bool isDesktop) {
@@ -273,7 +247,7 @@ class StoreWidget extends StatelessWidget {
           labelText: storeConstants.getDescripLabelText(context),
           hintText: storeConstants.getDescripHinterText(context),
           textInputType: TextInputType.multiline,
-          maxLines: 6,
+          maxLines: 4,
           nextFocusNode: formController.addressForm.addressFocusNode,
           validator: MyValidators.textValidator,
           prefixIcon: Icon(Icons.message),

@@ -731,7 +731,7 @@ abstract class AppLocalizations {
   /// No description provided for @pressing_add_dashboard_title.
   ///
   /// In en, this message translates to:
-  /// **'Dry Cleaner Information'**
+  /// **'Add a Dry Cleaner'**
   String get pressing_add_dashboard_title;
 
   /// No description provided for @pressing_add_dashboard_sub_title.
@@ -1261,6 +1261,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Delete the adress'**
   String get btn_delete_adress;
+
+  /// No description provided for @btn_delete_image.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete image'**
+  String get btn_delete_image;
 
   /// No description provided for @btn_delete_contact.
   ///
@@ -3253,6 +3259,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'See All →'**
   String get see_all;
+
+  /// No description provided for @image_size_text.
+  ///
+  /// In en, this message translates to:
+  /// **'\'JPG ou PNG, until 5 Mo\''**
+  String get image_size_text;
+
+  /// No description provided for @select_text.
+  ///
+  /// In en, this message translates to:
+  /// **'Clic here to Select'**
+  String get select_text;
+
+  /// No description provided for @adress_type_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Adress Type'**
+  String get adress_type_title;
 }
 
 class _AppLocalizationsDelegate

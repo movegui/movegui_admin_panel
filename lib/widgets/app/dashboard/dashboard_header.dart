@@ -85,7 +85,6 @@ class DashboardHeader extends StatelessWidget {
           label: buttonText ?? AppLocalizations.of(context)!.btn_create,
           icon: Icons.add,
           onPressed: onPressed,
-          width: 130,
         ),
       ],
     );
