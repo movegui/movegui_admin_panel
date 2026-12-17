@@ -4,26 +4,7 @@ import 'package:movegui_core/extension/config_type_ui_extension.dart';
 
 class ServiceCard extends StatelessWidget {
   final ConfigViewModel service;
-  /*
-  final String title;
-  final String? subtitleText;
-  final IconData icon;
-  final int? count;
-  final Color color;
-  final VoidCallback onPress;
-  */
-  const ServiceCard({
-    super.key,
-    required this.service,
-    /*
-    required this.title,
-    required this.icon,
-    this.count,
-    required this.color,
-    this.subtitleText,
-    required this.onPress,
-    */
-  });
+  const ServiceCard({super.key, required this.service});
 
   @override
   Widget build(BuildContext context) {
@@ -42,29 +23,16 @@ class ServiceCard extends StatelessWidget {
               context,
             ).textTheme.bodyMedium?.copyWith(color: service.config.color),
             maxLines: 1,
-             overflow: TextOverflow.ellipsis,
-            
+            overflow: TextOverflow.ellipsis,
           ),
-          /*
-          subtitle: service.viewModel.subtitle != null && (service.viewModel.subtitle?.isNotEmpty ?? false)
-              ? Text(
-                  service.viewModel.subtitle ?? '',
-                  style: Theme.of(
-                    context,
-                  ).textTheme.bodySmall?.copyWith(color: service.config.color),
-                  maxLines: 1,
-                   overflow: TextOverflow.ellipsis,
-                )
-              : 
-              */
-              subtitle: Text(
-                  service.viewModel.value ?? '',
-                  style: Theme.of(
-                    context,
-                  ).textTheme.bodySmall?.copyWith(color: service.config.color),
-                  maxLines: 1,
-                   overflow: TextOverflow.ellipsis,
-                ),
+          subtitle: Text(
+            service.viewModel.subtitle ?? '',
+            style: Theme.of(
+              context,
+            ).textTheme.bodySmall?.copyWith(color: service.config.color),
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+          ),
 
           onTap: service.viewModel.onTap,
           hoverColor: service.config.color.withValues(alpha: 0.30),

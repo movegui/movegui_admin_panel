@@ -11,7 +11,7 @@ class ConfigViewModel {
 
   factory ConfigViewModel({
     required String title,
-    required String value,
+    required String subtitle,
     required bool isActive,
     required VoidCallback onTap,
     required ConfigType config,
@@ -19,10 +19,11 @@ class ConfigViewModel {
     viewModel: ModuleItemViewModel(
       title: title,
       routeName: '',
-      value: value,
+      value: '',
       moduleType: ModuleType.service,
       isActive: isActive,
       onTap: onTap,
+      subtitle: subtitle
     ),
     config: config,
   );

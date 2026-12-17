@@ -384,7 +384,7 @@ class PressingFormPageState extends State<PressingFormPage> {
         ServiceCard(
           service: ConfigViewModel(
             title: AppLocalizations.of(context)!.module_owner_name,
-            value:
+            subtitle:
                 '${owners.length} ${AppLocalizations.of(context)!.module_owner_name} (s)',
             isActive: owners.isEmpty ? false : true,
             onTap: () {
@@ -426,7 +426,7 @@ class PressingFormPageState extends State<PressingFormPage> {
         ServiceCard(
           service: ConfigViewModel(
             title: AppLocalizations.of(context)!.module_manager_name,
-            value:
+            subtitle:
                 '${managers.length} ${AppLocalizations.of(context)!.module_manager_name} (s)',
             isActive: managers.isEmpty ? false : true,
             onTap: () => MyAppFunctions.showMoveguiDialog(
@@ -465,7 +465,7 @@ class PressingFormPageState extends State<PressingFormPage> {
         ServiceCard(
           service: ConfigViewModel(
             title: AppLocalizations.of(context)!.module_employe_name,
-            value:
+            subtitle:
                 '${employees.length} ${AppLocalizations.of(context)!.module_employe_name} (s)',
             isActive: employees.isEmpty ? false : true,
             onTap: () => MyAppFunctions.showMoveguiDialog(
@@ -504,7 +504,7 @@ class PressingFormPageState extends State<PressingFormPage> {
         ServiceCard(
           service: ConfigViewModel(
             title: AppLocalizations.of(context)!.module_services_name,
-            value:
+            subtitle:
                 '${servicesModels.length} ${AppLocalizations.of(context)!.module_services_name} (s)',
             isActive: servicesModels.isEmpty ? false : true,
             onTap: () => MyAppFunctions.showMoveguiDialog(
@@ -554,7 +554,7 @@ class PressingFormPageState extends State<PressingFormPage> {
         ServiceCard(
           service: ConfigViewModel(
             title: AppLocalizations.of(context)!.open_hours_title,
-            value: '$openTxt  $openDays / 7 $daysTxt',
+            subtitle: '$openTxt  $openDays / 7 $daysTxt',
             isActive: openDays > DateTime.now().weekday,
             onTap: () => MyAppFunctions.showMoveguiDialog(
               context,
