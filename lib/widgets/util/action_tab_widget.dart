@@ -1,17 +1,17 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:movegui_admin_panel/consts/widget_constants.dart';
 import 'package:movegui_admin_panel/l10n/app_localizations.dart';
-import 'package:movegui_core/models/model.dart';
+import 'package:movegui_admin_panel/viewmodels/module_item_view_model.dart';
 
-class ActionTabWidget<M extends Model> extends StatelessWidget {
+class ActionTabWidget<M extends ModuleItemViewModel> extends StatelessWidget {
   const ActionTabWidget({
     super.key,
-    required this.model,
+    required this.viewModel,
     required this.onEdit,
     required this.onDelete,
     required this.onChangeStatus,
   });
-  final M model;
+  final M viewModel;
   final ValueChanged<M> onEdit;
   final ValueChanged<M> onDelete;
   final ValueChanged<M> onChangeStatus;
@@ -25,7 +25,7 @@ class ActionTabWidget<M extends Model> extends StatelessWidget {
         IconButton(
           tooltip: AppLocalizations.of(context)!.tooltip_btn_update,
           onPressed: () {
-            onEdit.call(model);
+            onEdit.call(viewModel);
           },
           icon: const Icon(Icons.edit_outlined, size: 19),
         ),
@@ -34,23 +34,19 @@ class ActionTabWidget<M extends Model> extends StatelessWidget {
 
         PopupMenuButton<ServiceAction>(
           tooltip: AppLocalizations.of(context)!.tooltip_more_actions,
-          icon: Icon(
-            Icons.more_vert,
-            size: 20,
-            color: Theme.of(context).colorScheme.onPrimary,
-          ),
+          icon: Icon(Icons.more_vert, size: 20),
           onSelected: (action) {
             switch (action) {
               case ServiceAction.edit:
-                onEdit.call(model);
+                onEdit.call(viewModel);
                 break;
 
               case ServiceAction.toggleStatus:
-                onChangeStatus.call(model);
+                onChangeStatus.call(viewModel);
                 break;
 
               case ServiceAction.delete:
-                onDelete.call(model);
+                onDelete.call(viewModel);
                 break;
             }
           },
@@ -71,14 +67,14 @@ class ActionTabWidget<M extends Model> extends StatelessWidget {
               child: Row(
                 children: [
                   Icon(
-                    (model.isActive ?? false)
+                    (viewModel.model.isActive ?? false)
                         ? Icons.visibility_off_outlined
                         : Icons.visibility_outlined,
                     size: 19,
                   ),
                   const SizedBox(width: 12),
                   Text(
-                    (model.isActive ?? false)
+                    (viewModel.model.isActive ?? false)
                         ? AppLocalizations.of(context)!.deactif
                         : AppLocalizations.of(context)!.actif,
                   ),

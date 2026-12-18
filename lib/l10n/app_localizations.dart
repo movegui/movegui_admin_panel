@@ -1,9 +1,10 @@
 import 'dart:async';
 
+import 'package:cupertino_ui/cupertino_ui.dart' ;
 import 'package:flutter/foundation.dart';
-import 'package:flutter/widgets.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:flutter_localizations/flutter_localizations.dart' hide GlobalCupertinoLocalizations, GlobalMaterialLocalizations;
 import 'package:intl/intl.dart' as intl;
+import 'package:material_ui/material_ui.dart';
 
 import 'app_localizations_en.dart';
 import 'app_localizations_fr.dart';
@@ -679,6 +680,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Search for a service'**
   String get pressing_service_search_hinterText;
+
+  /// No description provided for @pressing_search_hinterText.
+  ///
+  /// In en, this message translates to:
+  /// **'Search for a Dry Laundry'**
+  String get pressing_search_hinterText;
 
   /// No description provided for @pressing_service_estimated_duration_labelText.
   ///
@@ -2438,6 +2445,12 @@ abstract class AppLocalizations {
   /// **'Municipality'**
   String get label_municipality;
 
+  /// No description provided for @label_locality.
+  ///
+  /// In en, this message translates to:
+  /// **'Locality'**
+  String get label_locality;
+
   /// No description provided for @label_birthdate.
   ///
   /// In en, this message translates to:
@@ -3277,6 +3290,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Adress Type'**
   String get adress_type_title;
+
+  /// No description provided for @all_f.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get all_f;
+
+  /// No description provided for @all_m.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get all_m;
+
+  /// No description provided for @system.
+  ///
+  /// In en, this message translates to:
+  /// **'System'**
+  String get system;
 }
 
 class _AppLocalizationsDelegate

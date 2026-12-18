@@ -5,7 +5,6 @@ import 'package:movegui_admin_panel/responsive.dart';
 import 'package:movegui_admin_panel/viewmodels/module_configuration_item_view_model.dart';
 import 'package:movegui_admin_panel/widgets/app/module_configuration_card.dart';
 import 'package:movegui_admin_panel/widgets/section_header_widget.dart';
-import 'package:movegui_admin_panel/widgets/util/action_tab_widget.dart';
 import 'package:movegui_core/models/model.dart';
 
 class ModuleConfigurationWidget<M extends Model> extends StatelessWidget {
@@ -62,7 +61,9 @@ class ModuleConfigurationWidget<M extends Model> extends StatelessWidget {
                       module: module,
                       actions:
                           withAction == true && module.item.model?.id != '0999'
-                          ? ActionTabWidget<M>(
+                          ? Text('To Korrigieren')
+                          /*
+                           ActionTabWidget<M>(
                               model: module.item.model as M,
 
                               onEdit: (value) {
@@ -72,6 +73,7 @@ class ModuleConfigurationWidget<M extends Model> extends StatelessWidget {
                               onChangeStatus: (value) =>
                                   onChangeStatus?.call(module),
                             )
+                            */
                           : null,
                       options: module.item.model?.id != '0999'
                           ? module.options ?? []

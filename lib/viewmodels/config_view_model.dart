@@ -23,7 +23,7 @@ class ConfigViewModel {
       moduleType: ModuleType.service,
       isActive: isActive,
       onTap: onTap,
-      subtitle: subtitle
+      subtitle: subtitle,
     ),
     config: config,
   );

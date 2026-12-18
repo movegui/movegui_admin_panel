@@ -62,7 +62,8 @@ class _RecentActivitiesPanelState extends State<RecentActivitiesPanel> {
               }
               showErrorAlertBar(
                 context,
-               snapshot.error.toString() // AppLocalizations.of(context)!.error_loading_orders,
+                snapshot.error
+                    .toString(), // AppLocalizations.of(context)!.error_loading_orders,
               );
             });
           }
@@ -90,12 +91,12 @@ class _RecentActivitiesPanelState extends State<RecentActivitiesPanel> {
                 scrollDirection: Axis.horizontal,
                 child: FilterWidget(
                   filters: [
-                    'Toutes',
-                    'Etablissement',
-                    'Commandes',
-                    'Clients',
-                    'Paiements',
-                    'System',
+                    AppLocalizations.of(context)!.all_f,
+                    AppLocalizations.of(context)!.establishment,
+                    AppLocalizations.of(context)!.dashboard_menu_orders,
+                    AppLocalizations.of(context)!.dashboard_menu_customers,
+                    AppLocalizations.of(context)!.dashboard_menu_payments,
+                    AppLocalizations.of(context)!.system,
                   ],
                 ),
               ),

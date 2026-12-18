@@ -81,7 +81,9 @@ class ImagePickerWidget extends StatelessWidget {
                         top: 8,
                         right: 8,
                         child: IconButton.filledTonal(
-                          tooltip: AppLocalizations.of(context)!.btn_delete_image,
+                          tooltip: AppLocalizations.of(
+                            context,
+                          )!.btn_delete_image,
                           onPressed: onRemoveImage,
                           icon: const Icon(Icons.close_rounded),
                         ),
@@ -103,7 +105,7 @@ class ImagePickerWidget extends StatelessWidget {
                   ),
                 )
               : const SizedBox.shrink(),
-          
+
           Padding(
             padding: const EdgeInsets.all(2.0),
             child: Text(
@@ -114,7 +116,6 @@ class ImagePickerWidget extends StatelessWidget {
               ),
             ),
           ),
-          
         ],
       ),
     );
@@ -137,7 +138,7 @@ class ImagePickerWidget extends StatelessWidget {
         const SizedBox(height: 12),
 
         Text(
-         AppLocalizations.of(context)!.image_add_image_text,
+          AppLocalizations.of(context)!.image_add_image_text,
           style: theme.textTheme.titleSmall?.copyWith(
             fontWeight: FontWeight.w600,
             color: theme.colorScheme.primary,

@@ -325,6 +325,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get pressing_service_search_hinterText => 'Search for a service';
 
   @override
+  String get pressing_search_hinterText => 'Search for a Dry Laundry';
+
+  @override
   String get pressing_service_estimated_duration_labelText =>
       'Estimated Duration';
 
@@ -1258,6 +1261,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get label_municipality => 'Municipality';
 
   @override
+  String get label_locality => 'Locality';
+
+  @override
   String get label_birthdate => 'Birthdate';
 
   @override
@@ -1699,4 +1705,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get adress_type_title => 'Adress Type';
+
+  @override
+  String get all_f => 'All';
+
+  @override
+  String get all_m => 'All';
+
+  @override
+  String get system => 'System';
 }

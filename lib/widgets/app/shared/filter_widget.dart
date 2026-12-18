@@ -29,16 +29,13 @@ class _FilterWidgetState extends State<FilterWidget> {
 
   @override
   Widget build(BuildContext context) {
-    return SingleChildScrollView(
-      scrollDirection: Axis.horizontal,
-      child: Row(
-        children: widget.filters.map((label) {
-          return Padding(
-            padding: const EdgeInsets.only(right: 8),
-            child: _buildFilter(label),
-          );
-        }).toList(),
-      ),
+    return Row(
+      children: widget.filters.map((label) {
+        return Padding(
+          padding: const EdgeInsets.only(right: 8),
+          child: _buildFilter(label),
+        );
+      }).toList(),
     );
   }
 

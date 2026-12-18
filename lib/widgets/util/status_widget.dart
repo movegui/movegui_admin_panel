@@ -29,7 +29,7 @@ class StatusWidget extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(icon ?? Icons.work, color: color),
+          Icon(icon ?? Icons.circle, color: color),
           const SizedBox(width: 8),
           Text(
             isActive

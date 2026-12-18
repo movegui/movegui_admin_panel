@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:movegui_admin_panel/responsive.dart';
-import 'package:movegui_admin_panel/widgets/util/action_tab_widget.dart';
 import 'package:movegui_admin_panel/widgets/app/shared/util/display_widget.dart';
 import 'package:movegui_admin_panel/widgets/util/status_widget.dart';
 import 'package:movegui_core/models/user/user_model.dart';
@@ -72,12 +71,16 @@ class UserTabRowWidget extends StatelessWidget {
 
               Expanded(
                 flex: 2,
-                child: ActionTabWidget<UserModel>(
+                child: Text('to korrigieren'),
+
+                /*
+                 ActionTabWidget<UserModel>(
                   model: user,
                   onEdit: onEdit,
                   onDelete: onDelete,
                   onChangeStatus: onChangeStatus,
                 ),
+                */
               ),
             ],
           ),

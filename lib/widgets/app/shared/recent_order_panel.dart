@@ -4,6 +4,7 @@ import 'package:movegui_admin_panel/methods/show_error_alert.dart';
 import 'package:movegui_admin_panel/services/dashboard_service.dart';
 import 'package:movegui_admin_panel/services/register_services.dart';
 import 'package:movegui_admin_panel/viewmodels/establishment_order_view_model.dart';
+import 'package:movegui_admin_panel/viewmodels/tab_header_view_model.dart';
 import 'package:movegui_admin_panel/widgets/app/dashboard/dashbord_cards.dart';
 import 'package:movegui_admin_panel/widgets/app/dashboard/panel/empty_panel.dart';
 import 'package:movegui_admin_panel/widgets/app/shared/table_header_widget.dart';
@@ -83,12 +84,22 @@ class _RecentOrderPanelState extends State<RecentOrderPanel> {
             children: [
               TableHeaderWidget(
                 headerNames: [
-                  'Date',
-                  AppLocalizations.of(context)!.order_id,
-                  AppLocalizations.of(context)!.customer,
-                  AppLocalizations.of(context)!.establishment,
-                  AppLocalizations.of(context)!.amount,
-                  AppLocalizations.of(context)!.tab_header_status_title,
+                  TabHeaderViewModel(name: 'Date'),
+                  TabHeaderViewModel(
+                    name: AppLocalizations.of(context)!.order_id,
+                  ),
+                  TabHeaderViewModel(
+                    name: AppLocalizations.of(context)!.customer,
+                  ),
+                  TabHeaderViewModel(
+                    name: AppLocalizations.of(context)!.establishment,
+                  ),
+                  TabHeaderViewModel(
+                    name: AppLocalizations.of(context)!.amount,
+                  ),
+                  TabHeaderViewModel(
+                    name: AppLocalizations.of(context)!.tab_header_status_title,
+                  ),
                 ],
               ),
 

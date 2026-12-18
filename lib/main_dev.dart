@@ -86,30 +86,26 @@ class _MoveguiAdminAppState extends ConsumerState<MoveguiAdminApp> {
     final themeState = ref.watch(themeProvider);
 
     return MaterialApp.router(
-  debugShowCheckedModeBanner: false,
-  localizationsDelegates: const [
-    AppLocalizations.delegate,
-    GlobalMaterialLocalizations.delegate,
-    GlobalWidgetsLocalizations.delegate,
-    GlobalCupertinoLocalizations.delegate,
-  ],
-  locale: const Locale('fr'),
-  supportedLocales: const [
-    Locale('en'),
-    Locale('fr'),
-  ],
-  title: 'Movegui Panel',
-  theme: Styles.themeData(
-    themeState,
-    isDarkTheme: themeState.isDarkTheme,
-    context: context,
-  ),
-  themeMode: ThemeMode.system,
-  routerConfig: router,
-);
+      debugShowCheckedModeBanner: false,
+      localizationsDelegates: const [
+        AppLocalizations.delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+      ],
+      locale: const Locale('fr'),
+      supportedLocales: const [Locale('en'), Locale('fr')],
+      title: 'Movegui Panel',
+      theme: Styles.themeData(
+        themeState,
+        isDarkTheme: themeState.isDarkTheme,
+        context: context,
+      ),
+      themeMode: ThemeMode.system,
+      routerConfig: router,
+    );
 
-
-/*
+    /*
     return MaterialApp.router(
       debugShowCheckedModeBanner: false,
       localizationsDelegates: const [

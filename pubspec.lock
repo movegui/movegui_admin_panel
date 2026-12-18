@@ -1298,7 +1298,7 @@ packages:
     description:
       path: "."
       ref: "release/1.0.0"
-      resolved-ref: "3bd207bdc8583edce63760851634e71ad0eb4518"
+      resolved-ref: "9d6af1ccd08e23f9d045ccc1174a38450c5ae2c2"
       url: "https://github.com/movegui/movegui_core.git"
     source: git
     version: "1.0.0-rc.1"

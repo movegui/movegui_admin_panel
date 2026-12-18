@@ -329,6 +329,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get pressing_service_search_hinterText => 'Rechercher un service';
 
   @override
+  String get pressing_search_hinterText => 'Rechercher un pressing';
+
+  @override
   String get pressing_service_estimated_duration_labelText =>
       'Durée de traitement';
 
@@ -1265,6 +1268,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get label_municipality => 'Commune';
 
   @override
+  String get label_locality => 'Localité';
+
+  @override
   String get label_birthdate => 'Date de Naissance';
 
   @override
@@ -1711,4 +1717,13 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get adress_type_title => 'Type d\'Adresse';
+
+  @override
+  String get all_f => 'Toutes';
+
+  @override
+  String get all_m => 'Tous';
+
+  @override
+  String get system => 'Système';
 }

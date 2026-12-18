@@ -1,30 +1,23 @@
 import 'package:material_ui/material_ui.dart';
 
 void showErrorAlertBar(BuildContext context, String message) {
-
-    ScaffoldMessenger.of(context).showSnackBar(
+  ScaffoldMessenger.of(context).showSnackBar(
     SnackBar(
       content: Row(
         children: [
-          const Icon(
-            Icons.error,
-            color: Colors.white,
-          ),
+          const Icon(Icons.error, color: Colors.white),
           const SizedBox(width: 12),
-          Expanded(
-            child: Text(message),
-          ),
+          Expanded(child: Text(message)),
         ],
       ),
       backgroundColor: Colors.red.shade700,
       behavior: SnackBarBehavior.floating,
       duration: const Duration(seconds: 4),
-       dismissDirection: DismissDirection.down,
+      dismissDirection: DismissDirection.down,
     ),
   );
 
-
-/*
+  /*
   CherryToast.error(
     backgroundColor: Theme.of(context).cardColor,
     actionHandler: () {},
@@ -37,7 +30,6 @@ void showErrorAlertBar(BuildContext context, String message) {
   ).show(context);
   */
 }
-
 
 /*
 

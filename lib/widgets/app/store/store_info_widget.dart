@@ -3,7 +3,7 @@ import 'package:movegui_admin_panel/consts/widget_constants.dart';
 import 'package:movegui_admin_panel/l10n/app_localizations.dart';
 import 'package:movegui_admin_panel/widgets/util/item_widget.dart';
 import 'package:movegui_admin_panel/widgets/util/section_title_widget.dart';
-import 'package:movegui_admin_panel/widgets/util/status_chip_widget.dart';
+import 'package:movegui_admin_panel/widgets/app/shared/util/status_chip_widget.dart';
 import 'package:movegui_core/models/establishment/establishment_model.dart';
 
 class StoreInfoWidget extends StatelessWidget {

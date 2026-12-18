@@ -7,12 +7,16 @@ import 'package:movegui_admin_panel/consts/route_constants.dart';
 import 'package:movegui_admin_panel/consts/widget_constants.dart';
 import 'package:movegui_admin_panel/error/message_widget.dart';
 import 'package:movegui_admin_panel/l10n/app_localizations.dart';
+import 'package:movegui_admin_panel/methods/functions.dart';
 import 'package:movegui_admin_panel/providers/establishment_model_provider.dart';
 import 'package:movegui_admin_panel/services/pressing_service.dart';
 import 'package:movegui_admin_panel/services/register_services.dart';
+import 'package:movegui_admin_panel/viewmodels/establishment_view_model.dart';
 import 'package:movegui_admin_panel/widgets/app/dashboard/dashboard_header.dart';
-import 'package:movegui_admin_panel/widgets/app/pressing/pressing_tab_header_widget.dart';
-import 'package:movegui_admin_panel/widgets/app/pressing/pressing_tab_row_widget.dart';
+import 'package:movegui_admin_panel/widgets/app/pressing/establishment_tool_bar_widget.dart';
+import 'package:movegui_admin_panel/widgets/app/shared/establishment_tab_header_widget.dart';
+import 'package:movegui_admin_panel/widgets/app/shared/establishment_tab_row_widget.dart';
+import 'package:movegui_core/enum/enum_establishment_type.dart';
 import 'package:movegui_core/models/laundry/laundry_model.dart';
 
 class AllPressingPage extends ConsumerStatefulWidget {
@@ -24,12 +28,13 @@ class AllPressingPage extends ConsumerStatefulWidget {
 
 class AllPressingPageState extends ConsumerState<AllPressingPage> {
   List<LaundryModel> pressings = [];
+  late List<LaundryModel> allPressings = [];
   late PressingService pressingService;
   bool isloading = false;
 
   @override
   void initState() {
-    pressingService = getIt<PressingService>(); //CategoriesService();
+    pressingService = getIt<PressingService>();
     initList();
     super.initState();
   }
@@ -38,7 +43,7 @@ class AllPressingPageState extends ConsumerState<AllPressingPage> {
     setState(() {
       isloading = true;
     });
-    final allPressings = await pressingService.allModels();
+    allPressings = await pressingService.allModels();
 
     setState(() {
       pressings = allPressings;
@@ -61,6 +66,25 @@ class AllPressingPageState extends ConsumerState<AllPressingPage> {
           buttonText: AppLocalizations.of(context)!.btn_add_pressing,
         ),
         const SizedBox(height: WidgetConstants.sepWidget),
+        EstablishmentToolBarWidget(
+          searchQuery: '',
+          selectedStatus: PressingStatusFilter.active,
+          totalCount: 3,
+          onSearchChanged: (String value) {
+            final filteredPressings = filterByName(allPressings, value);
+            setState(() {
+              pressings = filteredPressings;
+            });
+          },
+          onStatusChanged: (PressingStatusFilter status) {
+            final filteredPressings = filterByStatus(allPressings, status);
+            setState(() {
+              pressings = filteredPressings;
+            });
+          },
+          type: EstablishmentType.laundry,
+        ),
+        const SizedBox(height: WidgetConstants.sepWidget),
         Card(
           child: SafeArea(
             child: SingleChildScrollView(
@@ -70,9 +94,8 @@ class AllPressingPageState extends ConsumerState<AllPressingPage> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      PressingTabHeaderWidget(),
+                      EstablishmentTabHeaderWidget(),
                       SizedBox(height: WidgetConstants.sepWidgetHeight),
-
                       ...pressings.map(
                         (press) => Material(
                           color: Colors.transparent,
@@ -92,36 +115,56 @@ class AllPressingPageState extends ConsumerState<AllPressingPage> {
                             hoverColor: AppColors.selectionColor.withValues(
                               alpha: 0.08,
                             ),
-                            child: PressingTabRowWidget(
-                              pressing: press,
-                              onEdit: (LaundryModel value) {
+                            child: EstablishmentTabRowWidget<EstablishmentViewModel>(
+                              establishment: EstablishmentViewModel(
+                                title: press.name,
+                                routeName:
+                                    '${RouteConstants.PRESSING_EDIT_ROUTE}/${press.id}',
+                                value: press.id,
+                                isActive: press.isActive ?? false,
+                                type: EstablishmentType.laundry,
+                                adress: press.address.address,
+                                phone: press.phone,
+                                district: press.address.district ?? '',
+                                adressType: press.address.adressType,
+                                municipality:
+                                    toCommuneName(press.address.minucipality) ??
+                                    '',
+                                email: press.email,
+                                id: press.id,
+                              ),
+                              onEdit: (EstablishmentViewModel establishment) {
                                 context.push(
-                                  '${RouteConstants.PRESSING_EDIT_ROUTE}/${value.id}',
+                                  '${RouteConstants.PRESSING_EDIT_ROUTE}/${establishment.model.id}',
                                 );
                               },
-                              onDelete: (LaundryModel value) async {
-                                // await _deletePressing(context, value);
-                                MessageWidget.errorMessage(
-                                  context,
-                                  AppLocalizations.of(
-                                    context,
-                                  )!.deactivate_button_title,
-                                  AppLocalizations.of(
-                                    context,
-                                  )!.deactivate_button_message,
-                                  Icon(Icons.error, color: AppColors.error),
-                                  FlushbarPosition.TOP,
-                                );
-                              },
-                              onChangeStatus: (LaundryModel value) {
-                                setState(() {
-                                  final pressing = pressings.firstWhere(
-                                    (pressing) => pressing.id == value.id,
-                                  );
-                                  pressing.isActive = !value.isActive!;
-                                  pressingService.addModel(pressing);
-                                });
-                              },
+                              onDelete:
+                                  (EstablishmentViewModel establishment) async {
+                                    MessageWidget.errorMessage(
+                                      context,
+                                      AppLocalizations.of(
+                                        context,
+                                      )!.deactivate_button_title,
+                                      AppLocalizations.of(
+                                        context,
+                                      )!.deactivate_button_message,
+                                      Icon(Icons.error, color: AppColors.error),
+                                      FlushbarPosition.TOP,
+                                    );
+                                  },
+                              onChangeStatus:
+                                  (EstablishmentViewModel establishment) {
+                                    setState(() {
+                                      final pressing = pressings.firstWhere(
+                                        (pressing) =>
+                                            pressing.id ==
+                                            establishment.model.id,
+                                      );
+                                      pressing.isActive =
+                                          !establishment.model.isActive!;
+                                      pressingService.addModel(pressing);
+                                    });
+                                  },
                             ),
                           ),
                         ),
@@ -135,6 +178,41 @@ class AllPressingPageState extends ConsumerState<AllPressingPage> {
         ),
       ],
     );
+  }
+
+  List<LaundryModel> filterByName(
+    List<LaundryModel> pressings,
+    String searchQuery,
+  ) {
+    final query = searchQuery.trim().toLowerCase();
+
+    if (query.isEmpty) {
+      return pressings;
+    }
+
+    return pressings.where((pressing) {
+      return pressing.name.toLowerCase().contains(query);
+    }).toList();
+  }
+
+  List<LaundryModel> filterByStatus(
+    List<LaundryModel> pressings,
+    PressingStatusFilter selectedStatus,
+  ) {
+    switch (selectedStatus) {
+      case PressingStatusFilter.all:
+        return pressings;
+
+      case PressingStatusFilter.active:
+        return pressings
+            .where((pressing) => pressing.isActive == true)
+            .toList();
+
+      case PressingStatusFilter.inactive:
+        return pressings
+            .where((pressing) => pressing.isActive != true)
+            .toList();
+    }
   }
 
   /*

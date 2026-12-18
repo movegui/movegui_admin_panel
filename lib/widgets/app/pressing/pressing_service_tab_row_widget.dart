@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:movegui_admin_panel/responsive.dart';
-import 'package:movegui_admin_panel/widgets/util/action_tab_widget.dart';
 import 'package:movegui_admin_panel/widgets/app/shared/util/display_widget.dart';
 import 'package:movegui_admin_panel/widgets/util/status_widget.dart';
 import 'package:movegui_core/models/laundry/laundry_catalog_item_model.dart';
@@ -81,12 +80,16 @@ class PressingServiceTabRowWidget extends StatelessWidget {
 
               Expanded(
                 flex: 2,
-                child: ActionTabWidget<LaundryCatalogItemModel>(
+                child: Text('to korrigieren'),
+
+                /*
+                 ActionTabWidget<LaundryCatalogItemModel>(
                   model: service,
                   onEdit: onEdit,
                   onDelete: onDelete,
                   onChangeStatus: onChangeStatus,
                 ),
+                */
               ),
             ],
           ),

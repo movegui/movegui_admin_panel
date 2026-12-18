@@ -212,6 +212,10 @@
     "@pressing_service_empty_subtitle": {},
     "pressing_service_search_hinterText": "Rechercher un service",
     "@pressing_service_search_hinterText": {},
+       "pressing_search_hinterText": "Rechercher un pressing",
+    "@pressing_search_hinterText": {},
+    
+
     "pressig_details_title": "Details Pressing",
     "@pressig_details_title": {},
     "pressing_dashboard_title": "Gestion des Pressings",
@@ -856,6 +860,8 @@
     "@label_district": {},
     "label_municipality": "Commune",
     "@label_municipality": {},
+    "label_locality": "Localité",
+    "@label_locality": {},
     "label_birthdate": "Date de Naissance",
     "@label_birthdate": {},
     "exception_login_message": "Les identifiants utilisateur fournis sont incorrects, veuillez verifier votre email et mot de pass",
@@ -1148,5 +1154,11 @@
     "select_text": "Cliquez pour sélectionner",
     "@select_text": {},
     "adress_type_title": "Type d'Adresse",
-    "@adress_type_title": {}
+    "@adress_type_title": {},
+    "all_f": "Toutes",
+    "@all_f": {},
+    "all_m": "Tous",
+    "@all_m": {},
+    "system": "Système",
+    "@system": {}
 }
