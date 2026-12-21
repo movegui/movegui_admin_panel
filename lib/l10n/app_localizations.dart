@@ -1,8 +1,9 @@
 import 'dart:async';
 
-import 'package:cupertino_ui/cupertino_ui.dart' ;
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter_localizations/flutter_localizations.dart' hide GlobalCupertinoLocalizations, GlobalMaterialLocalizations;
+import 'package:flutter_localizations/flutter_localizations.dart'
+    hide GlobalMaterialLocalizations, GlobalCupertinoLocalizations;
 import 'package:intl/intl.dart' as intl;
 import 'package:material_ui/material_ui.dart';
 
@@ -687,6 +688,12 @@ abstract class AppLocalizations {
   /// **'Search for a Dry Laundry'**
   String get pressing_search_hinterText;
 
+  /// No description provided for @pressing_service_type_search_hinterText.
+  ///
+  /// In en, this message translates to:
+  /// **'Search for a service type'**
+  String get pressing_service_type_search_hinterText;
+
   /// No description provided for @pressing_service_estimated_duration_labelText.
   ///
   /// In en, this message translates to:
@@ -1322,6 +1329,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'See'**
   String get btn_see;
+
+  /// No description provided for @btn_add_pressing_service_type.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a type'**
+  String get btn_add_pressing_service_type;
 
   /// No description provided for @verify_otp.
   ///

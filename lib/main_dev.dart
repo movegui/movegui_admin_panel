@@ -27,16 +27,8 @@ void main() async {
   await Hive.openBox<UserModel>('user_box');
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   final env = EnvDev();
-  /*
-  FirebaseUIAuth.configureProviders([
-    EmailAuthProvider(),
-
-    // ... other providers
-  ]);
-  */
   initServices(env);
   await FirebaseConfig.init(env);
-  // await  createSuperUser();
   runApp(ProviderScope(child: MoveguiAdminApp(env: env)));
 }
 
@@ -104,40 +96,5 @@ class _MoveguiAdminAppState extends ConsumerState<MoveguiAdminApp> {
       themeMode: ThemeMode.system,
       routerConfig: router,
     );
-
-    /*
-    return MaterialApp.router(
-      debugShowCheckedModeBanner: false,
-      localizationsDelegates: const [
-        AppLocalizations.delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
-        //   GlobalCupertinoLocalizations.delegate,
-      ],
-      locale: Locale('fr'),
-      supportedLocales: const [
-        Locale('en'), // English
-        Locale('fr'), // French
-      ],
-      title: 'Movegui Panel',
-      theme: Styles.themeData(
-        themeState,
-        isDarkTheme: themeState.isDarkTheme,
-        context: context,
-      ),
-      //   theme: AppTheme.lightTheme,
-      //   darkTheme: AppTheme.darkTheme,
-      themeMode: ThemeMode.system,
-      routerConfig: router,
-    );
-    */
   }
-
-  /*
-  MaterialApp(
-  theme: AppTheme.lightTheme,
-  darkTheme: AppTheme.darkTheme,
-  themeMode: ThemeMode.system,
-)
-   */
 }

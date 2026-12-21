@@ -18,19 +18,21 @@ class ModuleConfigurationCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final bool isActive = module.item.model != null
+        ? (module.item.isActive == true && module.item.model?.isActive == true)
+        : module.item.isActive == true;
+
     return Container(
-      constraints: const BoxConstraints(minHeight: 180),
+      constraints: const BoxConstraints(minHeight: 170),
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: Colors.white.withValues(alpha: 0.72),
+        color: Colors.white,
         borderRadius: BorderRadius.circular(15),
-        border: Border.all(
-          color: const Color(0xFF9E191F).withValues(alpha: 0.10),
-        ),
+        border: Border.all(color: const Color(0xFFE2E8F0)),
         boxShadow: const [
           BoxShadow(
-            color: Color(0x14000000),
-            blurRadius: 8,
+            color: Color(0x0A000000),
+            blurRadius: 10,
             offset: Offset(0, 3),
           ),
         ],
@@ -39,81 +41,71 @@ class ModuleConfigurationCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              //    IconBadgeWidget(icon: module.item.icon, color: module.item.color),
-              const SizedBox(width: 13),
-
               Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      module.item.name,
-                      style: const TextStyle(
-                        color: Color(0xFF172554),
-                        fontSize: 17,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                    const SizedBox(height: 5),
-                    Text(
-                      module.item.description ?? '',
-                      style: const TextStyle(
-                        color: Color(0xFF536078),
-                        height: 1.45,
-                        fontSize: 13,
-                      ),
-                    ),
-                    const SizedBox(height: 5),
-                    Align(
-                      alignment: Alignment.centerRight,
-                      child: StatusChip(
-                        active: module.item.model != null
-                            ? (module.item.isActive == true &&
-                                  module.item.model?.isActive == true)
-                            : module.item.isActive == true,
-                      ),
-                    ),
-                  ],
+                child: Text(
+                  module.item.name,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                    color: Color(0xFF172554),
+                    fontSize: 16,
+                    fontWeight: FontWeight.w700,
+                  ),
                 ),
               ),
+              const SizedBox(width: 8),
+              StatusChip(active: isActive),
             ],
           ),
 
+          // ==========================================
+          // DESCRIPTION
+          // ==========================================
+          if (module.item.description?.isNotEmpty == true) ...[
+            Text(
+              module.item.description!,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              style: const TextStyle(
+                color: Color(0xFF536078),
+                fontSize: 13,
+                height: 1.4,
+              ),
+            ),
+          ],
           const SizedBox(height: WidgetConstants.sepWidget),
           Row(
-            crossAxisAlignment: CrossAxisAlignment.end,
+            crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               Expanded(
                 child: Container(
-                  padding: const EdgeInsets.all(12),
+                  constraints: const BoxConstraints(minHeight: 46),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 10,
+                  ),
                   decoration: BoxDecoration(
-                    color: const Color(0xFFEAF7FB),
+                    color: const Color(0xFFF1F5F9), //const Color(0xFFEAF7FB),
                     borderRadius: BorderRadius.circular(10),
                   ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        '', //    module.item.value,
-                        style: const TextStyle(
-                          color: Color(0xFF172554),
-                          fontSize: 19,
-                          fontWeight: FontWeight.w700,
-                        ),
+                  child: Align(
+                    alignment: Alignment.centerLeft,
+                    child: Text(
+                      module.valueLabel,
+                      style: const TextStyle(
+                        color: Color(0xFF64748B),
+                        fontSize: 12,
+                        fontWeight: FontWeight.w500,
                       ),
-                      Text(
-                        module.valueLabel,
-                        style: const TextStyle(
-                          color: Color(0xFF64748B),
-                          fontSize: 11,
-                        ),
-                      ),
-                    ],
+                    ),
                   ),
                 ),
               ),
+
               const SizedBox(width: 10),
+
               actions ??
                   ElevatedButton(
                     onPressed: module.item.isActive == true
@@ -143,8 +135,11 @@ class ModuleConfigurationCard extends StatelessWidget {
                   ),
             ],
           ),
-          const SizedBox(width: 16),
-          ...?options,
+          if (options != null && options!.isNotEmpty) ...[
+            const SizedBox(height: 12),
+
+            ...options!,
+          ],
         ],
       ),
     );

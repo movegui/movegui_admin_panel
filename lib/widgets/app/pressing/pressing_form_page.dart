@@ -31,7 +31,7 @@ import 'package:movegui_admin_panel/viewmodels/config_view_model.dart';
 import 'package:movegui_admin_panel/widgets/app/auth/validate_and_cancel_button.dart';
 import 'package:movegui_admin_panel/widgets/app/dashboard/dashboard_header.dart';
 import 'package:movegui_admin_panel/widgets/app/pressing/pressing_service_display_widget.dart';
-import 'package:movegui_admin_panel/widgets/app/service_card.dart';
+import 'package:movegui_admin_panel/widgets/app/service_config_card.dart';
 import 'package:movegui_admin_panel/widgets/app/store/store_open_hours_display_widget.dart';
 import 'package:movegui_admin_panel/widgets/app/store/store_widget.dart';
 import 'package:movegui_admin_panel/widgets/app/users/user_display_widget.dart';
@@ -381,7 +381,7 @@ class PressingFormPageState extends State<PressingFormPage> {
       spacing: 3,
       runSpacing: 3,
       children: [
-        ServiceCard(
+        ServiceConfigCard(
           service: ConfigViewModel(
             title: AppLocalizations.of(context)!.module_owner_name,
             subtitle:
@@ -423,7 +423,7 @@ class PressingFormPageState extends State<PressingFormPage> {
           ),
         ),
 
-        ServiceCard(
+        ServiceConfigCard(
           service: ConfigViewModel(
             title: AppLocalizations.of(context)!.module_manager_name,
             subtitle:
@@ -462,7 +462,7 @@ class PressingFormPageState extends State<PressingFormPage> {
           ),
         ),
 
-        ServiceCard(
+        ServiceConfigCard(
           service: ConfigViewModel(
             title: AppLocalizations.of(context)!.module_employe_name,
             subtitle:
@@ -501,7 +501,7 @@ class PressingFormPageState extends State<PressingFormPage> {
           ),
         ),
 
-        ServiceCard(
+        ServiceConfigCard(
           service: ConfigViewModel(
             title: AppLocalizations.of(context)!.module_services_name,
             subtitle:
@@ -551,7 +551,7 @@ class PressingFormPageState extends State<PressingFormPage> {
           ),
         ),
 
-        ServiceCard(
+        ServiceConfigCard(
           service: ConfigViewModel(
             title: AppLocalizations.of(context)!.open_hours_title,
             subtitle: '$openTxt  $openDays / 7 $daysTxt',

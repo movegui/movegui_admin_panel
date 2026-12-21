@@ -332,6 +332,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get pressing_search_hinterText => 'Rechercher un pressing';
 
   @override
+  String get pressing_service_type_search_hinterText =>
+      'Rechercher un type service';
+
+  @override
   String get pressing_service_estimated_duration_labelText =>
       'Durée de traitement';
 
@@ -687,6 +691,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get btn_see => 'Voir';
+
+  @override
+  String get btn_add_pressing_service_type => 'Ajouter un type';
 
   @override
   String get verify_otp => 'Envoyer Code';

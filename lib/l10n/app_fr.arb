@@ -214,6 +214,8 @@
     "@pressing_service_search_hinterText": {},
        "pressing_search_hinterText": "Rechercher un pressing",
     "@pressing_search_hinterText": {},
+     "pressing_service_type_search_hinterText": "Rechercher un type service",
+    "@pressing_service_type_search_hinterText": {},
     
 
     "pressig_details_title": "Details Pressing",
@@ -480,6 +482,8 @@
     "@btn_manage": {},
     "btn_see": "Voir",
     "@btn_see": {},
+    "btn_add_pressing_service_type": "Ajouter un type",
+    "@btn_add_pressing_service_type": {},
     "verify_otp": "Envoyer Code",
     "@verify_otp": {},
     "resend_code": "Renvoyer Code",

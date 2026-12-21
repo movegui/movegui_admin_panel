@@ -328,6 +328,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get pressing_search_hinterText => 'Search for a Dry Laundry';
 
   @override
+  String get pressing_service_type_search_hinterText =>
+      'Search for a service type';
+
+  @override
   String get pressing_service_estimated_duration_labelText =>
       'Estimated Duration';
 
@@ -682,6 +686,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get btn_see => 'See';
+
+  @override
+  String get btn_add_pressing_service_type => 'Add a type';
 
   @override
   String get verify_otp => 'Send Code';

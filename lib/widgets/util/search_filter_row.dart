@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:movegui_admin_panel/widgets/util/form_card_widget.dart';
+import 'package:movegui_admin_panel/widgets/app/shared/util/search_widget.dart';
 import 'package:movegui_admin_panel/widgets/util/layout_buider_widget.dart';
 
 class SearchFilterRow extends StatelessWidget {
@@ -19,16 +19,18 @@ class SearchFilterRow extends StatelessWidget {
     return LayoutBuilderWidget(
       use2_1: true,
       children: [
-        FormCardWidget(
-          child: TextField(
-            onChanged: onSearchChanged,
-            decoration: InputDecoration(
-              hintText: hintText,
-              prefixIcon: const Icon(Icons.search),
-            ),
+        SearchWidget(hintertext: hintText, onSearchChanged: onSearchChanged),
+
+        /*
+        TextField(
+          onChanged: onSearchChanged,
+          decoration: InputDecoration(
+            hintText: hintText,
+            prefixIcon: const Icon(Icons.search),
           ),
         ),
-        FormCardWidget(child: filter),
+        */
+        filter,
       ],
     );
   }

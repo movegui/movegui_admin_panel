@@ -12,6 +12,7 @@ import 'package:movegui_admin_panel/util/pressing_service_type_form_controller.d
 import 'package:movegui_admin_panel/viewmodels/kpi_view_model.dart';
 import 'package:movegui_admin_panel/viewmodels/module_configuration_item_view_model.dart';
 import 'package:movegui_admin_panel/widgets/app/pressing/dashboard/model_types_dahsboard_page.dart';
+import 'package:movegui_core/enum/enum_kpi_type.dart';
 import 'package:movegui_core/enum/enum_module_type.dart';
 import 'package:movegui_core/models/dashboard/module_item.dart';
 import 'package:movegui_core/models/laundry/laundry_service_type_model.dart';
@@ -257,68 +258,24 @@ class _PressingDashboardLoaderState extends State<_PressingDashboardLoader> {
     ServicesTypesDashboardModelData dashboardData,
   ) async {
     return [
-      /*
-      ModuleItemViewModel(
-        title: '',
-        enabled: true,
-        routeName: '',
-        model: ModuleItem(
-          id: Uuid().v4(),
-          name: AppLocalizations.of(
-            context,
-          )!.static_module_item_pressing_services_types_title,
-          createdAt: DateTime.now(),
-          description: AppLocalizations.of(
-            context,
-          )!.static_module_item_pressing_services_types_subtitle,
-          isActive: true,
-          type: ModuleType.kpi,
-        ),
-        color: Colors.blue,
+      KpiViewModel(
+        title: AppLocalizations.of(
+          context,
+        )!.static_module_item_pressing_services_types_title,
         value: '${dashboardData.totalTypes}',
-        icon: Icons.category,
+        kpi: KpiType.service,
       ),
-
-      ModuleItemViewModel(
-        title: '',
-        enabled: true,
-        routeName: '',
-        model: ModuleItem(
-          name: _localizations.static_module_item_pressing_actifs_title,
-
-          description: AppLocalizations.of(
-            context,
-          )!.static_module_item_pressing_services_types_actifs_subtitle,
-          id: Uuid().v4(),
-          createdAt: DateTime.now(),
-          isActive: true,
-          type: ModuleType.laundry,
-        ),
-        icon: Icons.check_circle_rounded,
-        color: const Color(0xFF16A34A),
+      KpiViewModel(
+        title: _localizations.static_module_item_pressing_actifs_title,
         value: '${dashboardData.totalActiveTypes}',
+        kpi: KpiType.actifs,
       ),
 
-      ModuleItemViewModel(
-        title: '',
-        enabled: true,
-        routeName: '',
-        model: ModuleItem(
-          name: _localizations.static_module_item_pressing_inactifs_title,
-
-          description: AppLocalizations.of(
-            context,
-          )!.static_module_item_pressing_services_types_inactifs_subtitle,
-          id: Uuid().v4(),
-          createdAt: DateTime.now(),
-          isActive: true,
-          type: ModuleType.laundry,
-        ),
-        icon: Icons.cancel_rounded,
-        color: const Color(0xFFDC2626),
+      KpiViewModel(
+        title: _localizations.static_module_item_pressing_inactifs_title,
         value: '${dashboardData.totalInactiveTypes}',
+        kpi: KpiType.inactif,
       ),
-      */
     ];
   }
 

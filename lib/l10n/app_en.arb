@@ -204,6 +204,9 @@
     "@pressing_service_search_hinterText": {},
      "pressing_search_hinterText": "Search for a Dry Laundry",
     "@pressing_search_hinterText": {},
+       "pressing_service_type_search_hinterText": "Search for a service type",
+    "@pressing_service_type_search_hinterText": {},
+    
     "pressing_service_estimated_duration_labelText": "Estimated Duration",
     "@pressing_service_estimated_duration_labelText": {},
     "pressing_service_estimated_duration_hinterText": "Ex. 24h",
@@ -484,6 +487,8 @@
     "@btn_manage": {},
     "btn_see": "See",
     "@btn_see": {},
+      "btn_add_pressing_service_type": "Add a type",
+    "@btn_add_pressing_service_type": {},
     "verify_otp": "Send Code",
     "@verify_otp": {},
     "resend_code": "Resend Code",

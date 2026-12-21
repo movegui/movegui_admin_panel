@@ -6,8 +6,6 @@ import 'package:movegui_admin_panel/consts/app_colors.dart';
 import 'package:movegui_admin_panel/consts/widget_constants.dart';
 import 'package:movegui_admin_panel/error/message_widget.dart';
 import 'package:movegui_admin_panel/l10n/app_localizations.dart';
-import 'package:movegui_admin_panel/responsive.dart';
-import 'package:movegui_admin_panel/services/dashboard_service.dart';
 import 'package:movegui_admin_panel/services/form_services/pressing_services_type_form_service.dart';
 import 'package:movegui_admin_panel/services/my_app_functions.dart';
 import 'package:movegui_admin_panel/services/register_services.dart';
@@ -17,14 +15,12 @@ import 'package:movegui_admin_panel/viewmodels/kpi_view_model.dart';
 import 'package:movegui_admin_panel/viewmodels/module_configuration_item_view_model.dart';
 import 'package:movegui_admin_panel/widgets/app/dashboard/dashboard_header.dart';
 import 'package:movegui_admin_panel/widgets/app/dashboard/dashboard_page.dart';
-import 'package:movegui_admin_panel/widgets/app/module_configuration_widget.dart';
-import 'package:movegui_admin_panel/widgets/app/pressing/dashboard/pressing_kpi_card.dart';
 import 'package:movegui_admin_panel/widgets/app/pressing/pressing_service_type_list_widget.dart';
 import 'package:movegui_admin_panel/widgets/app/shared/picker/model_picker.dart';
+import 'package:movegui_admin_panel/widgets/app/shared/type_configuration_page.dart';
+import 'package:movegui_admin_panel/widgets/app/shared/util/container_widget.dart';
 import 'package:movegui_admin_panel/widgets/util/button_widget.dart';
-import 'package:movegui_admin_panel/widgets/util/form_card_widget.dart';
 import 'package:movegui_admin_panel/widgets/util/search_filter_row.dart';
-import 'package:movegui_core/models/dashboard/dashboard_model_data.dart';
 import 'package:movegui_core/models/laundry/laundry_service_type_model.dart';
 import 'package:movegui_core/models/types_model.dart';
 import 'package:movegui_core/models/widget_info.dart';
@@ -65,7 +61,9 @@ class ModelTypesDahsboardPage<M extends TypesModel> extends DashboardPage {
           subtitle: AppLocalizations.of(
             context,
           )!.pressing_services_types_subtitle,
-          buttonText: AppLocalizations.of(context)!.btn_create,
+          buttonText: AppLocalizations.of(
+            context,
+          )!.btn_add_pressing_service_type,
           onPressed: () async {
             final seedService = getIt<SeedService>();
             final formController = PressingServiceTypeFormController();
@@ -84,6 +82,9 @@ class ModelTypesDahsboardPage<M extends TypesModel> extends DashboardPage {
         ),
         SizedBox(height: WidgetConstants.sepWidget),
 
+        _buildFilters(context),
+        const SizedBox(height: WidgetConstants.sepWidget),
+
         Expanded(
           child: TypesConfigurationPage<M>(
             staticsItems: staticsItems,
@@ -92,8 +93,6 @@ class ModelTypesDahsboardPage<M extends TypesModel> extends DashboardPage {
             stats: stats,
             service: service,
             selectedType: selectedType,
-            onServiceTypeChange: onTypeChange,
-            onSearchChanged: onSearchChanged,
             onEdit: (value) async {
               final pressingServicesTypeFormService =
                   getIt<PressingServicesTypeFormService>();
@@ -204,105 +203,17 @@ class ModelTypesDahsboardPage<M extends TypesModel> extends DashboardPage {
       textStyle: Theme.of(dialogContext).textTheme.displayMedium,
     );
   }
-}
-
-class TypesConfigurationPage<M extends TypesModel> extends StatelessWidget {
-  const TypesConfigurationPage({
-    super.key,
-    this.selectedTypes,
-    required this.staticsItems,
-    required this.modules,
-    required this.types,
-    required this.stats,
-    required this.service,
-    required this.selectedType,
-    required this.onServiceTypeChange,
-    required this.onSearchChanged,
-    required this.onEdit,
-    required this.onDelete,
-    required this.onChangeStatus,
-  });
-
-  final List<LaundryServiceTypeModel>? selectedTypes;
-  final List<KpiViewModel> staticsItems;
-  final List<ModuleConfigurationItemModel<M>> modules;
-  final List<M> types;
-  final DashboardModelData stats;
-  final DashboardService service;
-  final M? selectedType;
-  final ValueChanged<M?> onServiceTypeChange;
-  final ValueChanged<String> onSearchChanged;
-  final ValueChanged<ModuleConfigurationItemModel<M>>? onEdit;
-  final ValueChanged<ModuleConfigurationItemModel<M>>? onDelete;
-  final ValueChanged<ModuleConfigurationItemModel<M>>? onChangeStatus;
-
-  @override
-  Widget build(BuildContext context) {
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        final double padding = Responsive.isMobile(context) ? 2 : 3;
-        return SingleChildScrollView(
-          padding: EdgeInsets.all(padding),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              _buildStatisticsSection(staticsItems),
-              const SizedBox(height: WidgetConstants.sepWidget),
-              _buildFilters(context),
-              const SizedBox(height: WidgetConstants.sepWidget),
-
-              FormCardWidget(
-                color: Theme.of(context).primaryColor.withValues(alpha: 0.2),
-                child: ModuleConfigurationWidget(
-                  modules: modules,
-                  withAction: true,
-                  onEdit: onEdit,
-                  onDelete: onDelete,
-                  onChangeStatus: onChangeStatus,
-                ),
-              ),
-            ],
-          ),
-        );
-      },
-    );
-  }
-
-  Widget _buildStatisticsSection(List<KpiViewModel> items) {
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        const spacing = 12.0;
-        int columns;
-        Responsive.isDesktop(context) ? columns = 5 : columns = 1;
-        final width =
-            (constraints.maxWidth - (spacing * (columns - 1))) / columns;
-
-        return Wrap(
-          spacing: spacing,
-          runSpacing: spacing,
-          children: [
-            for (final item in items)
-              SizedBox(
-                width: width,
-                child: PressingKpiCard(item: item, progress: 0.0),
-              ),
-          ],
-        );
-      },
-    );
-  }
 
   Widget _buildFilters(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.all(8.0),
+    return ContainerWidget(
       child: SearchFilterRow(
         hintText: AppLocalizations.of(
           context,
-        )!.pressing_service_search_hinterText,
+        )!.pressing_service_type_search_hinterText,
         onSearchChanged: onSearchChanged,
         filter: ModelPicker<M>(
           selectedModel: selectedType,
-          onSelectedModelChange: onServiceTypeChange,
+          onSelectedModelChange: onTypeChange,
           models: types,
         ),
       ),

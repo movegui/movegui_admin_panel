@@ -3,8 +3,11 @@ import 'package:movegui_admin_panel/consts/widget_constants.dart';
 import 'package:movegui_admin_panel/l10n/app_localizations.dart';
 import 'package:movegui_admin_panel/responsive.dart';
 import 'package:movegui_admin_panel/viewmodels/module_configuration_item_view_model.dart';
+import 'package:movegui_admin_panel/viewmodels/module_item_view_model.dart';
 import 'package:movegui_admin_panel/widgets/app/module_configuration_card.dart';
 import 'package:movegui_admin_panel/widgets/section_header_widget.dart';
+import 'package:movegui_admin_panel/widgets/util/action_tab_widget.dart';
+import 'package:movegui_core/enum/enum_module_type.dart';
 import 'package:movegui_core/models/model.dart';
 
 class ModuleConfigurationWidget<M extends Model> extends StatelessWidget {
@@ -39,6 +42,8 @@ class ModuleConfigurationWidget<M extends Model> extends StatelessWidget {
         SectionHeaderWidget(
           title: AppLocalizations.of(context)!.module_configuration_title,
           subtitle: AppLocalizations.of(context)!.module_configuration_subtitle,
+          icon: Icons.tune_rounded,
+          iconColor: const Color(0xFF9E191F),
         ),
 
         SizedBox(height: WidgetConstants.sepWidget),
@@ -61,10 +66,8 @@ class ModuleConfigurationWidget<M extends Model> extends StatelessWidget {
                       module: module,
                       actions:
                           withAction == true && module.item.model?.id != '0999'
-                          ? Text('To Korrigieren')
-                          /*
-                           ActionTabWidget<M>(
-                              model: module.item.model as M,
+                          ? ActionTabWidget(
+                              //  model: module.item.model as M,
 
                               onEdit: (value) {
                                 onEdit?.call(module);
@@ -72,8 +75,14 @@ class ModuleConfigurationWidget<M extends Model> extends StatelessWidget {
                               onDelete: (value) => onDelete?.call(module),
                               onChangeStatus: (value) =>
                                   onChangeStatus?.call(module),
+                              viewModel: ModuleItemViewModel(
+                                title: module.item.name,
+                                routeName: '',
+                                value: module.item.id,
+                                moduleType: ModuleType.config,
+                                isActive: true,
+                              ),
                             )
-                            */
                           : null,
                       options: module.item.model?.id != '0999'
                           ? module.options ?? []

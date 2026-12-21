@@ -3,11 +3,19 @@ import 'package:movegui_admin_panel/viewmodels/module_item_view_model.dart';
 import 'package:movegui_core/enum/enum_config_type.dart';
 import 'package:movegui_core/enum/enum_module_type.dart';
 
-class ConfigViewModel {
-  final ModuleItemViewModel viewModel;
+class ConfigViewModel extends ModuleItemViewModel {
   final ConfigType config;
 
-  ConfigViewModel._({required this.viewModel, required this.config});
+  ConfigViewModel._({
+    required this.config,
+    required super.title,
+    required super.routeName,
+    required super.value,
+    required super.moduleType,
+    required super.isActive,
+    super.onTap,
+    super.subtitle,
+  });
 
   factory ConfigViewModel({
     required String title,
@@ -16,15 +24,13 @@ class ConfigViewModel {
     required VoidCallback onTap,
     required ConfigType config,
   }) => ConfigViewModel._(
-    viewModel: ModuleItemViewModel(
-      title: title,
-      routeName: '',
-      value: '',
-      moduleType: ModuleType.service,
-      isActive: isActive,
-      onTap: onTap,
-      subtitle: subtitle,
-    ),
+    title: title,
+    routeName: '',
+    value: '',
+    moduleType: ModuleType.config,
+    isActive: isActive,
+    onTap: onTap,
+    subtitle: subtitle,
     config: config,
   );
 }

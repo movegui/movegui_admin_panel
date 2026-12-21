@@ -2,9 +2,9 @@ import 'package:material_ui/material_ui.dart';
 import 'package:movegui_admin_panel/viewmodels/config_view_model.dart';
 import 'package:movegui_core/extension/config_type_ui_extension.dart';
 
-class ServiceCard extends StatelessWidget {
+class ServiceConfigCard extends StatelessWidget {
   final ConfigViewModel service;
-  const ServiceCard({super.key, required this.service});
+  const ServiceConfigCard({super.key, required this.service});
 
   @override
   Widget build(BuildContext context) {
@@ -18,7 +18,7 @@ class ServiceCard extends StatelessWidget {
             child: Icon(service.config.icon, color: service.config.color),
           ),
           title: Text(
-            service.viewModel.title,
+            service.title,
             style: Theme.of(
               context,
             ).textTheme.bodyMedium?.copyWith(color: service.config.color),
@@ -26,7 +26,7 @@ class ServiceCard extends StatelessWidget {
             overflow: TextOverflow.ellipsis,
           ),
           subtitle: Text(
-            service.viewModel.subtitle ?? '',
+            service.subtitle ?? '',
             style: Theme.of(
               context,
             ).textTheme.bodySmall?.copyWith(color: service.config.color),
@@ -34,7 +34,7 @@ class ServiceCard extends StatelessWidget {
             overflow: TextOverflow.ellipsis,
           ),
 
-          onTap: service.viewModel.onTap,
+          onTap: service.onTap,
           hoverColor: service.config.color.withValues(alpha: 0.30),
         ),
       ),

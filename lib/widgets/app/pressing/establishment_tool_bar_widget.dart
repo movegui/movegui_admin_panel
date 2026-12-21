@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:movegui_admin_panel/l10n/app_localizations.dart';
 import 'package:movegui_admin_panel/widgets/app/shared/filter_widget.dart';
+import 'package:movegui_admin_panel/widgets/app/shared/util/container_widget.dart';
 import 'package:movegui_admin_panel/widgets/util/search_filter_row.dart';
 import 'package:movegui_core/enum/enum_establishment_type.dart';
 
@@ -28,12 +29,7 @@ class EstablishmentToolBarWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.all(6),
-      decoration: BoxDecoration(
-        color: Theme.of(context).cardColor,
-        borderRadius: BorderRadius.circular(14),
-      ),
+    return ContainerWidget(
       child: LayoutBuilder(
         builder: (context, constraints) {
           final isCompact = constraints.maxWidth < 750;
