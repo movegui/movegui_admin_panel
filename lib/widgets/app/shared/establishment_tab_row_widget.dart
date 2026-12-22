@@ -42,21 +42,20 @@ class EstablishmentTabRowWidget<M extends EstablishmentViewModel>
   Widget buildDesktop(BuildContext context, String adress) {
     return Row(
       children: [
-        DisplayWidget(
+        Expanded(
           flex: 3,
-          text: establishment.title,
-          textAlign: TextAlign.left,
+          child: DisplayWidget(
+            text: establishment.title,
+            textAlign: TextAlign.left,
+          ),
         ),
 
-        DisplayWidget(flex: 3, text: adress),
-        DisplayWidget(flex: 2, text: establishment.phone),
-        DisplayWidget(flex: 2, text: establishment.locality),
+        Expanded(flex: 3, child: DisplayWidget(text: adress)),
+        Expanded(flex: 2, child: DisplayWidget(text: establishment.phone)),
+        Expanded(flex: 2, child: DisplayWidget(text: establishment.locality)),
         Expanded(
           flex: 2,
-          child: StatusWidget(
-            isActive: establishment.model.isActive ?? false,
-            //   icon: Icons.dry_cleaning_rounded,
-          ),
+          child: StatusWidget(isActive: establishment.model.isActive ?? false),
         ),
 
         Expanded(

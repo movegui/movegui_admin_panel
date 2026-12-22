@@ -3,11 +3,9 @@ import 'package:movegui_admin_panel/consts/widget_constants.dart';
 import 'package:movegui_admin_panel/l10n/app_localizations.dart';
 import 'package:movegui_admin_panel/responsive.dart';
 import 'package:movegui_admin_panel/viewmodels/module_configuration_item_view_model.dart';
-import 'package:movegui_admin_panel/viewmodels/module_item_view_model.dart';
 import 'package:movegui_admin_panel/widgets/app/module_configuration_card.dart';
 import 'package:movegui_admin_panel/widgets/section_header_widget.dart';
 import 'package:movegui_admin_panel/widgets/util/action_tab_widget.dart';
-import 'package:movegui_core/enum/enum_module_type.dart';
 import 'package:movegui_core/models/model.dart';
 
 class ModuleConfigurationWidget<M extends Model> extends StatelessWidget {
@@ -28,10 +26,10 @@ class ModuleConfigurationWidget<M extends Model> extends StatelessWidget {
   final VoidCallback? onConfigureServices;
   final VoidCallback? onConfigureOpeningHours;
   final VoidCallback? onConfigureDelivery;
-  final List<ModuleConfigurationItemModel<M>> modules;
-  final ValueChanged<ModuleConfigurationItemModel<M>>? onEdit;
-  final ValueChanged<ModuleConfigurationItemModel<M>>? onDelete;
-  final ValueChanged<ModuleConfigurationItemModel<M>>? onChangeStatus;
+  final List<ModuleConfigurationItemViewModel> modules;
+  final ValueChanged<ModuleConfigurationItemViewModel>? onEdit;
+  final ValueChanged<ModuleConfigurationItemViewModel>? onDelete;
+  final ValueChanged<ModuleConfigurationItemViewModel>? onChangeStatus;
   final bool? withAction;
 
   @override
@@ -43,7 +41,7 @@ class ModuleConfigurationWidget<M extends Model> extends StatelessWidget {
           title: AppLocalizations.of(context)!.module_configuration_title,
           subtitle: AppLocalizations.of(context)!.module_configuration_subtitle,
           icon: Icons.tune_rounded,
-          iconColor: const Color(0xFF9E191F),
+          iconColor: Theme.of(context).primaryColor,
         ),
 
         SizedBox(height: WidgetConstants.sepWidget),
@@ -65,28 +63,22 @@ class ModuleConfigurationWidget<M extends Model> extends StatelessWidget {
                     child: ModuleConfigurationCard(
                       module: module,
                       actions:
-                          withAction == true && module.item.model?.id != '0999'
+                          withAction == true &&
+                              module.item.viewModel.model.id != '0999'
                           ? ActionTabWidget(
-                              //  model: module.item.model as M,
-
                               onEdit: (value) {
                                 onEdit?.call(module);
                               },
                               onDelete: (value) => onDelete?.call(module),
                               onChangeStatus: (value) =>
                                   onChangeStatus?.call(module),
-                              viewModel: ModuleItemViewModel(
-                                title: module.item.name,
-                                routeName: '',
-                                value: module.item.id,
-                                moduleType: ModuleType.config,
-                                isActive: true,
-                              ),
+                              viewModel: module.item.viewModel,
                             )
                           : null,
-                      options: module.item.model?.id != '0999'
+                      options: module.item.viewModel.model.id != '0999'
                           ? module.options ?? []
                           : [],
+                      minHeight: 150,
                     ),
                   ),
               ],

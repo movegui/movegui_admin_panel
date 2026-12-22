@@ -18,7 +18,7 @@ class ServiceConfigCard extends StatelessWidget {
             child: Icon(service.config.icon, color: service.config.color),
           ),
           title: Text(
-            service.title,
+            service.viewModel.title,
             style: Theme.of(
               context,
             ).textTheme.bodyMedium?.copyWith(color: service.config.color),
@@ -26,7 +26,7 @@ class ServiceConfigCard extends StatelessWidget {
             overflow: TextOverflow.ellipsis,
           ),
           subtitle: Text(
-            service.subtitle ?? '',
+            service.viewModel.subtitle ?? '',
             style: Theme.of(
               context,
             ).textTheme.bodySmall?.copyWith(color: service.config.color),
@@ -34,7 +34,7 @@ class ServiceConfigCard extends StatelessWidget {
             overflow: TextOverflow.ellipsis,
           ),
 
-          onTap: service.onTap,
+          onTap: service.viewModel.onTap,
           hoverColor: service.config.color.withValues(alpha: 0.30),
         ),
       ),

@@ -6,14 +6,17 @@ import 'package:movegui_admin_panel/consts/app_colors.dart';
 import 'package:movegui_admin_panel/consts/widget_constants.dart';
 import 'package:movegui_admin_panel/error/message_widget.dart';
 import 'package:movegui_admin_panel/l10n/app_localizations.dart';
-import 'package:movegui_admin_panel/services/form_services/pressing_services_type_form_service.dart';
+import 'package:movegui_admin_panel/models/dashbord_progression_data_model.dart';
+import 'package:movegui_admin_panel/services/dashboard_service.dart';
+import 'package:movegui_admin_panel/services/form_services/form_service.dart';
 import 'package:movegui_admin_panel/services/my_app_functions.dart';
 import 'package:movegui_admin_panel/services/register_services.dart';
 import 'package:movegui_admin_panel/services/seed_service.dart';
+import 'package:movegui_admin_panel/services/types_service.dart';
+import 'package:movegui_admin_panel/util/form_controller.dart';
 import 'package:movegui_admin_panel/util/pressing_service_type_form_controller.dart';
 import 'package:movegui_admin_panel/viewmodels/kpi_view_model.dart';
 import 'package:movegui_admin_panel/viewmodels/module_configuration_item_view_model.dart';
-import 'package:movegui_admin_panel/widgets/app/dashboard/dashboard_header.dart';
 import 'package:movegui_admin_panel/widgets/app/dashboard/dashboard_page.dart';
 import 'package:movegui_admin_panel/widgets/app/pressing/pressing_service_type_list_widget.dart';
 import 'package:movegui_admin_panel/widgets/app/shared/picker/model_picker.dart';
@@ -25,11 +28,17 @@ import 'package:movegui_core/models/laundry/laundry_service_type_model.dart';
 import 'package:movegui_core/models/types_model.dart';
 import 'package:movegui_core/models/widget_info.dart';
 
-class ModelTypesDahsboardPage<M extends TypesModel> extends DashboardPage {
+class ModelTypesDahsboardPage<
+  M extends TypesModel,
+  S extends TypesService<M>,
+  F extends FormController<M>,
+  FS extends FormService<M, F>
+>
+    extends StatelessWidget {
   const ModelTypesDahsboardPage({
     super.key,
-    required super.stats,
-    required super.service,
+    required this.stats,
+    required this.service,
     required this.staticsItems,
     required this.modules,
     required this.types,
@@ -40,20 +49,80 @@ class ModelTypesDahsboardPage<M extends TypesModel> extends DashboardPage {
     required this.onDelete,
     required this.onChangeStatus,
     required this.onRegister,
+    required this.typeService,
+    required this.formService,
   });
   final List<KpiViewModel> staticsItems;
-  final List<ModuleConfigurationItemModel<M>> modules;
+  final List<ModuleConfigurationItemViewModel> modules;
   final List<M> types;
   final M selectedType;
   final ValueChanged<M?> onTypeChange;
   final ValueChanged<String> onSearchChanged;
-  final ValueChanged<ModuleConfigurationItemModel<M>>? onEdit;
-  final ValueChanged<ModuleConfigurationItemModel<M>>? onDelete;
-  final ValueChanged<ModuleConfigurationItemModel<M>>? onChangeStatus;
+  final ValueChanged<ModuleConfigurationItemViewModel>? onEdit;
+  final ValueChanged<ModuleConfigurationItemViewModel>? onDelete;
+  final ValueChanged<ModuleConfigurationItemViewModel>? onChangeStatus;
   final ValueChanged<List<PressingServiceTypeFormController>> onRegister;
+  final DashbordProgressionDataModel stats;
+  final DashboardService service;
+  final S typeService;
+  final FS formService;
 
   @override
   Widget build(BuildContext context) {
+    return DashboardPage(
+      stats: stats,
+      service: service,
+      title: AppLocalizations.of(context)!.pressing_services_types_title,
+      subtitle: AppLocalizations.of(context)!.pressing_services_types_subtitle,
+      buttonText: AppLocalizations.of(context)!.btn_add_pressing_service_type,
+      onPress: () async {
+        final seedService = getIt<SeedService>();
+        final formController = PressingServiceTypeFormController();
+        LaundryServiceTypeModel? serviceTypeDataTest;
+
+        if (seedService.api.env is EnvDev) {
+          serviceTypeDataTest = await seedService.generatePressingTypeModel();
+          formController.setData(serviceTypeDataTest);
+        }
+        await showPressingServicTypeeWidget(
+          controllers: [formController],
+          dialogContext: context,
+        );
+      },
+      navigationBar: _buildFilters(context),
+      pageContent: TypesConfigurationPage<M>(
+        staticsItems: staticsItems,
+        modules: modules,
+        types: types,
+        stats: stats,
+        service: service,
+        selectedType: selectedType,
+        onEdit: (value) async {
+          final model = await typeService.getModelById(
+            value.item.viewModel.id ?? '',
+          );
+          final formController = await formService.getFormController(model);
+          showPressingServicTypeeWidget(
+            controllers: [formController as PressingServiceTypeFormController],
+            dialogContext: context,
+          );
+        },
+
+        onDelete: (value) {
+          MessageWidget.errorMessage(
+            context,
+            AppLocalizations.of(context)!.deactivate_button_title,
+            AppLocalizations.of(context)!.deactivate_button_message,
+            Icon(Icons.error, color: AppColors.error),
+            FlushbarPosition.TOP,
+          );
+        },
+
+        onChangeStatus: onChangeStatus,
+      ),
+    );
+
+    /*
     return Column(
       children: [
         DashboardHeader(
@@ -96,9 +165,11 @@ class ModelTypesDahsboardPage<M extends TypesModel> extends DashboardPage {
             onEdit: (value) async {
               final pressingServicesTypeFormService =
                   getIt<PressingServicesTypeFormService>();
+               
               final formController = await pressingServicesTypeFormService
                   .getFormController(
-                    value.item.model! as LaundryServiceTypeModel,
+                    (value as ModuleConfigurationItemViewModel)
+                        .item.model! as LaundryServiceTypeModel,
                   );
               showPressingServicTypeeWidget(
                 controllers: [formController],
@@ -119,6 +190,7 @@ class ModelTypesDahsboardPage<M extends TypesModel> extends DashboardPage {
         ),
       ],
     );
+    */
   }
 
   Future<void> showPressingServicTypeeWidget({

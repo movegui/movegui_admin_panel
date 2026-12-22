@@ -1,7 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:movegui_admin_panel/l10n/app_localizations.dart';
 import 'package:movegui_admin_panel/responsive.dart';
-import 'package:movegui_admin_panel/widgets/app/shared/util/display_widget_title.dart';
+import 'package:movegui_admin_panel/viewmodels/tab_header_view_model.dart';
+import 'package:movegui_admin_panel/widgets/app/shared/table_header_widget.dart';
 
 class PressingIncompleteTabHeader extends StatelessWidget {
   const PressingIncompleteTabHeader({super.key});
@@ -17,49 +18,37 @@ class PressingIncompleteTabHeader extends StatelessWidget {
   }
 
   Widget buildDesktop(BuildContext context) {
-    return Row(
-      children: [
-        DisplayWidgetTitle(
-          flex: 3,
-          text: AppLocalizations.of(context)!.tab_header_name,
+    return TableHeaderWidget(
+      headerNames: [
+        TabHeaderViewModel(
+          name: AppLocalizations.of(context)!.tab_header_name,
           textAlign: TextAlign.left,
         ),
-
-        DisplayWidgetTitle(
-          flex: 3,
-          text: AppLocalizations.of(context)!.tab_header_problem,
+        TabHeaderViewModel(
+          name: AppLocalizations.of(context)!.tab_header_problem,
         ),
-
-        DisplayWidgetTitle(
-          flex: 1,
-          text: AppLocalizations.of(context)!.tab_header_status_title,
+        TabHeaderViewModel(
+          name: AppLocalizations.of(context)!.tab_header_status_title,
         ),
-        DisplayWidgetTitle(
-          flex: 1,
-          text: AppLocalizations.of(context)!.tab_header_actions,
-          textAlign: TextAlign.end,
+        TabHeaderViewModel(
+          name: AppLocalizations.of(context)!.tab_header_actions,
         ),
       ],
     );
   }
 
   Widget buildMobile(BuildContext context) {
-    return Row(
-      children: [
-        DisplayWidgetTitle(
-          flex: 3,
-          text: AppLocalizations.of(context)!.tab_header_name,
+    return TableHeaderWidget(
+      headerNames: [
+        TabHeaderViewModel(
+          name: AppLocalizations.of(context)!.tab_header_name,
           textAlign: TextAlign.left,
         ),
-
-        DisplayWidgetTitle(
-          flex: 2,
-          text: AppLocalizations.of(context)!.tab_header_problem,
+        TabHeaderViewModel(
+          name: AppLocalizations.of(context)!.tab_header_problem,
         ),
-
-        DisplayWidgetTitle(
-          flex: 2,
-          text: AppLocalizations.of(context)!.tab_header_status_title,
+        TabHeaderViewModel(
+          name: AppLocalizations.of(context)!.tab_header_status_title,
           textAlign: TextAlign.end,
         ),
       ],

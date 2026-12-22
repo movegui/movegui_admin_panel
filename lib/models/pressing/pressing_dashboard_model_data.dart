@@ -1,7 +1,9 @@
-import 'package:movegui_core/models/dashboard/dashboard_model_data.dart';
+import 'package:movegui_admin_panel/models/dashbord_progression_data_model.dart';
+import 'package:movegui_admin_panel/models/progression_data_count_model.dart';
+import 'package:movegui_admin_panel/models/progression_data_model_revenue.dart';
 
-class PressingDashboardModelData extends DashboardModelData {
-  const PressingDashboardModelData({
+class PressingDashboardModelData extends DashbordProgressionDataModel {
+  PressingDashboardModelData({
     required this.totalPressings,
     required this.activePressings,
     required this.inactivePressings,
@@ -23,6 +25,11 @@ class PressingDashboardModelData extends DashboardModelData {
     required super.supermarkets,
     required super.pharmacies,
     required super.totalRevenue,
+    required super.order,
+    required super.customer,
+    required super.establishment,
+    required super.revenue,
+    required super.totalEstablishments,
   });
 
   final int totalPressings;
@@ -56,6 +63,11 @@ class PressingDashboardModelData extends DashboardModelData {
       supermarkets: 0,
       pharmacies: 0,
       totalRevenue: 0,
+      order: ProgressionDataCountModel.empty(),
+      customer: ProgressionDataCountModel.empty(),
+      establishment: ProgressionDataCountModel.empty(),
+      revenue: ProgressionDataModelRevenue.empty(),
+      totalEstablishments: 0,
     );
   }
 }

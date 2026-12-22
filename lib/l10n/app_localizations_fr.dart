@@ -279,7 +279,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get pressing_problem_service_non_configured =>
-      'Aucun service configuré';
+      'Aucun service configuré ou Actif';
 
   @override
   String get pressing_proble_staff_employe => 'Aucun employé assigné';

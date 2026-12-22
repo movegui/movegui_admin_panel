@@ -5,6 +5,7 @@ import 'package:movegui_admin_panel/services/dashboard_service.dart';
 import 'package:movegui_admin_panel/services/register_services.dart';
 import 'package:movegui_admin_panel/services/seed_service.dart';
 import 'package:movegui_admin_panel/viewmodels/order_view_model.dart';
+import 'package:movegui_admin_panel/widgets/app/dashboard/dashboard_builder.dart';
 import 'package:movegui_admin_panel/widgets/app/dashboard/dashboard_page.dart';
 
 class DashboardScreen<M extends OrderViewModel> extends StatefulWidget {
@@ -45,19 +46,11 @@ class DashboardScreenState<M extends OrderViewModel>
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: FutureBuilder<DashbordProgressionDataModel>(
+      body: DashboardBuilder<DashbordProgressionDataModel>(
         future: stats,
-        builder: (context, snapshot) {
-          if (snapshot.connectionState == ConnectionState.waiting) {
-            return const Center(child: CircularProgressIndicator());
-          }
-
-          if (snapshot.hasError) {
-            return Center(child: Text(snapshot.error.toString()));
-          }
-          final stats = snapshot.data ?? DashbordProgressionDataModel.empty();
-          return widget.pageBuilder?.call(stats, service) ??
-              DashboardPage(stats: stats, service: service);
+        builder: (context, data) {
+          return widget.pageBuilder?.call(data, service) ??
+              DashboardPage(stats: data, service: service);
         },
       ),
     );

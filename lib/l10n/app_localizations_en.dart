@@ -275,7 +275,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get pressing_problem_service_non_configured =>
-      'No services configured';
+      'No services configured or Active';
 
   @override
   String get pressing_proble_staff_employe => 'No Employe assigned';

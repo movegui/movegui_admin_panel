@@ -36,6 +36,7 @@ import 'package:movegui_admin_panel/widgets/app/store/store_open_hours_display_w
 import 'package:movegui_admin_panel/widgets/app/store/store_widget.dart';
 import 'package:movegui_admin_panel/widgets/app/users/user_display_widget.dart';
 import 'package:movegui_core/enum/enum_config_type.dart';
+import 'package:movegui_core/enum/enum_establishment_type.dart';
 import 'package:movegui_core/enum/enum_user_role.dart';
 import 'package:movegui_core/models/adress_model.dart';
 import 'package:movegui_core/models/dashboard/dashboard_model_data.dart';
@@ -420,6 +421,10 @@ class PressingFormPageState extends State<PressingFormPage> {
               );
             },
             config: ConfigType.owner,
+            value: '',
+            routename: '',
+            establishmentType: EstablishmentType.laundry,
+            id: '',
           ),
         ),
 
@@ -459,6 +464,10 @@ class PressingFormPageState extends State<PressingFormPage> {
               [],
             ),
             config: ConfigType.manager,
+            value: '',
+            routename: '',
+            establishmentType: EstablishmentType.laundry,
+            id: '',
           ),
         ),
 
@@ -498,6 +507,10 @@ class PressingFormPageState extends State<PressingFormPage> {
               [],
             ),
             config: ConfigType.employe,
+            value: '',
+            routename: '',
+            establishmentType: EstablishmentType.laundry,
+            id: '',
           ),
         ),
 
@@ -548,6 +561,10 @@ class PressingFormPageState extends State<PressingFormPage> {
               [],
             ),
             config: ConfigType.laundry_service,
+            value: '',
+            routename: '',
+            establishmentType: EstablishmentType.laundry,
+            id: '',
           ),
         ),
 
@@ -576,6 +593,10 @@ class PressingFormPageState extends State<PressingFormPage> {
               [],
             ),
             config: ConfigType.open_hours,
+            value: '',
+            routename: '',
+            establishmentType: EstablishmentType.laundry,
+            id: '',
           ),
         ),
       ],

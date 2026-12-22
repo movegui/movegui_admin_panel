@@ -7,34 +7,36 @@ import 'package:movegui_admin_panel/widgets/app/shared/business_analytics_conten
 import 'package:movegui_admin_panel/widgets/app/shared/kpis_content_page.dart';
 
 class DashboardContentPage extends StatelessWidget {
-  final double width;
   final DashbordProgressionDataModel stats;
   final DashboardService service;
   final VoidCallback? onShowCreateMenu;
+  final List<Widget>? childrens;
 
   const DashboardContentPage({
     super.key,
-    required this.width,
     required this.stats,
     required this.service,
     this.onShowCreateMenu,
+    this.childrens,
   });
 
   @override
   Widget build(BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        KpisContentPage(stats: stats),
-        const SizedBox(height: WidgetConstants.sepWidget * 0.5),
-        BusinessAnalyticsContentPage(stats: stats),
-        const SizedBox(height: WidgetConstants.sepWidget * 0.5),
-        ActivitiesContentPage(service: service),
-        const SizedBox(height: WidgetConstants.sepWidget * 0.5),
-        /*
+      children:
+          childrens ??
+          [
+            KpisContentPage(stats: stats),
+            const SizedBox(height: WidgetConstants.sepWidget * 0.5),
+            BusinessAnalyticsContentPage(stats: stats),
+            const SizedBox(height: WidgetConstants.sepWidget * 0.5),
+            ActivitiesContentPage(service: service),
+            const SizedBox(height: WidgetConstants.sepWidget * 0.5),
+            /*
         MonitorContentPage(onShowCreateMenu: onShowCreateMenu),
         */
-      ],
+          ],
     );
   }
 }

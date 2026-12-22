@@ -28,14 +28,14 @@ class TypesConfigurationPage<M extends TypesModel> extends StatelessWidget {
 
   final List<LaundryServiceTypeModel>? selectedTypes;
   final List<KpiViewModel> staticsItems;
-  final List<ModuleConfigurationItemModel<M>> modules;
+  final List<ModuleConfigurationItemViewModel> modules;
   final List<M> types;
   final DashboardModelData stats;
   final DashboardService service;
   final M? selectedType;
-  final ValueChanged<ModuleConfigurationItemModel<M>>? onEdit;
-  final ValueChanged<ModuleConfigurationItemModel<M>>? onDelete;
-  final ValueChanged<ModuleConfigurationItemModel<M>>? onChangeStatus;
+  final ValueChanged<ModuleConfigurationItemViewModel>? onEdit;
+  final ValueChanged<ModuleConfigurationItemViewModel>? onDelete;
+  final ValueChanged<ModuleConfigurationItemViewModel>? onChangeStatus;
 
   @override
   Widget build(BuildContext context) {

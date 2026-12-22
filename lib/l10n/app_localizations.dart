@@ -589,7 +589,7 @@ abstract class AppLocalizations {
   /// No description provided for @pressing_problem_service_non_configured.
   ///
   /// In en, this message translates to:
-  /// **'No services configured'**
+  /// **'No services configured or Active'**
   String get pressing_problem_service_non_configured;
 
   /// No description provided for @pressing_proble_staff_employe.

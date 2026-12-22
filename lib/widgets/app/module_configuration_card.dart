@@ -10,20 +10,20 @@ class ModuleConfigurationCard extends StatelessWidget {
     required this.module,
     this.actions,
     this.options,
+    this.minHeight,
   });
 
-  final ModuleConfigurationItemModel module;
+  final ModuleConfigurationItemViewModel module;
   final Widget? actions;
   final List<Widget>? options;
+  final double? minHeight;
 
   @override
   Widget build(BuildContext context) {
-    final bool isActive = module.item.model != null
-        ? (module.item.isActive == true && module.item.model?.isActive == true)
-        : module.item.isActive == true;
+    final bool isActive = module.item.viewModel.model.isActive ?? false;
 
     return Container(
-      constraints: const BoxConstraints(minHeight: 170),
+      constraints: BoxConstraints(minHeight: minHeight ?? 170),
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: Colors.white,
@@ -45,7 +45,7 @@ class ModuleConfigurationCard extends StatelessWidget {
             children: [
               Expanded(
                 child: Text(
-                  module.item.name,
+                  module.item.viewModel.title,
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                   style: const TextStyle(
@@ -60,12 +60,9 @@ class ModuleConfigurationCard extends StatelessWidget {
             ],
           ),
 
-          // ==========================================
-          // DESCRIPTION
-          // ==========================================
-          if (module.item.description?.isNotEmpty == true) ...[
+          if (module.item.viewModel.subtitle?.isNotEmpty == true) ...[
             Text(
-              module.item.description!,
+              module.item.viewModel.subtitle!,
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
               style: const TextStyle(
@@ -108,11 +105,11 @@ class ModuleConfigurationCard extends StatelessWidget {
 
               actions ??
                   ElevatedButton(
-                    onPressed: module.item.isActive == true
-                        ? module.onPressed
+                    onPressed: isActive == true
+                        ? module.item.viewModel.onTap
                         : null,
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: module.item.isActive ?? false
+                      backgroundColor: isActive
                           ? Theme.of(context).primaryColor
                           : AppColors.disabled,
                       foregroundColor: Colors.white,

@@ -4,8 +4,9 @@ import 'package:movegui_admin_panel/consts/route_constants.dart';
 import 'package:movegui_admin_panel/l10n/app_localizations.dart';
 import 'package:movegui_admin_panel/models/incomplete_module_configuration_model.dart';
 import 'package:movegui_admin_panel/responsive.dart';
-import 'package:movegui_admin_panel/widgets/util/button_widget.dart';
+import 'package:movegui_admin_panel/widgets/app/pressing/pressing_configuration_status_badge.dart';
 import 'package:movegui_admin_panel/widgets/app/shared/util/display_widget.dart';
+import 'package:movegui_admin_panel/widgets/util/button_widget.dart';
 import 'package:movegui_core/models/widget_info.dart';
 
 class PressingIncompletTabRowWidget extends StatelessWidget {
@@ -14,16 +15,17 @@ class PressingIncompletTabRowWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
-      decoration: BoxDecoration(
-        border: Border(
-          bottom: BorderSide(color: Colors.grey.withValues(alpha: 0.12)),
+    return Material(
+      color: Colors.transparent,
+      child: Ink(
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(12),
         ),
+        child: Responsive.isDesktop(context)
+            ? buildDesktop(context)
+            : buildMobile(context),
       ),
-      child: Responsive.isDesktop(context)
-          ? buildDesktop(context)
-          : buildMobile(context),
     );
   }
 
@@ -31,53 +33,44 @@ class PressingIncompletTabRowWidget extends StatelessWidget {
     return ListTile(
       title: Row(
         children: [
-          // SERVICE
           Expanded(
-            flex: 12,
-            child: Row(
-              children: [
-                Expanded(
-                  flex: 3,
-                  child: DisplayWidget(
-                    text: moduleItem.store.name,
-                    textAlign: TextAlign.left,
-                  ),
-                ),
-
-                Expanded(
-                  flex: 3,
-                  child: DisplayWidget(text: moduleItem.problem),
-                ),
-
-                Expanded(
-                  flex: 2,
-                  child: DisplayWidget(
-                    text: (moduleItem.store.isComplete == true)
-                        ? AppLocalizations.of(context)!.complete
-                        : AppLocalizations.of(context)!.incomplete,
-                  ),
-                ),
-
-                Expanded(
-                  flex: 2,
-                  child: ButtonWidget(
-                    onPressed: (item) async {
-                      context.push(
-                        '${RouteConstants.PRESSING_EDIT_ROUTE}/${moduleItem.store.id}',
-                      );
-                    },
-                    buttonItem: WidgetInfo(
-                      title: AppLocalizations.of(context)!.btn_configure,
-                      enabled: true,
-                      routeName: '',
-                    ),
-                  ),
-                ),
-              ],
+            child: DisplayWidget(
+              text: moduleItem.store.name,
+              textAlign: TextAlign.left,
             ),
           ),
+          Expanded(child: DisplayWidget(text: moduleItem.problem)),
 
-          // PRIX
+          Expanded(
+            child: Center(
+              child: PressingConfigurationStatusBadge(
+                isComplete:
+                    moduleItem.store.isComplete == true &&
+                    moduleItem.status == false,
+              ),
+            ),
+          ),
+          Expanded(
+            child: Align(
+              alignment: Alignment.center,
+              child: SizedBox(
+                width: 180,
+                height: 48,
+                child: ButtonWidget(
+                  onPressed: (item) async {
+                    context.push(
+                      '${RouteConstants.PRESSING_EDIT_ROUTE}/${moduleItem.store.id}',
+                    );
+                  },
+                  buttonItem: WidgetInfo(
+                    title: AppLocalizations.of(context)!.btn_configure,
+                    enabled: true,
+                    routeName: '',
+                  ),
+                ),
+              ),
+            ),
+          ),
         ],
       ),
       onTap: () {
@@ -92,37 +85,13 @@ class PressingIncompletTabRowWidget extends StatelessWidget {
     return ListTile(
       title: Row(
         children: [
-          // SERVICE
-          Expanded(
-            flex: 12,
-            child: Row(
-              children: [
-                Expanded(
-                  flex: 3,
-                  child: DisplayWidget(
-                    text: moduleItem.store.name,
-                    textAlign: TextAlign.left,
-                  ),
-                ),
-
-                Expanded(
-                  flex: 2,
-                  child: DisplayWidget(text: moduleItem.problem),
-                ),
-
-                Expanded(
-                  flex: 2,
-                  child: DisplayWidget(
-                    text: moduleItem.store.isComplete == true
-                        ? AppLocalizations.of(context)!.complete
-                        : AppLocalizations.of(context)!.incomplete,
-                  ),
-                ),
-              ],
-            ),
+          DisplayWidget(text: moduleItem.store.name, textAlign: TextAlign.left),
+          DisplayWidget(text: moduleItem.problem),
+          DisplayWidget(
+            text: (moduleItem.store.isComplete == true)
+                ? AppLocalizations.of(context)!.complete
+                : AppLocalizations.of(context)!.incomplete,
           ),
-
-          // PRIX
         ],
       ),
       onTap: () {

@@ -170,7 +170,7 @@
     "@pressing_service_empty_subtitle": {},
     "pressing_problem_hours_non_configured": "Schedules not configured",
     "@pressing_problem_hours_non_configured": {},
-    "pressing_problem_service_non_configured": "No services configured",
+    "pressing_problem_service_non_configured": "No services configured or Active",
     "pressing_proble_staff_employe": "No Employe assigned",
     "@pressing_proble_staff_employe": {},
     "pressing_proble_staff_manager": "No Manager assigned",

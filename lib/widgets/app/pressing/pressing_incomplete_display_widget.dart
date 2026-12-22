@@ -12,15 +12,13 @@ class PressingIncompleteDisplayWidget<S extends EstablishmentModel>
 
   @override
   Widget build(BuildContext context) {
-    return Card(
-      child: Column(
-        children: [
-          PressingIncompleteTabHeader(),
-          ...items.map(
-            (pressing) => PressingIncompletTabRowWidget(moduleItem: pressing),
-          ),
-        ],
-      ),
+    return Column(
+      children: [
+        PressingIncompleteTabHeader(),
+        ...items.map(
+          (pressing) => PressingIncompletTabRowWidget(moduleItem: pressing),
+        ),
+      ],
     );
   }
 }

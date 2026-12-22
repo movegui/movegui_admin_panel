@@ -9,12 +9,13 @@ import 'package:movegui_admin_panel/services/form_services/pressing_services_typ
 import 'package:movegui_admin_panel/services/pressing_services_types_service.dart';
 import 'package:movegui_admin_panel/services/register_services.dart';
 import 'package:movegui_admin_panel/util/pressing_service_type_form_controller.dart';
+import 'package:movegui_admin_panel/viewmodels/config_view_model.dart';
 import 'package:movegui_admin_panel/viewmodels/kpi_view_model.dart';
 import 'package:movegui_admin_panel/viewmodels/module_configuration_item_view_model.dart';
 import 'package:movegui_admin_panel/widgets/app/pressing/dashboard/model_types_dahsboard_page.dart';
+import 'package:movegui_core/enum/enum_config_type.dart';
+import 'package:movegui_core/enum/enum_establishment_type.dart';
 import 'package:movegui_core/enum/enum_kpi_type.dart';
-import 'package:movegui_core/enum/enum_module_type.dart';
-import 'package:movegui_core/models/dashboard/module_item.dart';
 import 'package:movegui_core/models/laundry/laundry_service_type_model.dart';
 
 class PressingServicesTypesScreen extends DashboardScreen {
@@ -76,17 +77,30 @@ class _PressingDashboardLoaderState extends State<_PressingDashboardLoader> {
 
         final data = snapshot.data!;
         final normalizedSearch = searchText.trim().toLowerCase();
-        final visibleModules = (data.modules ?? []).where((module) {
-          final matchesType =
-              selectedType.id == '0999' || module.item.id == selectedType.id;
-          final matchesSearch =
-              normalizedSearch.isEmpty ||
-              module.item.name.toLowerCase().contains(normalizedSearch) ||
-              module.item.description!.toLowerCase().contains(normalizedSearch);
-          return matchesType && matchesSearch;
-        }).toList();
+        final visibleModules = (data.modules ?? [])
+            .whereType<ModuleConfigurationItemViewModel>()
+            .where((module) {
+              final matchesType =
+                  selectedType.id == '0999' ||
+                  module.item.viewModel.model.id == selectedType.id;
+              final matchesSearch =
+                  normalizedSearch.isEmpty ||
+                  module.item.viewModel.title.toLowerCase().contains(
+                    normalizedSearch,
+                  ) ||
+                  module.item.viewModel.subtitle!.toLowerCase().contains(
+                    normalizedSearch,
+                  );
+              return matchesType && matchesSearch;
+            })
+            .toList();
 
-        return ModelTypesDahsboardPage<LaundryServiceTypeModel>(
+        return ModelTypesDahsboardPage<
+          LaundryServiceTypeModel,
+          PressingServicesTypesService,
+          PressingServiceTypeFormController,
+          PressingServicesTypeFormService
+        >(
           stats: widget.stats,
           service: widget.service,
           staticsItems: data.staticsItems ?? [],
@@ -104,17 +118,14 @@ class _PressingDashboardLoaderState extends State<_PressingDashboardLoader> {
               searchText = value;
             });
           },
-          onEdit:
-              (ModuleConfigurationItemModel<LaundryServiceTypeModel> value) {},
-          onDelete:
-              (ModuleConfigurationItemModel<LaundryServiceTypeModel> value) {},
-          onChangeStatus:
-              (ModuleConfigurationItemModel<LaundryServiceTypeModel> module) {
-                setState(() {
-                  module.item.model?.isActive =
-                      !(module.item.model!.isActive ?? false);
-                });
-              },
+          onEdit: (ModuleConfigurationItemViewModel value) {},
+          onDelete: (ModuleConfigurationItemViewModel value) {},
+          onChangeStatus: (ModuleConfigurationItemViewModel module) {
+            setState(() {
+              module.item.viewModel.model.isActive =
+                  !(module.item.viewModel.model.isActive ?? false);
+            });
+          },
           onRegister:
               (List<PressingServiceTypeFormController> controllers) async {
                 final addedTypes = await pressingServicesTypeFormService
@@ -134,16 +145,11 @@ class _PressingDashboardLoaderState extends State<_PressingDashboardLoader> {
 
                   final modulesById = {
                     for (final module
-                        in data.modules ??
-                            <
-                              ModuleConfigurationItemModel<
-                                LaundryServiceTypeModel
-                              >
-                            >[])
-                      module.item.id: module,
+                        in data.modules ?? <ModuleConfigurationItemViewModel>[])
+                      module.item.viewModel.model.id: module,
                   };
                   for (final module in addedModules) {
-                    modulesById[module.item.id] = module;
+                    modulesById[module.item.viewModel.model.id] = module;
                   }
 
                   setState(() {
@@ -156,6 +162,8 @@ class _PressingDashboardLoaderState extends State<_PressingDashboardLoader> {
                   });
                 }
               },
+          typeService: getIt<PressingServicesTypesService>(),
+          formService: getIt<PressingServicesTypeFormService>(),
         );
       },
     );
@@ -205,11 +213,25 @@ class _PressingDashboardLoaderState extends State<_PressingDashboardLoader> {
     return types;
   }
 
-  Future<List<ModuleConfigurationItemModel<LaundryServiceTypeModel>>>
-  getModules(List<LaundryServiceTypeModel> servicesTypes) async {
+  Future<List<ModuleConfigurationItemViewModel>> getModules(
+    List<LaundryServiceTypeModel> servicesTypes,
+  ) async {
     return servicesTypes
         .map(
-          (type) => ModuleConfigurationItemModel<LaundryServiceTypeModel>(
+          (type) => ModuleConfigurationItemViewModel(
+            item: ConfigViewModel(
+              title: type.name,
+              subtitle: type.description ?? '',
+              isActive: type.isActive ?? false,
+              onTap: () {},
+              config: ConfigType.laundry_service,
+              value: '${type.servicesCount}',
+              routename: '',
+              establishmentType: EstablishmentType.laundry,
+              id: type.id,
+            ),
+
+            /*
             item: ModuleItem(
               id: type.id,
               name: type.name,
@@ -224,6 +246,7 @@ class _PressingDashboardLoaderState extends State<_PressingDashboardLoader> {
               */
               type: ModuleType.config,
             ),
+            */
             valueLabel: AppLocalizations.of(context)!.store_services_title,
             buttonLabel: '',
             options: [

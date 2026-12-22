@@ -1,20 +1,18 @@
 import 'package:flutter/painting.dart';
 import 'package:movegui_admin_panel/viewmodels/module_item_view_model.dart';
 import 'package:movegui_core/enum/enum_config_type.dart';
+import 'package:movegui_core/enum/enum_establishment_type.dart';
 import 'package:movegui_core/enum/enum_module_type.dart';
 
-class ConfigViewModel extends ModuleItemViewModel {
+class ConfigViewModel {
+  final ModuleItemViewModel viewModel;
   final ConfigType config;
+  final EstablishmentType establishmentType;
 
   ConfigViewModel._({
+    required this.viewModel,
     required this.config,
-    required super.title,
-    required super.routeName,
-    required super.value,
-    required super.moduleType,
-    required super.isActive,
-    super.onTap,
-    super.subtitle,
+    required this.establishmentType,
   });
 
   factory ConfigViewModel({
@@ -23,14 +21,22 @@ class ConfigViewModel extends ModuleItemViewModel {
     required bool isActive,
     required VoidCallback onTap,
     required ConfigType config,
+    required String value,
+    required String routename,
+    required EstablishmentType establishmentType,
+    required String id,
   }) => ConfigViewModel._(
-    title: title,
-    routeName: '',
-    value: '',
-    moduleType: ModuleType.config,
-    isActive: isActive,
-    onTap: onTap,
-    subtitle: subtitle,
+    viewModel: ModuleItemViewModel(
+      title: title,
+      routeName: routename,
+      value: value,
+      moduleType: ModuleType.config,
+      isActive: isActive,
+      onTap: onTap,
+      subtitle: subtitle,
+      id: id,
+    ),
     config: config,
+    establishmentType: establishmentType,
   );
 }
