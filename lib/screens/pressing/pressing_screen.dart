@@ -288,15 +288,15 @@ class _PressingDashboardLoaderState extends State<_PressingDashboardLoader> {
             '$problems ${AppLocalizations.of(context)!.pressing_problem_service_non_configured}';
       }
       if (!PressingCompletion.hasConfiguredStaff(staff)) {
-        if (!PressingCompletion.hasRole(staff, UserRole.Employe)) {
+        if (!PressingCompletion.hasRole(staff, UserRole.User)) {
           problems =
               '$problems ${AppLocalizations.of(context)!.pressing_proble_staff_employe}';
         }
-        if (!PressingCompletion.hasRole(staff, UserRole.Manager)) {
+        if (!PressingCompletion.hasRole(staff, UserRole.User)) {
           problems =
               '$problems ${AppLocalizations.of(context)!.pressing_proble_staff_manager}';
         }
-        if (!PressingCompletion.hasRole(staff, UserRole.Employe)) {
+        if (!PressingCompletion.hasRole(staff, UserRole.User)) {
           problems =
               '$problems ${AppLocalizations.of(context)!.pressing_proble_staff_owner}';
         }

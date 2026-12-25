@@ -10,7 +10,10 @@ class EditPressingScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MainPage(
-      sideWidget: DashBoardSideMenu(),
+      sideWidget: DashBoardSideMenu(
+        platformPermissions: {},
+        establishmentPermissions: {},
+      ),
       mainWidget: PressingFormPage(pressingId: pressingId),
     );
   }

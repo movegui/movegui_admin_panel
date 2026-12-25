@@ -239,7 +239,7 @@ class UserDisplayWidgetState extends State<UserDisplayWidget> {
                   routeName: '',
                   onTap: () async {
                     _createUser(
-                      role: UserRole.Owner,
+                      role: UserRole.User,
                       context: context,
                       title: title,
                       subTitle: subTitle,
@@ -255,7 +255,7 @@ class UserDisplayWidgetState extends State<UserDisplayWidget> {
                   routeName: '',
                   onTap: () async {
                     _createUser(
-                      role: UserRole.Manager,
+                      role: UserRole.User,
                       context: context,
                       title: title,
                       subTitle: subTitle,

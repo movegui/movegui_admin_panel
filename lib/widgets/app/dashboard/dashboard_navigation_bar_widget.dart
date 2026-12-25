@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:movegui_admin_panel/widgets/app/menu/menu_item.dart';
+import 'package:movegui_admin_panel/viewmodels/menu_item_view_model.dart';
 
 class DashboardNavigationBarWidget extends StatefulWidget {
   const DashboardNavigationBarWidget({
@@ -9,7 +9,7 @@ class DashboardNavigationBarWidget extends StatefulWidget {
     this.onSelected,
   });
 
-  final List<MenuItem> items;
+  final List<MenuItemViewModel> items;
   final int initialIndex;
   final ValueChanged<int>? onSelected;
 
@@ -97,7 +97,7 @@ class _DashboardNavigationBarWidgetState
                   ),
                 ),
                 child: Text(
-                  widget.items[index].title,
+                  widget.items[index].viewModel.title,
                   style: TextStyle(
                     fontSize: 13,
                     fontWeight: FontWeight.w600,

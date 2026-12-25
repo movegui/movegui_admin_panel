@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:movegui_admin_panel/consts/app_colors.dart';
 import 'package:movegui_admin_panel/error/message_widget.dart';
 import 'package:movegui_admin_panel/l10n/app_localizations.dart';
-import 'package:movegui_admin_panel/widgets/app/menu/menu_item.dart';
+import 'package:movegui_admin_panel/viewmodels/menu_item_view_model.dart';
 
 class MenuItemWidget extends StatelessWidget {
   const MenuItemWidget({
@@ -18,12 +18,12 @@ class MenuItemWidget extends StatelessWidget {
     this.depth = 0,
   });
 
-  final MenuItem menuItem;
+  final MenuItemViewModel menuItem;
   final bool isCollapsed;
   final Map<String, bool> expandedItems;
   final String expansionKey;
   final void Function(String key, bool value) onExpanded;
-  final ValueChanged<MenuItem> onNavigate;
+  final ValueChanged<MenuItemViewModel> onNavigate;
   final String selected;
   final int depth;
 
@@ -32,8 +32,8 @@ class MenuItemWidget extends StatelessWidget {
   // bool get isSelected => _containsSelected(menuItem);
 
   bool get isSelected =>
-      selected == menuItem.route ||
-      selected.toLowerCase() == menuItem.title.toLowerCase();
+      selected == menuItem.route.routeName ||
+      selected.toLowerCase() == menuItem.viewModel.title.toLowerCase();
 
   /*
 
@@ -99,17 +99,19 @@ class MenuItemWidget extends StatelessWidget {
                     leading: Icon(
                       menuItem.icon,
                       size: 21,
-                      color: menuItem.enabled ? foregroundColor : disabledColor,
+                      color: menuItem.viewModel.enabled
+                          ? foregroundColor
+                          : disabledColor,
                     ),
 
                     title: isCollapsed
                         ? null
                         : Text(
-                            menuItem.title,
+                            menuItem.viewModel.title,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(
-                              color: menuItem.enabled
+                              color: menuItem.viewModel.enabled
                                   ? foregroundColor
                                   : disabledColor,
                               fontSize: 14,
@@ -124,7 +126,7 @@ class MenuItemWidget extends StatelessWidget {
                             isExpanded
                                 ? Icons.keyboard_arrow_down_rounded
                                 : Icons.chevron_right_rounded,
-                            color: menuItem.enabled
+                            color: menuItem.viewModel.enabled
                                 ? foregroundColor
                                 : disabledColor,
                             size: 20,
@@ -133,7 +135,7 @@ class MenuItemWidget extends StatelessWidget {
 
                     // Logique conservée exactement.
                     onTap: () async {
-                      if (!menuItem.enabled) {
+                      if (!menuItem.viewModel.enabled) {
                         await notImplemented(context);
                         return;
                       }
@@ -141,7 +143,7 @@ class MenuItemWidget extends StatelessWidget {
                       if (menuItem.hasChildren && !isCollapsed) {
                         onExpanded(expansionKey, !isExpanded);
                       } else {
-                        menuItem.onTap?.call();
+                        menuItem.viewModel.onTap?.call();
                         onNavigate(menuItem);
                       }
                     },
@@ -165,7 +167,8 @@ class MenuItemWidget extends StatelessWidget {
                           menuItem: child,
                           isCollapsed: false,
                           expandedItems: expandedItems,
-                          expansionKey: '$expansionKey/${child.title}',
+                          expansionKey:
+                              '$expansionKey/${child.viewModel.title}',
                           onExpanded: onExpanded,
                           onNavigate: onNavigate,
                           selected: selected,

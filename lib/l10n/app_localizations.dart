@@ -1150,6 +1150,54 @@ abstract class AppLocalizations {
   /// **'Please enter a duration'**
   String get tooltip_duree_invalide;
 
+  /// No description provided for @tooltip_dashboard_menu_overview.
+  ///
+  /// In en, this message translates to:
+  /// **'Dashboard overview'**
+  String get tooltip_dashboard_menu_overview;
+
+  /// No description provided for @tooltip_dashboard_menu_marketplace.
+  ///
+  /// In en, this message translates to:
+  /// **'Access the marketplace'**
+  String get tooltip_dashboard_menu_marketplace;
+
+  /// No description provided for @tooltip_dashboard_menu_establishments.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage establishments'**
+  String get tooltip_dashboard_menu_establishments;
+
+  /// No description provided for @tooltip_dashboard_menu_all_establishments.
+  ///
+  /// In en, this message translates to:
+  /// **'View all establishments'**
+  String get tooltip_dashboard_menu_all_establishments;
+
+  /// No description provided for @tooltip_dashboard_menu_pressings.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage dry cleaners'**
+  String get tooltip_dashboard_menu_pressings;
+
+  /// No description provided for @tooltip_dashboard_menu_all_pressings.
+  ///
+  /// In en, this message translates to:
+  /// **'View all dry cleaners'**
+  String get tooltip_dashboard_menu_all_pressings;
+
+  /// No description provided for @tooltip_dashboard_menu_add_pressing.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a new dry cleaner'**
+  String get tooltip_dashboard_menu_add_pressing;
+
+  /// No description provided for @tooltip_dashboard_menu_service_types.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage service types'**
+  String get tooltip_dashboard_menu_service_types;
+
   /// No description provided for @label_login_facebook.
   ///
   /// In en, this message translates to:
@@ -3321,6 +3369,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'System'**
   String get system;
+
+  /// No description provided for @no_authorization_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Access Denied'**
+  String get no_authorization_title;
 }
 
 class _AppLocalizationsDelegate

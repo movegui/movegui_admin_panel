@@ -11,7 +11,7 @@ class AddDriverWidget extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     return Scaffold(
       body: RegisterScreen(
-        role: UserRole.Driver,
+        role: UserRole.User,
         title: AppLocalizations.of(context)!.register_driver_title,
       ),
     );

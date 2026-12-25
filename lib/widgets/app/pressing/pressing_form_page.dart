@@ -113,9 +113,9 @@ class PressingFormPageState extends State<PressingFormPage> {
   Future<void> loadDatatest() async {
     if (seedService.api.env is EnvDev && !widget.isEditing) {
       final service = await seedService.getGeneratedPressingService();
-      final owner = await seedService.getGeneratedUserModel(UserRole.Owner);
+      final owner = await seedService.getGeneratedUserModel(UserRole.User);
       final employe = await seedService.getGeneratedUserModel(UserRole.Employe);
-      final manager = await seedService.getGeneratedUserModel(UserRole.Manager);
+      final manager = await seedService.getGeneratedUserModel(UserRole.User);
 
       final pressingTestData = await seedService.generatePressing();
 
@@ -365,10 +365,8 @@ class PressingFormPageState extends State<PressingFormPage> {
     List<UserModel> users,
     List<LaundryCatalogItemModel> servicesModels,
   ) {
-    final owners = users.where((elem) => elem.role == UserRole.Owner).toList();
-    final managers = users
-        .where((elem) => elem.role == UserRole.Manager)
-        .toList();
+    final owners = users.where((elem) => elem.role == UserRole.User).toList();
+    final managers = users.where((elem) => elem.role == UserRole.User).toList();
     final employees = users
         .where((elem) => elem.role == UserRole.Employe)
         .toList();

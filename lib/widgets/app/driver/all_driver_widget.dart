@@ -24,7 +24,7 @@ class AllDriverWidgetState extends State<AllDriverWidget> {
   }
 
   Future<void> initList() async {
-    final allUsers = await userService.getAllModelsByRole(UserRole.Driver);
+    final allUsers = await userService.getAllModelsByRole(UserRole.User);
     setState(() {
       users = allUsers;
     });

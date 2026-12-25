@@ -97,13 +97,13 @@ class _PressingDashboardLoaderState extends State<_PressingDashboardLoader> {
     List<UserModel>? staff,
   ) async {
     final totalEmployes = (staff ?? [])
-        .where((elem) => elem.role == UserRole.Employe)
+        .where((elem) => elem.role == UserRole.User)
         .length;
     final totalsManagers = (staff ?? [])
-        .where((elem) => elem.role == UserRole.Manager)
+        .where((elem) => elem.role == UserRole.User)
         .length;
     final totalsOwners = (staff ?? [])
-        .where((elem) => elem.role == UserRole.Owner)
+        .where((elem) => elem.role == UserRole.User)
         .length;
     final totalServices = services.length;
     final totalActifsServices = services

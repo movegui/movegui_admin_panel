@@ -147,7 +147,7 @@ class PressingSubmitHandler
             establishmentType: savedPressing.establishmentType,
             roles: EstablishmentRole.values
                 .where((role) => role.name == userModel.role.name)
-                .toList(),
+                .toSet(),
             id: Uuid().v4(),
             name: '${userModel.name}_${userModel.role.name}',
             createdAt: DateTime.now(),

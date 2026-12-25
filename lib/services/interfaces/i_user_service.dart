@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:movegui_core/enum/enum_platform_permission.dart';
 import 'package:movegui_core/enum/enum_user_role.dart';
 import 'package:movegui_core/models/adress_model.dart';
 import 'package:movegui_core/models/user/user_model.dart';
@@ -18,7 +19,7 @@ abstract class IUserService {
   Future<List<UserModel?>> getSuperAdmins();
   //Future<void> setAdminRole(BuildContext context, String uid);
   Future<void> setUserRole(BuildContext context, String uid, String role);
-  Future<bool> isAuthorize(UserModel? user);
+  bool isAuthorize(UserModel? user, Set<PlatformPermission> permissions);
   Future<bool> isSuperUser(BuildContext context, WidgetRef ref);
   Future<UserModel?> getCurrentUserByMail(String email, WidgetRef ref);
   Future<UserModel?> createUser(

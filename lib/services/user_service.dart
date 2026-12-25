@@ -7,12 +7,14 @@ import 'package:http/http.dart' as http;
 import 'package:movegui_admin_panel/consts/app_colors.dart';
 import 'package:movegui_admin_panel/error/message_widget.dart';
 import 'package:movegui_admin_panel/exception/app_exception.dart';
+import 'package:movegui_admin_panel/extension/user_role_permissions.dart';
 import 'package:movegui_admin_panel/l10n/app_localizations.dart';
 import 'package:movegui_admin_panel/providers/providers.dart';
 import 'package:movegui_admin_panel/services/interfaces/i_user_service.dart';
 import 'package:movegui_admin_panel/services/model_service.dart';
 import 'package:movegui_admin_panel/viewmodels/user_view_model.dart';
 import 'package:movegui_core/consts/movegui_collections.dart';
+import 'package:movegui_core/enum/enum_platform_permission.dart';
 import 'package:movegui_core/enum/enum_user_role.dart';
 import 'package:movegui_core/models/adress_model.dart';
 import 'package:movegui_core/models/person_model.dart';
@@ -92,6 +94,7 @@ class UserService extends ModelService<UserModel> implements IUserService {
     return UserModel.fromJson(snapshot.docs.first.data());
   }
 
+  /*
   Future<UserModel> getById(String id) async {
     final snapshot = await FirebaseFirestore.instance
         .collection(getCollectionName())
@@ -103,6 +106,7 @@ class UserService extends ModelService<UserModel> implements IUserService {
     }
     return UserModel.fromJson(snapshot.data()!);
   }
+  */
 
   @override
   Future<void> update(UserModel model) async {
@@ -193,9 +197,8 @@ class UserService extends ModelService<UserModel> implements IUserService {
         final currentUser = ref.watch(userProviderState).user;
         if (currentUser != null) return currentUser;
         final user = FirebaseAuth.instance.currentUser;
-
         if (user != null) {
-          final userModel = await getById(user.uid);
+          final userModel = await getModelById(user.uid);
           if (userModel.id == user.uid) {
             final idTokenResult = await user.getIdTokenResult(true);
             final role = idTokenResult.claims?['role'];
@@ -218,6 +221,7 @@ class UserService extends ModelService<UserModel> implements IUserService {
         */
       }
     } on NotDataFoundException catch (e) {
+      Text('No Data found');
       throw NotDataFoundException(message: e.message);
     }
 
@@ -288,6 +292,52 @@ class UserService extends ModelService<UserModel> implements IUserService {
   }
 
   @override
+  bool isAuthorize(UserModel? user, Set<PlatformPermission> permissions) {
+    if (user == null) return false;
+
+    const authorizedRoles = {
+      UserRole.SuperAdmin,
+      UserRole.Admin,
+      UserRole.Employe,
+      UserRole.Support,
+    };
+
+    final roles = {user.role, ...user.roles};
+
+    final userPermissions = roles
+        .where((role) => authorizedRoles.contains(role))
+        .expand((role) => role.permissions)
+        .toSet();
+
+    return userPermissions.containsAll(permissions);
+  }
+
+  /*
+  @override
+  Future<bool> isAuthorize(
+    UserModel? user,
+   Set<PlatformPermission> permissions,
+  ) async {
+    if (user == null) return false;
+
+    const authorizedRoles = {
+      UserRole.SuperAdmin,
+      UserRole.Admin,
+      UserRole.Employe,
+      UserRole.Support,
+    };
+
+    final roles = {user.role, ...user.roles};
+
+    return roles.any(
+      (role) =>
+          authorizedRoles.contains(role) && role.hasPermission(permission),
+    );
+  }
+  */
+
+  /*
+  @override
   Future<bool> isAuthorize(UserModel? user) async {
     if (user == null) return false;
     if (user.role == UserRole.SuperAdmin ||
@@ -297,6 +347,7 @@ class UserService extends ModelService<UserModel> implements IUserService {
     }
     return false;
   }
+  */
 
   @override
   Future<bool> isSuperUser(BuildContext context, WidgetRef ref) async {
@@ -539,5 +590,10 @@ class UserService extends ModelService<UserModel> implements IUserService {
     }
 
     return UserViewModel.fromJson(data);
+  }
+
+  void logout(WidgetRef ref) {
+    FirebaseAuth.instance.signOut();
+    ref.read(userProviderState).setUser(null);
   }
 }

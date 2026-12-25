@@ -25,7 +25,7 @@ class AllEmployeWidgetState extends State<AllManagerWidget> {
   }
 
   Future<void> initList() async {
-    final allUsers = await userService.getAllModelsByRole(UserRole.Manager);
+    final allUsers = await userService.getAllModelsByRole(UserRole.User);
     setState(() {
       users = allUsers;
     });

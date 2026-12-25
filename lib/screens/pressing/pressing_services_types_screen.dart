@@ -1,8 +1,11 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:movegui_admin_panel/extension/user_role_permissions.dart';
 import 'package:movegui_admin_panel/l10n/app_localizations.dart';
 import 'package:movegui_admin_panel/models/dashbord_progression_data_model.dart';
 import 'package:movegui_admin_panel/models/services_types_dashboard_model.dart';
 import 'package:movegui_admin_panel/models/services_types_dashboard_model_data.dart';
+import 'package:movegui_admin_panel/providers/providers.dart';
 import 'package:movegui_admin_panel/screens/dashboard_screen.dart';
 import 'package:movegui_admin_panel/services/dashboard_service.dart';
 import 'package:movegui_admin_panel/services/form_services/pressing_services_type_form_service.dart';
@@ -13,31 +16,39 @@ import 'package:movegui_admin_panel/viewmodels/config_view_model.dart';
 import 'package:movegui_admin_panel/viewmodels/kpi_view_model.dart';
 import 'package:movegui_admin_panel/viewmodels/module_configuration_item_view_model.dart';
 import 'package:movegui_admin_panel/widgets/app/pressing/dashboard/model_types_dahsboard_page.dart';
+import 'package:movegui_admin_panel/widgets/app/widget_403.dart';
 import 'package:movegui_core/enum/enum_config_type.dart';
 import 'package:movegui_core/enum/enum_establishment_type.dart';
 import 'package:movegui_core/enum/enum_kpi_type.dart';
+import 'package:movegui_core/enum/enum_platform_permission.dart';
 import 'package:movegui_core/models/laundry/laundry_service_type_model.dart';
 
 class PressingServicesTypesScreen extends DashboardScreen {
   PressingServicesTypesScreen({super.key})
     : super(
-        pageBuilder: (stats, service) =>
-            _PressingDashboardLoader(stats: stats, service: service),
+        pageBuilder: (stats, service) => _PressingServicesTypesDashboardLoader(
+          stats: stats,
+          service: service,
+        ),
       );
 }
 
-class _PressingDashboardLoader extends StatefulWidget {
-  const _PressingDashboardLoader({required this.stats, required this.service});
+class _PressingServicesTypesDashboardLoader extends ConsumerStatefulWidget {
+  const _PressingServicesTypesDashboardLoader({
+    required this.stats,
+    required this.service,
+  });
 
   final DashbordProgressionDataModel stats;
   final DashboardService service;
 
   @override
-  State<_PressingDashboardLoader> createState() =>
-      _PressingDashboardLoaderState();
+  ConsumerState<ConsumerStatefulWidget> createState() =>
+      _PressingServicesTypesDashboardLoaderState();
 }
 
-class _PressingDashboardLoaderState extends State<_PressingDashboardLoader> {
+class _PressingServicesTypesDashboardLoaderState
+    extends ConsumerState<_PressingServicesTypesDashboardLoader> {
   late final Future<ServicesTypesDashboardModel> _dashboardData;
   bool _hasStartedDashboardLoad = false;
   late AppLocalizations _localizations;
@@ -65,108 +76,121 @@ class _PressingDashboardLoaderState extends State<_PressingDashboardLoader> {
 
   @override
   Widget build(BuildContext context) {
-    return FutureBuilder<ServicesTypesDashboardModel>(
-      future: _dashboardData,
-      builder: (context, snapshot) {
-        if (snapshot.connectionState == ConnectionState.waiting) {
-          return const Center(child: CircularProgressIndicator());
-        }
-        if (snapshot.hasError) {
-          return Center(child: Text(snapshot.error.toString()));
-        }
+    final currentUser = ref.watch(userProviderState).user;
 
-        final data = snapshot.data!;
-        final normalizedSearch = searchText.trim().toLowerCase();
-        final visibleModules = (data.modules ?? [])
-            .whereType<ModuleConfigurationItemViewModel>()
-            .where((module) {
-              final matchesType =
-                  selectedType.id == '0999' ||
-                  module.item.viewModel.model.id == selectedType.id;
-              final matchesSearch =
-                  normalizedSearch.isEmpty ||
-                  module.item.viewModel.title.toLowerCase().contains(
-                    normalizedSearch,
-                  ) ||
-                  module.item.viewModel.subtitle!.toLowerCase().contains(
-                    normalizedSearch,
-                  );
-              return matchesType && matchesSearch;
-            })
-            .toList();
+    final canManageGlobalTypes =
+        currentUser?.role.hasPermission({
+          PlatformPermission.manageGlobalServiceTypes,
+        }) ??
+        false;
 
-        return ModelTypesDahsboardPage<
-          LaundryServiceTypeModel,
-          PressingServicesTypesService,
-          PressingServiceTypeFormController,
-          PressingServicesTypeFormService
-        >(
-          stats: widget.stats,
-          service: widget.service,
-          staticsItems: data.staticsItems ?? [],
-          modules: visibleModules,
-          types: data.types,
-          selectedType: selectedType,
-          onTypeChange: (LaundryServiceTypeModel? value) {
-            if (value == null) return;
-            setState(() {
-              selectedType = value;
-            });
-          },
-          onSearchChanged: (String value) {
-            setState(() {
-              searchText = value;
-            });
-          },
-          onEdit: (ModuleConfigurationItemViewModel value) {},
-          onDelete: (ModuleConfigurationItemViewModel value) {},
-          onChangeStatus: (ModuleConfigurationItemViewModel module) {
-            setState(() {
-              module.item.viewModel.model.isActive =
-                  !(module.item.viewModel.model.isActive ?? false);
-            });
-          },
-          onRegister:
-              (List<PressingServiceTypeFormController> controllers) async {
-                final addedTypes = await pressingServicesTypeFormService
-                    .getModels(controllers);
-                if (addedTypes.isNotEmpty) {
-                  for (final type in addedTypes) {
-                    await pressingServicesTypesService.addModel(type);
-                  }
-                  final addedModules = await getModules(addedTypes);
-                  if (!mounted) return;
-                  final typesById = {
-                    for (final type in data.types) type.id: type,
-                  };
-                  for (final type in addedTypes) {
-                    typesById[type.id] = type;
-                  }
+    return canManageGlobalTypes
+        ? FutureBuilder<ServicesTypesDashboardModel>(
+            future: _dashboardData,
+            builder: (context, snapshot) {
+              if (snapshot.connectionState == ConnectionState.waiting) {
+                return const Center(child: CircularProgressIndicator());
+              }
+              if (snapshot.hasError) {
+                return Center(child: Text(snapshot.error.toString()));
+              }
 
-                  final modulesById = {
-                    for (final module
-                        in data.modules ?? <ModuleConfigurationItemViewModel>[])
-                      module.item.viewModel.model.id: module,
-                  };
-                  for (final module in addedModules) {
-                    modulesById[module.item.viewModel.model.id] = module;
-                  }
+              final data = snapshot.data!;
+              final normalizedSearch = searchText.trim().toLowerCase();
+              final visibleModules = (data.modules ?? [])
+                  .whereType<ModuleConfigurationItemViewModel>()
+                  .where((module) {
+                    final matchesType =
+                        selectedType.id == '0999' ||
+                        module.item.viewModel.model.id == selectedType.id;
+                    final matchesSearch =
+                        normalizedSearch.isEmpty ||
+                        module.item.viewModel.title.toLowerCase().contains(
+                          normalizedSearch,
+                        ) ||
+                        module.item.viewModel.subtitle!.toLowerCase().contains(
+                          normalizedSearch,
+                        );
+                    return matchesType && matchesSearch;
+                  })
+                  .toList();
 
+              return ModelTypesDahsboardPage<
+                LaundryServiceTypeModel,
+                PressingServicesTypesService,
+                PressingServiceTypeFormController,
+                PressingServicesTypeFormService
+              >(
+                stats: widget.stats,
+                service: widget.service,
+                staticsItems: data.staticsItems ?? [],
+                modules: visibleModules,
+                types: data.types,
+                selectedType: selectedType,
+                onTypeChange: (LaundryServiceTypeModel? value) {
+                  if (value == null) return;
                   setState(() {
-                    data.types
-                      ..clear()
-                      ..addAll(typesById.values);
-                    data.modules
-                      ?..clear()
-                      ..addAll(modulesById.values);
+                    selectedType = value;
                   });
-                }
-              },
-          typeService: getIt<PressingServicesTypesService>(),
-          formService: getIt<PressingServicesTypeFormService>(),
-        );
-      },
-    );
+                },
+                onSearchChanged: (String value) {
+                  setState(() {
+                    searchText = value;
+                  });
+                },
+                onEdit: (ModuleConfigurationItemViewModel value) {},
+                onDelete: (ModuleConfigurationItemViewModel value) {},
+                onChangeStatus: (ModuleConfigurationItemViewModel module) {
+                  setState(() {
+                    module.item.viewModel.model.isActive =
+                        !(module.item.viewModel.model.isActive ?? false);
+                  });
+                },
+                onRegister:
+                    (
+                      List<PressingServiceTypeFormController> controllers,
+                    ) async {
+                      final addedTypes = await pressingServicesTypeFormService
+                          .getModels(controllers);
+                      if (addedTypes.isNotEmpty) {
+                        for (final type in addedTypes) {
+                          await pressingServicesTypesService.addModel(type);
+                        }
+                        final addedModules = await getModules(addedTypes);
+                        if (!mounted) return;
+                        final typesById = {
+                          for (final type in data.types) type.id: type,
+                        };
+                        for (final type in addedTypes) {
+                          typesById[type.id] = type;
+                        }
+
+                        final modulesById = {
+                          for (final module
+                              in data.modules ??
+                                  <ModuleConfigurationItemViewModel>[])
+                            module.item.viewModel.model.id: module,
+                        };
+                        for (final module in addedModules) {
+                          modulesById[module.item.viewModel.model.id] = module;
+                        }
+
+                        setState(() {
+                          data.types
+                            ..clear()
+                            ..addAll(typesById.values);
+                          data.modules
+                            ?..clear()
+                            ..addAll(modulesById.values);
+                        });
+                      }
+                    },
+                typeService: getIt<PressingServicesTypesService>(),
+                formService: getIt<PressingServicesTypeFormService>(),
+              );
+            },
+          )
+        : Widget403();
   }
 
   Future<ServicesTypesDashboardModel> _loadDashboardData() async {

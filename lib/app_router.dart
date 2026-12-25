@@ -29,6 +29,9 @@ import 'package:movegui_admin_panel/widgets/app/employe/add_employe_widget.dart'
 import 'package:movegui_admin_panel/widgets/app/employe/all_employe_widget.dart';
 import 'package:movegui_admin_panel/widgets/app/manager/add_manager_widget.dart';
 import 'package:movegui_admin_panel/widgets/app/manager/all_manager_widget.dart';
+import 'package:movegui_core/enum/enum_establishment_permission.dart';
+import 'package:movegui_core/enum/enum_platform_permission.dart';
+import 'package:movegui_core/models/route_model.dart';
 
 class AppRouter {
   static final routerProvider = Provider<GoRouter>((ref) {
@@ -94,6 +97,12 @@ class AppRouter {
           builder: (context, state, child) {
             return Consumer(
               builder: (context, ref, _) {
+                final routeModel = getPermission(
+                  context,
+                  state.matchedLocation,
+                );
+
+                /*
                 final String title;
 
                 if (state.matchedLocation.startsWith(
@@ -101,10 +110,17 @@ class AppRouter {
                 )) {
                   title = AppLocalizations.of(context)!.pressig_details_title;
                 } else {
-                  title = getTitle(state.matchedLocation, context, ref);
+                  final routeModel = getPermission( context, state.matchedLocation,);
                 }
 
-                return MainScreen(title: title, pageScreen: child);
+                */
+
+                return MainScreen(
+                  title: routeModel.title,
+                  pageScreen: child,
+                  platformPermissions: routeModel.platformPermissions,
+                  establishmentPermissions: routeModel.establishmentPermissions,
+                );
               },
             );
           },
@@ -208,6 +224,7 @@ class AppRouter {
     );
   });
 
+  /*
   static String getTitle(
     String routeName,
     BuildContext context,
@@ -270,6 +287,42 @@ class AppRouter {
         return AppLocalizations.of(context)!.dashboard_menu_overview;
       default:
         return '';
+    }
+  }
+  */
+
+  static RouteModel getPermission(BuildContext context, String routeName) {
+    final i10n = AppLocalizations.of(context)!;
+    switch (routeName) {
+      case RouteConstants.HOME_ROUTE:
+        return RouteModel(
+          title: i10n.dashboard_menu_overview,
+          platformPermissions: {PlatformPermission.viewPlatformDashboard},
+          establishmentPermissions: {},
+          routeName: RouteConstants.HOME_ROUTE,
+        );
+      case RouteConstants.PRESSING_ROUTE:
+        return RouteModel(
+          title: i10n.pressing_bar_title,
+          platformPermissions: {PlatformPermission.manageEstablishments},
+          establishmentPermissions: {EstablishmentPermission.viewDashboard},
+          routeName: RouteConstants.PRESSING_ROUTE,
+        );
+
+      case RouteConstants.PRESSING_TYPE_SERVICE_ROUTE:
+        return RouteModel(
+          title: i10n.pressing_services_types_title,
+          platformPermissions: {PlatformPermission.manageGlobalServiceTypes},
+          establishmentPermissions: {},
+          routeName: RouteConstants.PRESSING_TYPE_SERVICE_ROUTE,
+        );
+      default:
+        return RouteModel(
+          title: '',
+          platformPermissions: {},
+          establishmentPermissions: {},
+          routeName: '',
+        );
     }
   }
 }

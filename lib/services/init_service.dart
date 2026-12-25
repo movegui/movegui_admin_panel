@@ -90,7 +90,7 @@ Future<void> handleExistingFirebaseSuperAdmin({
       throw Exception('Firebase user is null after sign in');
     }
 
-    await userService.getById(firebaseUser.uid);
+    await userService.getModelById(firebaseUser.uid);
   } on FirebaseAuthException catch (e) {
     debugPrint(
       'Existing Firebase user sign-in failed (${e.code}): ${e.message}',

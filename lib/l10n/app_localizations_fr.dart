@@ -603,6 +603,36 @@ class AppLocalizationsFr extends AppLocalizations {
   String get tooltip_duree_invalide => 'Veuillez saisir une durée';
 
   @override
+  String get tooltip_dashboard_menu_overview =>
+      'Vue d’ensemble du tableau de bord';
+
+  @override
+  String get tooltip_dashboard_menu_marketplace => 'Accéder à la marketplace';
+
+  @override
+  String get tooltip_dashboard_menu_establishments =>
+      'Gérer les établissements';
+
+  @override
+  String get tooltip_dashboard_menu_all_establishments =>
+      'Consulter tous les établissements';
+
+  @override
+  String get tooltip_dashboard_menu_pressings => 'Gérer les pressings';
+
+  @override
+  String get tooltip_dashboard_menu_all_pressings =>
+      'Consulter tous les pressings';
+
+  @override
+  String get tooltip_dashboard_menu_add_pressing =>
+      'Ajouter un nouveau pressing';
+
+  @override
+  String get tooltip_dashboard_menu_service_types =>
+      'Gérer les types de services';
+
+  @override
   String get label_login_facebook => 'Facebook';
 
   @override
@@ -1733,4 +1763,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get system => 'Système';
+
+  @override
+  String get no_authorization_title => 'Accés Refusé';
 }

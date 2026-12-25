@@ -12,6 +12,7 @@ import 'package:movegui_admin_panel/viewmodels/recent_activity_view_model.dart';
 import 'package:movegui_admin_panel/viewmodels/user_view_model.dart';
 import 'package:movegui_admin_panel/widgets/app/shared/order_evolution_panel.dart';
 import 'package:movegui_core/consts/movegui_collections.dart';
+import 'package:movegui_core/enum/enum_establishment_role.dart';
 import 'package:movegui_core/enum/enum_order_status.dart';
 import 'package:movegui_core/enum/enum_user_role.dart';
 import 'package:movegui_core/models/dashboard/dashboard_model_data.dart';
@@ -381,7 +382,7 @@ class DashboardService<M extends OrderViewModel> extends AbstractService {
       _getCount(
         firestore
             .collection(MoveGuiCollections.COLLECTION_DRIVERS)
-            .where('role', isEqualTo: UserRole.Driver.name),
+            .where('role', isEqualTo: EstablishmentRole.driver.name),
       ),
       _getCount(
         firestore

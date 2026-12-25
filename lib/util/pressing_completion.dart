@@ -14,9 +14,9 @@ abstract final class PressingCompletion {
       hasOpenHours(weeklyHours);
 
   static bool hasConfiguredStaff(List<UserModel>? staff) =>
-      hasRole(staff, UserRole.Owner) &&
-      hasRole(staff, UserRole.Manager) &&
-      hasRole(staff, UserRole.Employe);
+      hasRole(staff, UserRole.User) &&
+      hasRole(staff, UserRole.User) &&
+      hasRole(staff, UserRole.User);
 
   static bool hasActiveService(List<LaundryCatalogItemModel>? services) =>
       services?.any((service) => service.isActive == true) ?? false;

@@ -22,6 +22,6 @@ samples, guidance on mobile development, and a full API reference.
 # dart format --output=none --set-exit-if-changed .
 # flutter analyze --fatal-infos   ✅
 # flutter test                    ✅
-# netstat -ano | findstr :8086
-#  taskkill /PID 31580 /F
+# netstat -ano | findstr :8086    
+# taskkill /PID 31580 /F  
 

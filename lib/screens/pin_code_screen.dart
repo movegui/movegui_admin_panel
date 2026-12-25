@@ -174,6 +174,8 @@ class _LoginScreenState extends State<ForgetPasswordScreen> {
                                 builder: (context) => const MainScreen(
                                   pageScreen: DashboardScreen(),
                                   title: '',
+                                  platformPermissions: {},
+                                  establishmentPermissions: {},
                                 ),
                               ),
                             );

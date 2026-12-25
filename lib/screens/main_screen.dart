@@ -7,15 +7,26 @@ import 'package:movegui_admin_panel/services/register_services.dart';
 import 'package:movegui_admin_panel/services/user_service.dart';
 import 'package:movegui_admin_panel/widgets/app/app_appbar.dart';
 import 'package:movegui_admin_panel/widgets/app/dashboard/dash_board_side_menu.dart';
+import 'package:movegui_admin_panel/widgets/app/widget_403.dart';
 import 'package:movegui_admin_panel/widgets/web/web_appbar.dart';
+import 'package:movegui_core/enum/enum_establishment_permission.dart';
+import 'package:movegui_core/enum/enum_platform_permission.dart';
 import 'package:movegui_core/models/user/user_model.dart';
 import '../responsive.dart';
 
 class MainScreen extends ConsumerStatefulWidget {
-  const MainScreen({super.key, required this.pageScreen, required this.title});
+  const MainScreen({
+    super.key,
+    required this.pageScreen,
+    required this.title,
+    required this.platformPermissions,
+    required this.establishmentPermissions,
+  });
 
   final Widget pageScreen;
   final String title;
+  final Set<PlatformPermission> platformPermissions;
+  final Set<EstablishmentPermission> establishmentPermissions;
 
   @override
   ConsumerState<ConsumerStatefulWidget> createState() => MainScreenState();
@@ -34,7 +45,10 @@ class MainScreenState extends ConsumerState<MainScreen> {
         if (mounted) {
           if (AppLocalizations.of(context) != null) {
             final user = await userService.getCurrentUser(context, ref);
-            final autorization = await userService.isAuthorize(user);
+            final autorization = userService.isAuthorize(
+              user,
+              widget.platformPermissions,
+            );
             setState(() {
               currentUser = user;
               isAuthorize = autorization;
@@ -59,26 +73,29 @@ class MainScreenState extends ConsumerState<MainScreen> {
               title: widget.title,
             ),
 
-      drawer: Responsive.isMobile(context) ? DashBoardSideMenu() : null,
+      drawer: Responsive.isMobile(context)
+          ? DashBoardSideMenu(
+              platformPermissions: widget.platformPermissions,
+              establishmentPermissions: widget.establishmentPermissions,
+            )
+          : null,
 
       body: (currentUser != null && isAuthorize)
           ? SafeArea(
               child: Responsive.isDesktop(context)
                   ? Row(
                       children: [
-                        DashBoardSideMenu(),
-
+                        DashBoardSideMenu(
+                          platformPermissions: widget.platformPermissions,
+                          establishmentPermissions:
+                              widget.establishmentPermissions,
+                        ),
                         Expanded(child: widget.pageScreen),
                       ],
                     )
                   : widget.pageScreen,
             )
-          : Center(
-              child: Text(
-                'No Authorization !!!',
-                style: Theme.of(context).textTheme.headlineLarge,
-              ),
-            ),
+          : Widget403(),
     );
   }
 }

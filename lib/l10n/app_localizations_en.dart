@@ -598,6 +598,31 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tooltip_duree_invalide => 'Please enter a duration';
 
   @override
+  String get tooltip_dashboard_menu_overview => 'Dashboard overview';
+
+  @override
+  String get tooltip_dashboard_menu_marketplace => 'Access the marketplace';
+
+  @override
+  String get tooltip_dashboard_menu_establishments => 'Manage establishments';
+
+  @override
+  String get tooltip_dashboard_menu_all_establishments =>
+      'View all establishments';
+
+  @override
+  String get tooltip_dashboard_menu_pressings => 'Manage dry cleaners';
+
+  @override
+  String get tooltip_dashboard_menu_all_pressings => 'View all dry cleaners';
+
+  @override
+  String get tooltip_dashboard_menu_add_pressing => 'Add a new dry cleaner';
+
+  @override
+  String get tooltip_dashboard_menu_service_types => 'Manage service types';
+
+  @override
   String get label_login_facebook => 'Facebook';
 
   @override
@@ -1721,4 +1746,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get system => 'System';
+
+  @override
+  String get no_authorization_title => 'Access Denied';
 }

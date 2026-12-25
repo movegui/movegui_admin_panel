@@ -11,7 +11,7 @@ class AddManagerWidget extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     return Scaffold(
       body: RegisterScreen(
-        role: UserRole.Manager,
+        role: UserRole.User,
         title: AppLocalizations.of(context)!.register_employe_title,
       ),
     );

@@ -1,5 +1,4 @@
 import 'package:another_flushbar/flushbar.dart';
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -7,15 +6,17 @@ import 'package:movegui_admin_panel/consts/app_colors.dart';
 import 'package:movegui_admin_panel/consts/route_constants.dart';
 import 'package:movegui_admin_panel/error/message_widget.dart';
 import 'package:movegui_admin_panel/l10n/app_localizations.dart';
-import 'package:movegui_admin_panel/providers/providers.dart';
 import 'package:movegui_admin_panel/services/assets_manager.dart';
+import 'package:movegui_admin_panel/services/register_services.dart';
+import 'package:movegui_admin_panel/services/user_service.dart';
 import 'package:movegui_admin_panel/widgets/util/profile_menu_title.dart';
 import 'package:movegui_core/models/user/user_model.dart';
 
 class ProfileMenuWidget extends ConsumerWidget {
   final UserModel? user;
 
-  const ProfileMenuWidget({super.key, this.user});
+  ProfileMenuWidget({super.key, this.user});
+  final userService = getIt<UserService>();
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -44,8 +45,7 @@ class ProfileMenuWidget extends ConsumerWidget {
             break;
 
           case 'logout':
-            await FirebaseAuth.instance.signOut();
-            ref.read(userProviderState).setUser(null);
+            userService.logout(ref);
             break;
         }
       },
@@ -123,7 +123,7 @@ class ProfileMenuWidget extends ConsumerWidget {
               style: TextStyle(color: Colors.red),
             ),
             contentPadding: EdgeInsets.zero,
-            onTap: () async => {await FirebaseAuth.instance.signOut()},
+            //    onTap: () async => {await FirebaseAuth.instance.signOut()},
           ),
         ),
       ],

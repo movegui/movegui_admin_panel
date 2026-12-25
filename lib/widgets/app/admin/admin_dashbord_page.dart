@@ -46,7 +46,10 @@ class AdminDashboardScreenState extends State<AdminDashboardPage> {
 
           final models = snapshot.data!;
           return MainPage(
-            sideWidget: DashBoardSideMenu(),
+            sideWidget: DashBoardSideMenu(
+              platformPermissions: {},
+              establishmentPermissions: {},
+            ),
             mainWidget: DashboardPage(stats: models, service: service),
           );
         },
