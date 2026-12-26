@@ -1,0 +1,11 @@
+import 'package:material_ui/material_ui.dart';
+import 'package:movegui_admin_panel/widgets/app/pressing/pressing_form_page.dart';
+
+class AddPressingScreen extends StatelessWidget {
+  const AddPressingScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return PressingFormPage();
+  }
+}

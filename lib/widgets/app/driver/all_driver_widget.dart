@@ -1,0 +1,56 @@
+import 'package:material_ui/material_ui.dart';
+import 'package:movegui_admin_panel/services/register_services.dart';
+import 'package:movegui_admin_panel/services/user_service.dart';
+import 'package:movegui_admin_panel/widgets/app/users/user_display_widget.dart';
+import 'package:movegui_core/enum/enum_user_role.dart';
+import 'package:movegui_core/models/user/user_model.dart';
+
+class AllDriverWidget extends StatefulWidget {
+  const AllDriverWidget({super.key});
+
+  @override
+  State<StatefulWidget> createState() => AllDriverWidgetState();
+}
+
+class AllDriverWidgetState extends State<AllDriverWidget> {
+  List<UserModel> users = [];
+  late UserService userService;
+
+  @override
+  void initState() {
+    userService = getIt<UserService>(); //CategoriesService();
+    initList();
+    super.initState();
+  }
+
+  Future<void> initList() async {
+    final allUsers = await userService.getAllModelsByRole(UserRole.User);
+    setState(() {
+      users = allUsers;
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: UserDisplayWidget(
+        users: users,
+        title: 'Drivers',
+        subTitle: 'Add Driver und update ist -...',
+        onRegister: (List<UserModel>? addUsers) {
+          users.addAll(addUsers ?? []);
+        },
+        onDelete: (int index) {
+          setState(() {
+            users.removeAt(index);
+          });
+        },
+        onChangeStatus: (int index) {
+          setState(() {
+            users[index].isActive = !(users[index].isActive ?? true);
+          });
+        },
+      ),
+    );
+  }
+}
