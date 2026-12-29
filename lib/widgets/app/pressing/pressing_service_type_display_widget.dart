@@ -1,12 +1,12 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:movegui_admin_panel/consts/widget_constants.dart';
 import 'package:movegui_admin_panel/l10n/app_localizations.dart';
 import 'package:movegui_admin_panel/widgets/app/pressing/pressing_service_tab_header_widget.dart';
 import 'package:movegui_admin_panel/widgets/app/pressing/pressing_service_tab_row_widget.dart';
-import 'package:movegui_admin_panel/widgets/util/button_widget.dart';
+import 'package:movegui_core/consts/widget_constants.dart';
 import 'package:movegui_core/models/laundry/laundry_catalog_item_model.dart';
 import 'package:movegui_core/models/laundry/laundry_service_type_model.dart';
 import 'package:movegui_core/models/widget_info.dart';
+import 'package:movegui_core/widget/button/button_widget.dart';
 
 class PressingServiceTypeDisplayWidget extends StatelessWidget {
   final LaundryServiceTypeModel serviceType;

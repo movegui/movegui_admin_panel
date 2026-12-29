@@ -3,6 +3,7 @@ import 'package:movegui_admin_panel/l10n/app_localizations.dart';
 import 'package:movegui_admin_panel/responsive.dart';
 import 'package:movegui_admin_panel/viewmodels/tab_header_view_model.dart';
 import 'package:movegui_admin_panel/widgets/app/shared/table_header_widget.dart';
+import 'package:movegui_core/l10n/core_localizations.dart';
 
 class EstablishmentTabHeaderWidget extends StatelessWidget {
   const EstablishmentTabHeaderWidget({super.key});
@@ -31,7 +32,7 @@ class EstablishmentTabHeaderWidget extends StatelessWidget {
         ),
         TabHeaderViewModel(
           flex: 2,
-          name: AppLocalizations.of(context)!.label_phone,
+          name: CoreLocalizations.of(context)!.label_phone,
         ),
         TabHeaderViewModel(
           flex: 2,
@@ -54,7 +55,7 @@ class EstablishmentTabHeaderWidget extends StatelessWidget {
           flex: 2,
           textAlign: TextAlign.left,
         ),
-        TabHeaderViewModel(name: AppLocalizations.of(context)!.label_phone),
+        TabHeaderViewModel(name: CoreLocalizations.of(context)!.label_phone),
         TabHeaderViewModel(name: AppLocalizations.of(context)!.label_locality),
       ],
     );

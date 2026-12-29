@@ -1,22 +1,24 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:movegui_admin_panel/consts/app_constants.dart';
-import 'package:movegui_admin_panel/consts/validator.dart';
-import 'package:movegui_admin_panel/consts/widget_constants.dart';
 import 'package:movegui_admin_panel/l10n/app_localizations.dart';
 import 'package:movegui_admin_panel/responsive.dart';
 import 'package:movegui_admin_panel/util/store_form_controller.dart';
-import 'package:movegui_admin_panel/widgets/address/single_adress_widget.dart';
 import 'package:movegui_admin_panel/widgets/image_picker_widget.dart';
-import 'package:movegui_admin_panel/widgets/input/input_email_widget.dart';
-import 'package:movegui_admin_panel/widgets/input/input_name_widget.dart';
-import 'package:movegui_admin_panel/widgets/input/input_phone_widget.dart';
-import 'package:movegui_admin_panel/widgets/input/input_widget.dart';
-import 'package:movegui_admin_panel/widgets/section_header_widget.dart';
 import 'package:movegui_admin_panel/widgets/util/form_card_widget.dart';
-import 'package:movegui_admin_panel/widgets/util/layout_buider_widget.dart';
 import 'package:movegui_admin_panel/widgets/util/status_switch_widget.dart';
-import 'package:movegui_core/models/adress_model.dart';
+import 'package:movegui_core/consts/validator.dart';
+import 'package:movegui_core/consts/widget_constants.dart';
+import 'package:movegui_core/enum/enum_adress_type.dart';
+import 'package:movegui_core/l10n/core_localizations.dart';
 import 'package:movegui_core/models/open_hours_model.dart';
+import 'package:movegui_core/models/widget_info.dart';
+import 'package:movegui_core/widget/adresse/address_widget.dart';
+import 'package:movegui_core/widget/input/input_email_widget.dart';
+import 'package:movegui_core/widget/input/input_name_widget.dart';
+import 'package:movegui_core/widget/input/input_phone_widget.dart';
+import 'package:movegui_core/widget/input/input_widget.dart';
+import 'package:movegui_core/widget/util/layout_buider_widget.dart';
+import 'package:movegui_core/widget/util/section_header_widget.dart';
 
 class StoreWidget extends StatelessWidget {
   final StoreFormController formController;
@@ -186,7 +188,6 @@ class StoreWidget extends StatelessWidget {
 
             final phoneField = InputPhoneWidget(
               phoneController: formController.phone,
-              labelText: storeConstants.getPhoneLabelText(context),
               phoneFocusNode: formController.telephonFocus,
             );
 
@@ -195,7 +196,7 @@ class StoreWidget extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Expanded(child: emailField),
-                  const SizedBox(width: 16),
+                  const SizedBox(width: WidgetConstants.sepWidget),
                   Expanded(child: phoneField),
                 ],
               );
@@ -213,18 +214,19 @@ class StoreWidget extends StatelessWidget {
   Widget _buildAdressSection(BuildContext context) {
     return Column(
       children: [
-        SectionHeaderWidget(
-          icon: Icons.location_on_outlined,
-          title: AppLocalizations.of(context)!.store_adress_title,
-          subtitle: AppLocalizations.of(context)!.store_adress_subtitle,
-          iconColor: Colors.red,
-        ),
-        SizedBox(height: WidgetConstants.sepWidget),
-        SingleAdressWidget(
-          onCommuneChange: onCommuneChange,
-          onAdressTypeChange: onAdressTypeChange,
+        AddressWidget(
+          onMunicipalityChanged: onCommuneChange,
+          onAdressTypeChanged: onAdressTypeChange,
           isFullBorder: true,
           addressForm: formController.addressForm,
+          defaultId: '',
+          onDefaultAddressChanged: (String? value) {},
+          onAction: () async {},
+          actionIfos: WidgetInfo(
+            title: CoreLocalizations.of(context)!.btn_register_label,
+            enabled: true,
+            routeName: '',
+          ),
         ),
       ],
     );

@@ -127,6 +127,37 @@ class MyAppFunctions {
       context: context,
       builder: (dialogContext) {
         final size = MediaQuery.sizeOf(dialogContext);
+        final isDesktop = Responsive.isDesktop(dialogContext);
+
+        return AlertDialog(
+          backgroundColor: color ?? Theme.of(dialogContext).cardColor,
+
+          content: SizedBox(
+            width: isDesktop ? size.width * 0.6 : size.width * 0.95,
+
+            child: ConstrainedBox(
+              constraints: BoxConstraints(maxHeight: size.height * 0.75),
+              child: SingleChildScrollView(child: child),
+            ),
+          ),
+
+          actions: actionsWidget,
+        );
+      },
+    );
+  }
+
+  /*
+  static void showMoveguiDialog(
+    BuildContext context,
+    Widget child,
+    Color? color,
+    List<Widget>? actionsWidget,
+  ) {
+    showDialog<void>(
+      context: context,
+      builder: (dialogContext) {
+        final size = MediaQuery.sizeOf(dialogContext);
         return AlertDialog(
           backgroundColor: color ?? Theme.of(context).cardColor,
           content: SizedBox(
@@ -141,6 +172,7 @@ class MyAppFunctions {
       },
     );
   }
+  */
 
   static Future<bool> showConfirmationDialog({
     required BuildContext context,

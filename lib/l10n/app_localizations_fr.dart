@@ -43,9 +43,6 @@ class AppLocalizationsFr extends AppLocalizations {
       'Voulez-vous vraiment supprimer ce Pressing ?';
 
   @override
-  String get commune_title => 'Commune';
-
-  @override
   String get gender_masculin => 'Homme';
 
   @override
@@ -252,6 +249,16 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get pressing_service_type_labelText => 'Type de Service';
+
+  @override
+  String get pressing_service_type_name_labelText => 'Nom du type de service';
+
+  @override
+  String get pressing_service_type_name_hinterText => 'Ex. Nettoyage à sec';
+
+  @override
+  String get pressing_service_type_desc_hinterText =>
+      'Décrivez les caractéristiques du type de service';
 
   @override
   String get pressing_services_types_title => 'Types de Services';
@@ -645,19 +652,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get btn_send_label => 'Envoyer';
 
   @override
-  String get btn_register_label => 'Enregistrer';
-
-  @override
-  String get btn_cancel_label => 'Annuler';
-
-  @override
   String get btn_add_contact => 'Ajouter un Contact';
-
-  @override
-  String get btn_add_adress => 'Ajouter une Adresse';
-
-  @override
-  String get btn_update_adress => 'Modifier l\'Adresse';
 
   @override
   String get btn_add_pressing_service => 'Ajouter un Service';
@@ -691,9 +686,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get btn_update => 'Modifier';
-
-  @override
-  String get btn_delete_adress => 'Supprimer l\'adresse';
 
   @override
   String get btn_delete_image => 'Supprimer l\'image';
@@ -741,19 +733,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get input_hint_last_name => 'Prénom';
 
   @override
-  String get input_hint_adress_email => 'Adresse Email';
-
-  @override
   String get input_hint_message => 'Votre Message...';
 
   @override
-  String get input_hint_adress => 'Adresse';
-
-  @override
   String get input_hint_middle_name => 'Surnom';
-
-  @override
-  String get input_hint_quartier => 'Quartier';
 
   @override
   String get input_hint_longitude => 'Longitude';
@@ -777,17 +760,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get input_hint_description_pressing => 'Description du Pressing';
 
   @override
-  String get input_hint_birthdate_error_msg =>
-      'Veuillez sélectionner votre date de naissance.';
-
-  @override
-  String get input_hint_birthdate => 'Selectionner Date de Naissance';
-
-  @override
-  String get input_hint_select_birthdate =>
-      'Selectionner votre date de Naissance';
-
-  @override
   String get movegui_info_title =>
       'MoveGui – Livraison & Transport à Moto en Guinée';
 
@@ -808,12 +780,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get movegui_panel_mobile => 'Panneau de Configuration ';
-
-  @override
-  String get deactivate_button_title => 'Service Indisponible';
-
-  @override
-  String get deactivate_button_message => 'Service indisponible pour le moment';
 
   @override
   String get deactivate_button_attach_message => 'Bientôt disponible';
@@ -1026,18 +992,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get register_driver_title => 'Enregistrement Livreur';
-
-  @override
-  String get address_office_title => 'Bureau';
-
-  @override
-  String get address_neighbor_title => 'Voisin';
-
-  @override
-  String get address_home_title => 'Maison';
-
-  @override
-  String get address_other_title => 'Autre';
 
   @override
   String get address_default_title => 'Par défaut';
@@ -1287,9 +1241,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get label_email => 'Email';
 
   @override
-  String get label_phone => 'Téléphone';
-
-  @override
   String get label_role => 'Role';
 
   @override
@@ -1306,9 +1257,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get label_locality => 'Localité';
-
-  @override
-  String get label_birthdate => 'Date de Naissance';
 
   @override
   String get exception_login_message =>
@@ -1504,9 +1452,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get settings_title => 'Paramètres';
-
-  @override
-  String get standard_address => 'Adresse Standard';
 
   @override
   String get add_new_adress_title => 'Ajouter une nouvelle Adresse';
@@ -1753,9 +1698,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get select_text => 'Cliquez pour sélectionner';
 
   @override
-  String get adress_type_title => 'Type d\'Adresse';
-
-  @override
   String get all_f => 'Toutes';
 
   @override
@@ -1766,4 +1708,18 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get no_authorization_title => 'Accés Refusé';
+
+  @override
+  String get new_user_title => 'Nouvel utilisateur';
+
+  @override
+  String get new_user_subtitle =>
+      'Complétez les informations du nouvel utilisateur.';
+
+  @override
+  String get update_user_title => 'Modifier l’utilisateur';
+
+  @override
+  String get update_user_subtitle =>
+      'Actualisez les informations de cet utilisateur.';
 }

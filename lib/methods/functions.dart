@@ -1,7 +1,7 @@
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:movegui_admin_panel/consts/constants.dart';
 import 'package:movegui_admin_panel/l10n/app_localizations.dart';
+import 'package:movegui_core/consts/constants.dart';
 
 String shortOrderId(String orderId) {
   final id = orderId.length > 8 ? orderId.substring(0, 8) : orderId;

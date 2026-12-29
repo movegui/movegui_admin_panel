@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:movegui_admin_panel/widgets/app/shared/util/search_widget.dart';
-import 'package:movegui_admin_panel/widgets/util/layout_buider_widget.dart';
+import 'package:movegui_core/widget/util/layout_buider_widget.dart';
 
 class SearchFilterRow extends StatelessWidget {
   const SearchFilterRow({

@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:movegui_admin_panel/consts/widget_constants.dart';
+import 'package:movegui_core/consts/widget_constants.dart';
 
 class FormCardWidget extends StatelessWidget {
   final Widget child;

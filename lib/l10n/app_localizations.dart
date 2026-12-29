@@ -160,12 +160,6 @@ abstract class AppLocalizations {
   /// **'Would you like to delete this Dry Cleaner ?'**
   String get delete_pressing_question;
 
-  /// No description provided for @commune_title.
-  ///
-  /// In en, this message translates to:
-  /// **'City'**
-  String get commune_title;
-
   /// No description provided for @gender_masculin.
   ///
   /// In en, this message translates to:
@@ -543,6 +537,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Type of Service'**
   String get pressing_service_type_labelText;
+
+  /// No description provided for @pressing_service_type_name_labelText.
+  ///
+  /// In en, this message translates to:
+  /// **'Service type name'**
+  String get pressing_service_type_name_labelText;
+
+  /// No description provided for @pressing_service_type_name_hinterText.
+  ///
+  /// In en, this message translates to:
+  /// **'Ex. Dry cleaning '**
+  String get pressing_service_type_name_hinterText;
+
+  /// No description provided for @pressing_service_type_desc_hinterText.
+  ///
+  /// In en, this message translates to:
+  /// **'Describe the characteristics of this type of service'**
+  String get pressing_service_type_desc_hinterText;
 
   /// No description provided for @pressing_services_types_title.
   ///
@@ -1222,35 +1234,11 @@ abstract class AppLocalizations {
   /// **'Send'**
   String get btn_send_label;
 
-  /// No description provided for @btn_register_label.
-  ///
-  /// In en, this message translates to:
-  /// **'Register'**
-  String get btn_register_label;
-
-  /// No description provided for @btn_cancel_label.
-  ///
-  /// In en, this message translates to:
-  /// **'Annuler'**
-  String get btn_cancel_label;
-
   /// No description provided for @btn_add_contact.
   ///
   /// In en, this message translates to:
   /// **'Add a Contact'**
   String get btn_add_contact;
-
-  /// No description provided for @btn_add_adress.
-  ///
-  /// In en, this message translates to:
-  /// **'Add Adress'**
-  String get btn_add_adress;
-
-  /// No description provided for @btn_update_adress.
-  ///
-  /// In en, this message translates to:
-  /// **'Update Adress'**
-  String get btn_update_adress;
 
   /// No description provided for @btn_add_pressing_service.
   ///
@@ -1317,12 +1305,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Update'**
   String get btn_update;
-
-  /// No description provided for @btn_delete_adress.
-  ///
-  /// In en, this message translates to:
-  /// **'Delete the adress'**
-  String get btn_delete_adress;
 
   /// No description provided for @btn_delete_image.
   ///
@@ -1414,35 +1396,17 @@ abstract class AppLocalizations {
   /// **'Lastname'**
   String get input_hint_last_name;
 
-  /// No description provided for @input_hint_adress_email.
-  ///
-  /// In en, this message translates to:
-  /// **'Email Adress'**
-  String get input_hint_adress_email;
-
   /// No description provided for @input_hint_message.
   ///
   /// In en, this message translates to:
   /// **'Your Message...'**
   String get input_hint_message;
 
-  /// No description provided for @input_hint_adress.
-  ///
-  /// In en, this message translates to:
-  /// **'Address'**
-  String get input_hint_adress;
-
   /// No description provided for @input_hint_middle_name.
   ///
   /// In en, this message translates to:
   /// **'Nickname'**
   String get input_hint_middle_name;
-
-  /// No description provided for @input_hint_quartier.
-  ///
-  /// In en, this message translates to:
-  /// **'District'**
-  String get input_hint_quartier;
 
   /// No description provided for @input_hint_longitude.
   ///
@@ -1486,24 +1450,6 @@ abstract class AppLocalizations {
   /// **'Description of the Dry Cleaner'**
   String get input_hint_description_pressing;
 
-  /// No description provided for @input_hint_birthdate_error_msg.
-  ///
-  /// In en, this message translates to:
-  /// **'Please select your birthdate.'**
-  String get input_hint_birthdate_error_msg;
-
-  /// No description provided for @input_hint_birthdate.
-  ///
-  /// In en, this message translates to:
-  /// **'Select birthdate'**
-  String get input_hint_birthdate;
-
-  /// No description provided for @input_hint_select_birthdate.
-  ///
-  /// In en, this message translates to:
-  /// **'Please select your birthdate'**
-  String get input_hint_select_birthdate;
-
   /// No description provided for @movegui_info_title.
   ///
   /// In en, this message translates to:
@@ -1539,18 +1485,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Configuration Panel'**
   String get movegui_panel_mobile;
-
-  /// No description provided for @deactivate_button_title.
-  ///
-  /// In en, this message translates to:
-  /// **'Service Unavailable '**
-  String get deactivate_button_title;
-
-  /// No description provided for @deactivate_button_message.
-  ///
-  /// In en, this message translates to:
-  /// **'Service currently unavailable'**
-  String get deactivate_button_message;
 
   /// No description provided for @deactivate_button_attach_message.
   ///
@@ -1953,30 +1887,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Deliver Registration'**
   String get register_driver_title;
-
-  /// No description provided for @address_office_title.
-  ///
-  /// In en, this message translates to:
-  /// **'Office'**
-  String get address_office_title;
-
-  /// No description provided for @address_neighbor_title.
-  ///
-  /// In en, this message translates to:
-  /// **'Neighbord'**
-  String get address_neighbor_title;
-
-  /// No description provided for @address_home_title.
-  ///
-  /// In en, this message translates to:
-  /// **'Home'**
-  String get address_home_title;
-
-  /// No description provided for @address_other_title.
-  ///
-  /// In en, this message translates to:
-  /// **'Other'**
-  String get address_other_title;
 
   /// No description provided for @address_default_title.
   ///
@@ -2470,12 +2380,6 @@ abstract class AppLocalizations {
   /// **'Email'**
   String get label_email;
 
-  /// No description provided for @label_phone.
-  ///
-  /// In en, this message translates to:
-  /// **'Phone'**
-  String get label_phone;
-
   /// No description provided for @label_role.
   ///
   /// In en, this message translates to:
@@ -2511,12 +2415,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Locality'**
   String get label_locality;
-
-  /// No description provided for @label_birthdate.
-  ///
-  /// In en, this message translates to:
-  /// **'Birthdate'**
-  String get label_birthdate;
 
   /// No description provided for @exception_login_message.
   ///
@@ -2895,12 +2793,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Settings'**
   String get settings_title;
-
-  /// No description provided for @standard_address.
-  ///
-  /// In en, this message translates to:
-  /// **'Standard Address'**
-  String get standard_address;
 
   /// No description provided for @add_new_adress_title.
   ///
@@ -3346,12 +3238,6 @@ abstract class AppLocalizations {
   /// **'Clic here to Select'**
   String get select_text;
 
-  /// No description provided for @adress_type_title.
-  ///
-  /// In en, this message translates to:
-  /// **'Adress Type'**
-  String get adress_type_title;
-
   /// No description provided for @all_f.
   ///
   /// In en, this message translates to:
@@ -3375,6 +3261,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Access Denied'**
   String get no_authorization_title;
+
+  /// No description provided for @new_user_title.
+  ///
+  /// In en, this message translates to:
+  /// **'New User'**
+  String get new_user_title;
+
+  /// No description provided for @new_user_subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the details of the new user.'**
+  String get new_user_subtitle;
+
+  /// No description provided for @update_user_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit User'**
+  String get update_user_title;
+
+  /// No description provided for @update_user_subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Update this user’s information.'**
+  String get update_user_subtitle;
 }
 
 class _AppLocalizationsDelegate

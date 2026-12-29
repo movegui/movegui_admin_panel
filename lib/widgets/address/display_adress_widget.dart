@@ -2,10 +2,11 @@ import 'package:material_ui/material_ui.dart';
 import 'package:movegui_admin_panel/l10n/app_localizations.dart';
 import 'package:movegui_admin_panel/services/form_services/adress_form_service.dart';
 import 'package:movegui_admin_panel/services/register_services.dart';
-import 'package:movegui_admin_panel/util/address_form_controller.dart';
-import 'package:movegui_admin_panel/widgets/address/default_address_widget.dart';
 import 'package:movegui_admin_panel/widgets/address/default_selection_widget.dart';
-import 'package:movegui_core/models/adress_model.dart';
+import 'package:movegui_core/enum/enum_adress_type.dart';
+import 'package:movegui_core/extension/adress_type_localization.dart';
+import 'package:movegui_core/forms_ontrollers/address_form_controller.dart';
+import 'package:movegui_core/widget/adresse/default_address_widget.dart';
 
 class DisplayAdressWidget extends StatefulWidget {
   const DisplayAdressWidget({
@@ -66,17 +67,21 @@ class DisplayAdressWidgetState extends State<DisplayAdressWidget> {
                 const SizedBox(width: 12),
                 Expanded(
                   child: Text(
-                    addressFormService.getAdressType(
-                      widget.formController?.selectedType.name ?? '',
-                      context,
-                    ),
+                    widget.formController?.selectedType.localizationName(
+                          context,
+                        ) ??
+                        'No Type',
                     style: theme.textTheme.titleMedium?.copyWith(
                       fontWeight: FontWeight.bold,
                     ),
                   ),
                 ),
                 if (widget.formController?.id == widget.defaultId)
-                  DefaultAddressWidget(),
+                  DefaultAddressWidget(
+                    defaultId: widget.defaultId!,
+                    addressId: widget.formController?.id ?? '',
+                    onDefaultAddressChange: (String value) {},
+                  ),
               ],
             ),
             const SizedBox(height: 4),

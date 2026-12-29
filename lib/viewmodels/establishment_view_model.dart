@@ -2,9 +2,9 @@ import 'dart:ui';
 
 import 'package:movegui_admin_panel/methods/functions.dart';
 import 'package:movegui_admin_panel/viewmodels/module_item_view_model.dart';
+import 'package:movegui_core/enum/enum_adress_type.dart';
 import 'package:movegui_core/enum/enum_establishment_type.dart';
 import 'package:movegui_core/enum/enum_module_type.dart';
-import 'package:movegui_core/models/adress_model.dart';
 
 class EstablishmentViewModel extends ModuleItemViewModel {
   final EstablishmentType type;

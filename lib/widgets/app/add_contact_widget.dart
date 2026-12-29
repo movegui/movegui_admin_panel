@@ -4,7 +4,6 @@ import 'package:material_ui/material_ui.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:movegui_admin_panel/config/env_dev.dart';
 import 'package:movegui_admin_panel/consts/app_constants.dart';
-import 'package:movegui_admin_panel/consts/widget_constants.dart';
 import 'package:movegui_admin_panel/l10n/app_localizations.dart';
 import 'package:movegui_admin_panel/methods/show_btm_alert.dart';
 import 'package:movegui_admin_panel/services/register_services.dart';
@@ -12,10 +11,11 @@ import 'package:movegui_admin_panel/services/seed_service.dart';
 import 'package:movegui_admin_panel/util/user_form_controller.dart';
 import 'package:movegui_admin_panel/widgets/add_person_widget.dart';
 import 'package:movegui_admin_panel/widgets/app/dashboard/dashboard_header.dart';
-import 'package:movegui_admin_panel/widgets/app/separator_widget.dart';
+import 'package:movegui_core/consts/widget_constants.dart';
+import 'package:movegui_core/enum/enum_adress_type.dart';
 import 'package:movegui_core/enum/enum_user_role.dart';
-import 'package:movegui_core/models/adress_model.dart';
 import 'package:movegui_core/models/user/user_model.dart';
+import 'package:movegui_core/widget/util/separator_widget.dart';
 
 class AddContactWidget extends StatefulWidget {
   final List<UserFormController> formControllers;
@@ -41,7 +41,6 @@ class AddContactWidgetState extends State<AddContactWidget> {
   late ImageConstatnt imageConstatnt;
   late SeedService seedService;
   final GlobalKey _newPersonKey = GlobalKey();
-  //final addContactKey = GlobalKey<AddContactWidgetState>();
 
   @override
   void initState() {

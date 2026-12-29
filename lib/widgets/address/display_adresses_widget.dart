@@ -1,10 +1,7 @@
 import 'package:another_flushbar/flushbar.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:movegui_admin_panel/consts/app_colors.dart';
 import 'package:movegui_admin_panel/consts/app_constants.dart';
-import 'package:movegui_admin_panel/consts/widget_constants.dart';
-import 'package:movegui_admin_panel/error/message_widget.dart';
 import 'package:movegui_admin_panel/l10n/app_localizations.dart';
 import 'package:movegui_admin_panel/responsive.dart';
 import 'package:movegui_admin_panel/services/form_services/adress_form_service.dart';
@@ -12,19 +9,23 @@ import 'package:movegui_admin_panel/services/localisation_service.dart';
 import 'package:movegui_admin_panel/services/register_services.dart';
 import 'package:movegui_admin_panel/services/seed_service.dart';
 import 'package:movegui_admin_panel/services/user_service.dart';
-import 'package:movegui_admin_panel/util/address_form_controller.dart';
-import 'package:movegui_admin_panel/widgets/address/address_widget.dart';
 import 'package:movegui_admin_panel/widgets/address/default_store_or_position_address_widget.dart';
 import 'package:movegui_admin_panel/widgets/address/display_adress_widget.dart';
 import 'package:movegui_admin_panel/widgets/util/btn_register_cancel_widget.dart';
-import 'package:movegui_admin_panel/widgets/util/button_widget.dart';
-import 'package:movegui_core/models/adress_model.dart';
+import 'package:movegui_core/consts/app_colors.dart';
+import 'package:movegui_core/consts/widget_constants.dart';
+import 'package:movegui_core/error/message_widget.dart';
+import 'package:movegui_core/forms_ontrollers/address_form_controller.dart';
+import 'package:movegui_core/l10n/core_localizations.dart';
+import 'package:movegui_core/models/address_model.dart';
 import 'package:movegui_core/models/widget_info.dart';
+import 'package:movegui_core/widget/adresse/addresses_list_widget.dart';
+import 'package:movegui_core/widget/button/button_widget.dart';
 
 class DisplayAdressesWidget extends ConsumerStatefulWidget {
-  final AdressModel? storeAddress;
-  final AdressModel? currentAddress;
-  final List<AdressModel?>? addresses;
+  final AddressModel? storeAddress;
+  final AddressModel? currentAddress;
+  final List<AddressModel?>? addresses;
   final String? storeSelectionTitle;
   final void Function(bool? value, String? selectedId) onChange;
   final void Function(bool? value, String? selectedId) onStoreSelection;
@@ -62,6 +63,7 @@ class DisplayAdressesWidgetState extends ConsumerState<DisplayAdressesWidget> {
   String _defaultAddressId = '';
   // AdressModel? currentAddress = null;
   bool isLoading = true;
+  late AddressFormController _defaultAdressForm;
 
   @override
   void initState() {
@@ -82,22 +84,31 @@ class DisplayAdressesWidgetState extends ConsumerState<DisplayAdressesWidget> {
     final addresses = widget.addresses ?? [];
     for (final address in addresses) {
       if (address!.isDefault) {
+        final defaulAddressForm = await adressFormService.getFormController(
+          address,
+        );
+
         setState(() {
           _defaultAddressId = address.id;
+          _defaultAdressForm = defaulAddressForm;
         });
 
         return;
       }
     }
     if (addresses.isNotEmpty) {
+      final defaulAddressForm = await adressFormService.getFormController(
+        addresses[0],
+      );
       setState(() {
         _defaultAddressId = addresses[0]?.id ?? '';
         addresses[0]?.isDefault = true;
+        _defaultAdressForm = defaulAddressForm;
       });
     }
   }
 
-  Future<List<AdressModel?>?> getAddresses() async {
+  Future<List<AddressModel?>?> getAddresses() async {
     return await adressFormService.getModels(formControllers);
   }
 
@@ -110,8 +121,8 @@ class DisplayAdressesWidgetState extends ConsumerState<DisplayAdressesWidget> {
     if (!item.enabled) {
       MessageWidget.errorMessage(
         dialogContext,
-        AppLocalizations.of(dialogContext)!.deactivate_button_title,
-        AppLocalizations.of(dialogContext)!.deactivate_button_message,
+        CoreLocalizations.of(dialogContext)!.deactivate_button_title,
+        CoreLocalizations.of(dialogContext)!.deactivate_button_message,
         Icon(Icons.error, color: AppColors.error),
         FlushbarPosition.TOP,
       );
@@ -128,8 +139,8 @@ class DisplayAdressesWidgetState extends ConsumerState<DisplayAdressesWidget> {
     if (!item.enabled) {
       MessageWidget.errorMessage(
         dialogContext,
-        AppLocalizations.of(dialogContext)!.deactivate_button_title,
-        AppLocalizations.of(dialogContext)!.deactivate_button_message,
+        CoreLocalizations.of(dialogContext)!.deactivate_button_title,
+        CoreLocalizations.of(dialogContext)!.deactivate_button_message,
         Icon(Icons.error, color: AppColors.error),
         FlushbarPosition.TOP,
       );
@@ -144,8 +155,8 @@ class DisplayAdressesWidgetState extends ConsumerState<DisplayAdressesWidget> {
     if (!item.enabled) {
       MessageWidget.errorMessage(
         context,
-        AppLocalizations.of(context)!.deactivate_button_title,
-        AppLocalizations.of(context)!.deactivate_button_message,
+        CoreLocalizations.of(context)!.deactivate_button_title,
+        CoreLocalizations.of(context)!.deactivate_button_message,
         Icon(Icons.error, color: AppColors.error),
         FlushbarPosition.TOP,
       );
@@ -161,26 +172,19 @@ class DisplayAdressesWidgetState extends ConsumerState<DisplayAdressesWidget> {
             content: SizedBox(
               width: MediaQuery.of(dialogContext).size.width * 0.6,
               child: SingleChildScrollView(
-                child: AddressWidget(
-                  onCommuneChange: (value) {
+                child: AddressesListWidget(
+                  addressesForms: [addressForm],
+                  defaultAdress: _defaultAdressForm,
+                  onDefaultAddressChanged: (String? value) async {
+                    final defaultAdress = widget.addresses?.firstWhere(
+                      (address) => address?.id == value,
+                      orElse: () => widget.addresses![0],
+                    );
+                    final defaultAdressForm = await adressFormService
+                        .getFormController(defaultAdress);
                     setState(() {
-                      addressForm.selectedMunicipality = value!;
+                      _defaultAdressForm = defaultAdressForm;
                     });
-                  },
-                  onAdressTypeChange: (type) {
-                    setState(() {
-                      addressForm.selectedType = type!;
-                    });
-                  },
-                  addressForm: addressForm,
-                  onChange: (value) {},
-                  defaultId: _defaultAddressId,
-                  onDefaultAdressChange: (value) async {
-                    setState(() {
-                      addressForm.isDefault = true;
-                      _defaultAddressId = addressForm.id ?? '';
-                    });
-                    await onDefaultChange(value);
                   },
                 ),
               ),
@@ -213,28 +217,20 @@ class DisplayAdressesWidgetState extends ConsumerState<DisplayAdressesWidget> {
           content: SizedBox(
             width: MediaQuery.of(context).size.width * 0.6,
             child: SingleChildScrollView(
-              child: AddressWidget(
-                onCommuneChange: (value) {
+              child: AddressesListWidget(
+                addressesForms: [addressForm],
+                defaultAdress: _defaultAdressForm,
+                onDefaultAddressChanged: (String? value) async {
+                  final defaultAdress = widget.addresses?.firstWhere(
+                    (address) => address?.id == value,
+                    orElse: () => widget.addresses![0],
+                  );
+                  final defaultAdressForm = await adressFormService
+                      .getFormController(defaultAdress);
                   setState(() {
-                    addressForm.selectedMunicipality = value!;
+                    _defaultAdressForm = defaultAdressForm;
                   });
                 },
-                onAdressTypeChange: (type) {
-                  setState(() {
-                    addressForm.selectedType = type!;
-                  });
-                },
-                addressForm: addressForm,
-                onChange: (value) {},
-                defaultId: _defaultAddressId,
-                onDefaultAdressChange: (value) {
-                  setState(() {
-                    addressForm.isDefault = true;
-                    _defaultAddressId = value!;
-                  });
-                  widget.onChange.call(true, value);
-                },
-                toEdit: true,
               ),
             ),
           ),
@@ -346,7 +342,7 @@ class DisplayAdressesWidgetState extends ConsumerState<DisplayAdressesWidget> {
           physics: const NeverScrollableScrollPhysics(),
           itemCount: formControllers.length,
           itemBuilder: (context, index) {
-            adressId = formControllers[index].id ?? '';
+            adressId = formControllers[index].id;
             final formController = formControllers[index];
             return Center(
               child: Container(
@@ -388,7 +384,7 @@ class DisplayAdressesWidgetState extends ConsumerState<DisplayAdressesWidget> {
                         _addAdress(context, item);
                       },
                       buttonItem: WidgetInfo(
-                        title: AppLocalizations.of(context)!.btn_add_adress,
+                        title: CoreLocalizations.of(context)!.btn_add_adress,
                         enabled: true,
                         routeName: '',
                       ),

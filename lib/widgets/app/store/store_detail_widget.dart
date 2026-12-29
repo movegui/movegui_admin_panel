@@ -8,12 +8,12 @@ import 'package:movegui_admin_panel/widgets/app/pressing/dashboard/pressing_kpi_
 import 'package:movegui_admin_panel/widgets/app/store/store_employe_widget.dart';
 import 'package:movegui_admin_panel/widgets/app/store/store_info_widget.dart';
 import 'package:movegui_admin_panel/widgets/app/store/store_order_widget.dart';
-import 'package:movegui_admin_panel/widgets/util/button_widget.dart';
 import 'package:movegui_admin_panel/widgets/util/form_card_widget.dart';
-import 'package:movegui_admin_panel/widgets/util/layout_buider_widget.dart';
 import 'package:movegui_core/models/establishment/establishment_model.dart';
 import 'package:movegui_core/models/user/user_model.dart';
 import 'package:movegui_core/models/widget_info.dart';
+import 'package:movegui_core/widget/button/button_widget.dart';
+import 'package:movegui_core/widget/util/layout_buider_widget.dart';
 
 class StoreDetailWidget<M extends EstablishmentModel> extends StatelessWidget {
   final List<KpiViewModel> staticsItems;

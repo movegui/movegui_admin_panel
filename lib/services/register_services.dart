@@ -24,7 +24,6 @@ import 'package:movegui_admin_panel/services/seed_service.dart';
 import 'package:movegui_admin_panel/services/super_markts_service.dart';
 import 'package:movegui_admin_panel/services/suppliers_service.dart';
 import 'package:movegui_admin_panel/services/user_service.dart';
-import 'package:movegui_admin_panel/util/address_form_controller.dart';
 import 'package:movegui_admin_panel/util/person_form_controller.dart';
 import 'package:movegui_admin_panel/util/pressing_form_controller.dart';
 import 'package:movegui_admin_panel/util/pressing_service_form_controller.dart';
@@ -32,6 +31,7 @@ import 'package:movegui_admin_panel/util/pressing_service_type_form_controller.d
 import 'package:movegui_admin_panel/util/product_form_controller.dart';
 import 'package:movegui_admin_panel/util/user_form_controller.dart';
 import 'package:movegui_admin_panel/viewmodels/establishment_order_view_model.dart';
+import 'package:movegui_core/forms_ontrollers/address_form_controller.dart';
 import 'package:movegui_core/models/laundry/laundry_catalog_item_model.dart';
 import 'package:movegui_core/models/laundry/laundry_product_model.dart';
 

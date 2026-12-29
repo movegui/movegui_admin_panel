@@ -50,7 +50,7 @@ class TableDashboardRowWidget<M extends EstablishmentOrderViewModel>
           // Client
           Expanded(
             child: DisplayWidget(
-              text: order.userViewModel.name,
+              text: order.userViewModel.title,
               color: primaryTextColor,
             ),
           ),

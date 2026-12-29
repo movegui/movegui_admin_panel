@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:movegui_admin_panel/l10n/app_localizations.dart';
 import 'package:movegui_admin_panel/responsive.dart';
 import 'package:movegui_admin_panel/widgets/app/shared/util/display_widget_title.dart';
+import 'package:movegui_core/l10n/core_localizations.dart';
 
 class UserTabHeaderWidget extends StatelessWidget {
   const UserTabHeaderWidget({super.key});
@@ -32,7 +33,7 @@ class UserTabHeaderWidget extends StatelessWidget {
 
         DisplayWidgetTitle(
           flex: 2,
-          text: AppLocalizations.of(context)!.label_phone,
+          text: CoreLocalizations.of(context)!.label_phone,
         ),
 
         DisplayWidgetTitle(
@@ -67,7 +68,7 @@ class UserTabHeaderWidget extends StatelessWidget {
 
         DisplayWidgetTitle(
           flex: 2,
-          text: AppLocalizations.of(context)!.label_phone,
+          text: CoreLocalizations.of(context)!.label_phone,
           textAlign: TextAlign.end,
         ),
       ],

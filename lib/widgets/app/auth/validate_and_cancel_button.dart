@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:movegui_admin_panel/l10n/app_localizations.dart';
 import 'package:movegui_admin_panel/responsive.dart';
-import 'package:movegui_admin_panel/widgets/util/button_widget.dart';
+import 'package:movegui_core/l10n/core_localizations.dart';
 import 'package:movegui_core/models/widget_info.dart';
+import 'package:movegui_core/widget/button/button_widget.dart';
 
 class ValidateAndCancelButton extends StatelessWidget {
   final Future<void> Function(WidgetInfo item) onValidate;
@@ -26,7 +26,7 @@ class ValidateAndCancelButton extends StatelessWidget {
             child: ButtonWidget(
               onPressed: onCancel,
               buttonItem: WidgetInfo(
-                title: AppLocalizations.of(context)!.btn_cancel_label,
+                title: CoreLocalizations.of(context)!.btn_cancel_label,
                 enabled: true,
                 routeName: '',
               ),
@@ -45,7 +45,7 @@ class ValidateAndCancelButton extends StatelessWidget {
             child: ButtonWidget(
               onPressed: onValidate,
               buttonItem: WidgetInfo(
-                title: AppLocalizations.of(context)!.btn_register_label,
+                title: CoreLocalizations.of(context)!.btn_register_label,
                 enabled: true,
                 routeName: '',
               ),

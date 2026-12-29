@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:movegui_admin_panel/consts/widget_constants.dart';
-import 'package:movegui_admin_panel/widgets/app/separator_widget.dart';
 import 'package:movegui_admin_panel/widgets/subtitle_text.dart';
+import 'package:movegui_core/consts/widget_constants.dart';
+import 'package:movegui_core/widget/util/separator_widget.dart';
 
 class AppPanelWeb extends StatelessWidget {
   final List<Widget> childrens;

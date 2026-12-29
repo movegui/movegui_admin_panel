@@ -4,8 +4,6 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:http/http.dart' as http;
-import 'package:movegui_admin_panel/consts/app_colors.dart';
-import 'package:movegui_admin_panel/error/message_widget.dart';
 import 'package:movegui_admin_panel/exception/app_exception.dart';
 import 'package:movegui_admin_panel/l10n/app_localizations.dart';
 import 'package:movegui_admin_panel/providers/auth_provider.dart';
@@ -13,9 +11,11 @@ import 'package:movegui_admin_panel/providers/providers.dart';
 import 'package:movegui_admin_panel/services/interfaces/i_user_service.dart';
 import 'package:movegui_admin_panel/services/model_service.dart';
 import 'package:movegui_admin_panel/viewmodels/user_view_model.dart';
+import 'package:movegui_core/consts/app_colors.dart';
 import 'package:movegui_core/consts/movegui_collections.dart';
 import 'package:movegui_core/enum/enum_user_role.dart';
-import 'package:movegui_core/models/adress_model.dart';
+import 'package:movegui_core/error/message_widget.dart';
+import 'package:movegui_core/models/address_model.dart';
 import 'package:movegui_core/models/person_model.dart';
 import 'package:movegui_core/models/user/user_access_role.dart';
 import 'package:movegui_core/models/user/user_model.dart';
@@ -243,7 +243,7 @@ class UserService extends ModelService<UserModel> implements IUserService {
     String role,
     String firstName,
     String lastName,
-    List<AdressModel?> adresses,
+    List<AddressModel?> adresses,
     String phone,
     String gender,
     DateTime birthDate,
@@ -292,7 +292,7 @@ class UserService extends ModelService<UserModel> implements IUserService {
     UserRole role,
     String firstName,
     String lastName,
-    List<AdressModel?> addresses,
+    List<AddressModel?> addresses,
     String phone,
     String gender,
     DateTime birthDate,
@@ -338,7 +338,7 @@ class UserService extends ModelService<UserModel> implements IUserService {
     UserRole role,
     String firstName,
     String lastName,
-    List<AdressModel?> adresses,
+    List<AddressModel?> adresses,
     String phone,
     String gender,
     DateTime? birthDate,
@@ -393,7 +393,7 @@ class UserService extends ModelService<UserModel> implements IUserService {
     UserRole role,
     String firstName,
     String lastName,
-    List<AdressModel?> addresses,
+    List<AddressModel?> addresses,
     String phone,
     String gender,
     DateTime? birthDate,

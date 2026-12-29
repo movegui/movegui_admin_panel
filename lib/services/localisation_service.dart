@@ -7,7 +7,8 @@ import 'package:geolocator/geolocator.dart';
 import 'package:http/http.dart' as http;
 import 'package:movegui_admin_panel/my_platform.dart';
 import 'package:movegui_admin_panel/services/api_service.dart';
-import 'package:movegui_core/models/adress_model.dart';
+import 'package:movegui_core/enum/enum_adress_type.dart';
+import 'package:movegui_core/models/address_model.dart';
 import 'package:movegui_core/models/geo_cordinates_model.dart';
 
 import 'package:uuid/uuid.dart';
@@ -16,7 +17,7 @@ class LocalisationService {
   final ApiService api;
 
   LocalisationService({required this.api});
-  AdressModel? currentAdress;
+  AddressModel? currentAdress;
 
   Future<Position?> getCurrentPosition() async {
     bool serviceEnabled;
@@ -59,10 +60,10 @@ class LocalisationService {
     );
   }
 
-  Future<AdressModel?> getAddressFromPosition(
+  Future<AddressModel?> getAddressFromPosition(
     double? latitude,
     double? longitude,
-    AdressModel? currentAdress,
+    AddressModel? currentAdress,
   ) async {
     try {
       if (latitude == null || longitude == null) {
@@ -78,7 +79,7 @@ class LocalisationService {
         // longitude = -13.648931778824837;
         // latitude = 9.58162511432078;
         final myplace = await getAdressFromGeoCordinates(latitude, longitude);
-        return myplace ?? AdressModel.getDaulftObject();
+        return myplace ?? AddressModel.getDaulftObject();
       }
 
       final placemarks = await Geocoding().placemarkFromCoordinates(
@@ -88,12 +89,12 @@ class LocalisationService {
 
       if (placemarks.isEmpty) {
         final myplace = await getAdressFromGeoCordinates(latitude, longitude);
-        return myplace ?? AdressModel.getDaulftObject();
+        return myplace ?? AddressModel.getDaulftObject();
       }
 
       final place = placemarks.first;
 
-      return AdressModel(
+      return AddressModel(
         address: place.street!,
         id: Uuid().v4(),
         name: 'ot_${place.street!}',
@@ -108,7 +109,7 @@ class LocalisationService {
     }
   }
 
-  Future<AdressModel?> getAdressFromGeoCordinates(
+  Future<AddressModel?> getAdressFromGeoCordinates(
     double latitude,
     double longitude,
   ) async {
@@ -123,7 +124,7 @@ class LocalisationService {
       final addresses = data['address'].toString().split(',');
 
       if (addresses.length > 7) {
-        final addressModel = AdressModel(
+        final addressModel = AddressModel(
           address: '${addresses[0]} ${addresses[1]}',
           id: Uuid().v4(),
           name: 'ot_${addresses[0]} ${addresses[1]}',

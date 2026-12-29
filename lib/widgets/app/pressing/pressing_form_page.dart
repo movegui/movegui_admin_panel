@@ -8,11 +8,8 @@ import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:modal_progress_hud_nsn/modal_progress_hud_nsn.dart';
 import 'package:movegui_admin_panel/config/env_dev.dart';
-import 'package:movegui_admin_panel/consts/app_colors.dart';
 import 'package:movegui_admin_panel/consts/app_constants.dart';
 import 'package:movegui_admin_panel/consts/route_constants.dart';
-import 'package:movegui_admin_panel/consts/widget_constants.dart';
-import 'package:movegui_admin_panel/error/message_widget.dart';
 import 'package:movegui_admin_panel/l10n/app_localizations.dart';
 import 'package:movegui_admin_panel/methods/show_btm_alert.dart';
 import 'package:movegui_admin_panel/methods/show_alert.dart';
@@ -29,16 +26,18 @@ import 'package:movegui_admin_panel/util/pressing_form_controller.dart';
 import 'package:movegui_admin_panel/util/pressing_submit_handler.dart';
 import 'package:movegui_admin_panel/viewmodels/config_view_model.dart';
 import 'package:movegui_admin_panel/widgets/app/auth/validate_and_cancel_button.dart';
-import 'package:movegui_admin_panel/widgets/app/dashboard/dashboard_header.dart';
 import 'package:movegui_admin_panel/widgets/app/pressing/pressing_service_display_widget.dart';
 import 'package:movegui_admin_panel/widgets/app/service_config_card.dart';
 import 'package:movegui_admin_panel/widgets/app/store/store_open_hours_display_widget.dart';
 import 'package:movegui_admin_panel/widgets/app/store/store_widget.dart';
 import 'package:movegui_admin_panel/widgets/app/users/user_display_widget.dart';
+import 'package:movegui_core/consts/app_colors.dart';
+import 'package:movegui_core/consts/widget_constants.dart';
+import 'package:movegui_core/enum/enum_adress_type.dart';
 import 'package:movegui_core/enum/enum_config_type.dart';
 import 'package:movegui_core/enum/enum_establishment_type.dart';
 import 'package:movegui_core/enum/enum_user_role.dart';
-import 'package:movegui_core/models/adress_model.dart';
+import 'package:movegui_core/error/message_widget.dart';
 import 'package:movegui_core/models/dashboard/dashboard_model_data.dart';
 import 'package:movegui_core/models/laundry/laundry_catalog_item_model.dart';
 import 'package:movegui_core/models/laundry/laundry_model.dart';
@@ -114,7 +113,7 @@ class PressingFormPageState extends State<PressingFormPage> {
     if (seedService.api.env is EnvDev && !widget.isEditing) {
       final service = await seedService.getGeneratedPressingService();
       final owner = await seedService.getGeneratedUserModel(UserRole.User);
-      final employe = await seedService.getGeneratedUserModel(UserRole.Employe);
+      final employe = await seedService.getGeneratedUserModel(UserRole.User);
       final manager = await seedService.getGeneratedUserModel(UserRole.User);
 
       final pressingTestData = await seedService.generatePressing();
@@ -144,22 +143,6 @@ class PressingFormPageState extends State<PressingFormPage> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
-                        DashboardHeader(
-                          title: AppLocalizations.of(
-                            context,
-                          )!.pressing_add_dashboard_title,
-                          subtitle: AppLocalizations.of(
-                            context,
-                          )!.pressing_add_dashboard_sub_title,
-                          onPressed: () async {
-                            context.go(RouteConstants.PRESSING_ALL_ROUTE);
-                          },
-                          buttonText: AppLocalizations.of(
-                            context,
-                          )!.btn_all_cleaners,
-                        ),
-
-                        const SizedBox(height: WidgetConstants.sepWidget),
                         StoreWidget(
                           storeConstants: PressingConstants(),
                           formController: formController,

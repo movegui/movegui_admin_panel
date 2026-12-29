@@ -2,10 +2,7 @@ import 'package:another_flushbar/flushbar.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:movegui_admin_panel/consts/app_colors.dart';
 import 'package:movegui_admin_panel/consts/route_constants.dart';
-import 'package:movegui_admin_panel/consts/widget_constants.dart';
-import 'package:movegui_admin_panel/error/message_widget.dart';
 import 'package:movegui_admin_panel/l10n/app_localizations.dart';
 import 'package:movegui_admin_panel/methods/functions.dart';
 import 'package:movegui_admin_panel/providers/establishment_model_provider.dart';
@@ -16,7 +13,11 @@ import 'package:movegui_admin_panel/widgets/app/dashboard/dashboard_header.dart'
 import 'package:movegui_admin_panel/widgets/app/pressing/establishment_tool_bar_widget.dart';
 import 'package:movegui_admin_panel/widgets/app/shared/establishment_tab_header_widget.dart';
 import 'package:movegui_admin_panel/widgets/app/shared/establishment_tab_row_widget.dart';
+import 'package:movegui_core/consts/app_colors.dart';
+import 'package:movegui_core/consts/widget_constants.dart';
 import 'package:movegui_core/enum/enum_establishment_type.dart';
+import 'package:movegui_core/error/message_widget.dart';
+import 'package:movegui_core/l10n/core_localizations.dart';
 import 'package:movegui_core/models/laundry/laundry_model.dart';
 
 class AllPressingPage extends ConsumerStatefulWidget {
@@ -142,10 +143,10 @@ class AllPressingPageState extends ConsumerState<AllPressingPage> {
                                   (EstablishmentViewModel establishment) async {
                                     MessageWidget.errorMessage(
                                       context,
-                                      AppLocalizations.of(
+                                      CoreLocalizations.of(
                                         context,
                                       )!.deactivate_button_title,
-                                      AppLocalizations.of(
+                                      CoreLocalizations.of(
                                         context,
                                       )!.deactivate_button_message,
                                       Icon(Icons.error, color: AppColors.error),

@@ -1,10 +1,10 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:movegui_admin_panel/consts/app_colors.dart';
-import 'package:movegui_admin_panel/consts/widget_constants.dart';
 import 'package:movegui_admin_panel/viewmodels/kpi_view_model.dart';
-import 'package:movegui_admin_panel/widgets/app/shared/util/icon_badge_widget.dart';
 import 'package:movegui_admin_panel/widgets/util/section_container_widget.dart';
+import 'package:movegui_core/consts/app_colors.dart';
+import 'package:movegui_core/consts/widget_constants.dart';
 import 'package:movegui_core/extension/kpi_type_extension.dart';
+import 'package:movegui_core/widget/util/icon_badge_widget.dart';
 
 class KpiCard extends StatelessWidget {
   final KpiViewModel item;

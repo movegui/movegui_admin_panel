@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:movegui_admin_panel/consts/app_colors.dart';
 import 'package:movegui_admin_panel/l10n/app_localizations.dart';
+import 'package:movegui_admin_panel/responsive.dart';
+import 'package:movegui_core/consts/app_colors.dart';
 
 class StatusToggleWidget extends StatelessWidget {
   final bool isActive;
@@ -18,70 +19,86 @@ class StatusToggleWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+    final localizations = AppLocalizations.of(context)!;
+
+    final statusColor = isActive ? AppColors.active : AppColors.disabled;
+
+    final title = isActive
+        ? localizations.service_active_title
+        : deactiveDescription ?? localizations.service_deactive_title;
+
+    final description = isActive
+        ? activeDescription ?? localizations.service_active_descrip
+        : localizations.service_deactive_descrip;
+
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
-      decoration: BoxDecoration(borderRadius: BorderRadius.circular(10)),
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+      decoration: BoxDecoration(
+        color: colorScheme.surfaceContainerLowest,
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(
+          color: colorScheme.outlineVariant.withValues(alpha: 0.6),
+        ),
+      ),
       child: Row(
         children: [
+          // Icône du statut
           Container(
-            width: 38,
-            height: 38,
+            width: 42,
+            height: 42,
             decoration: BoxDecoration(
-              color: Theme.of(
-                context,
-              ).colorScheme.primary.withValues(alpha: 0.08),
-              borderRadius: BorderRadius.circular(8),
+              color: statusColor.withValues(alpha: 0.10),
+              borderRadius: BorderRadius.circular(10),
             ),
             child: Icon(
-              Icons.check_circle_outline,
-              color: isActive ? AppColors.active : AppColors.disabled,
-              size: 20,
+              isActive
+                  ? Icons.check_circle_outline
+                  : Icons.highlight_off_outlined,
+              color: statusColor,
+              size: 22,
             ),
           ),
+
           const SizedBox(width: 14),
-          isActive
-              ? Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        AppLocalizations.of(context)!.service_active_title,
-                        style: TextStyle(color: AppColors.active),
-                      ),
-                      SizedBox(height: 2),
-                      Text(
-                        activeDescription ??
-                            AppLocalizations.of(
-                              context,
-                            )!.service_active_descrip,
-                        style: TextStyle(color: AppColors.info),
-                      ),
-                    ],
-                  ),
-                )
-              : Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        deactiveDescription ??
-                            AppLocalizations.of(
-                              context,
-                            )!.service_deactive_title,
-                        style: TextStyle(color: AppColors.disabled),
-                      ),
-                      SizedBox(height: 2),
-                      Text(
-                        AppLocalizations.of(context)!.service_deactive_descrip,
-                        style: TextStyle(color: AppColors.error),
-                      ),
-                    ],
+
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  title,
+                  style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                    fontWeight: FontWeight.w600,
+                    color: isActive
+                        ? colorScheme.onSurface
+                        : AppColors.disabled,
                   ),
                 ),
+
+                const SizedBox(height: 4),
+                Responsive.isDesktop(context)
+                    ? Text(
+                        description,
+                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                          color: isActive
+                              ? colorScheme.onSurfaceVariant
+                              : AppColors.disabled,
+                          height: 1.4,
+                        ),
+                      )
+                    : Text(''),
+              ],
+            ),
+          ),
+
+          const SizedBox(width: 12),
+
           Switch(
             value: isActive,
             onChanged: onChanged,
-            activeThumbColor: AppColors.active,
+            activeThumbColor: colorScheme.primary,
+            activeTrackColor: colorScheme.primary.withValues(alpha: 0.35),
             inactiveThumbColor: AppColors.disabled,
           ),
         ],

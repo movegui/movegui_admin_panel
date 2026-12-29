@@ -1,14 +1,14 @@
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:movegui_admin_panel/consts/app_colors.dart';
 import 'package:movegui_admin_panel/consts/route_constants.dart';
-import 'package:movegui_admin_panel/consts/widget_constants.dart';
 import 'package:movegui_admin_panel/l10n/app_localizations.dart';
 import 'package:movegui_admin_panel/methods/messages.dart';
 import 'package:movegui_admin_panel/services/register_services.dart';
 import 'package:movegui_admin_panel/services/user_service.dart';
 import 'package:movegui_admin_panel/widgets/app/auth/validation_button.dart';
+import 'package:movegui_core/consts/app_colors.dart';
+import 'package:movegui_core/consts/widget_constants.dart';
 import 'package:movegui_core/models/user/user_model.dart';
 import 'package:movegui_core/models/widget_info.dart';
 import 'package:pinput/pinput.dart';

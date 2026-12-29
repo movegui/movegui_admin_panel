@@ -1,17 +1,17 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:movegui_admin_panel/consts/widget_constants.dart';
 import 'package:movegui_admin_panel/l10n/app_localizations.dart';
 import 'package:movegui_admin_panel/responsive.dart';
 import 'package:movegui_admin_panel/util/person_form_controller.dart';
-import 'package:movegui_admin_panel/widgets/address/address_list_widget.dart';
-import 'package:movegui_admin_panel/widgets/app/separator_widget.dart';
-import 'package:movegui_admin_panel/widgets/input/input_email_widget.dart';
-import 'package:movegui_admin_panel/widgets/app/shared/picker/birthdate_picker.dart';
 import 'package:movegui_admin_panel/widgets/app/shared/picker/gender_picker.dart';
 import 'package:movegui_admin_panel/widgets/image_picker_widget.dart';
-import 'package:movegui_admin_panel/widgets/input/input_name_widget.dart';
-import 'package:movegui_admin_panel/widgets/input/input_phone_widget.dart';
-import 'package:movegui_core/models/adress_model.dart';
+import 'package:movegui_core/consts/widget_constants.dart';
+import 'package:movegui_core/enum/enum_adress_type.dart';
+import 'package:movegui_core/widget/adresse/addresses_list_widget.dart';
+import 'package:movegui_core/widget/input/input_email_widget.dart';
+import 'package:movegui_core/widget/input/input_name_widget.dart';
+import 'package:movegui_core/widget/input/input_phone_widget.dart';
+import 'package:movegui_core/widget/picker/birthdate_picker.dart';
+import 'package:movegui_core/widget/util/separator_widget.dart';
 
 class AddPersonWidget extends StatelessWidget {
   final PersonFormController personForm;
@@ -56,12 +56,12 @@ class AddPersonWidget extends StatelessWidget {
         children: [
           !isDesktop
               ? _buildImagePicker(context, isDesktop)
-              : SizedBox(width: 8, height: 8),
+              : SizedBox(width: 4, height: 4),
           if (isDesktop)
             Expanded(flex: 4, child: _buildFormFields(context))
           else
             _buildFormFields(context),
-          const SizedBox(width: 8, height: 8),
+          const SizedBox(width: 4, height: 4),
           isDesktop
               ? _buildImagePicker(context, isDesktop)
               : SizedBox(width: 8, height: 8),
@@ -85,6 +85,7 @@ class AddPersonWidget extends StatelessWidget {
       },
       builder: (field) => Column(
         mainAxisSize: MainAxisSize.min,
+        mainAxisAlignment: MainAxisAlignment.center,
         children: [
           imagePicker,
           if (field.errorText != null)
@@ -127,48 +128,70 @@ class AddPersonWidget extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             Expanded(
-              child: GenderPicker(
-                onGenderChanged: (value) {
-                  onGenderChanged.call(value);
-                },
-                gender: personForm.gender,
+              child: Padding(
+                padding: const EdgeInsets.all(2.0),
+                child: GenderPicker(
+                  onGenderChanged: (value) {
+                    onGenderChanged.call(value);
+                  },
+                  gender: personForm.gender,
+                ),
               ),
             ),
-            SizedBox(width: 16), // optional spacing
+            SizedBox(width: WidgetConstants.sepWidget), // optional spacing
             Expanded(
-              child: BirthdatePicker(
-                onBirthDateChanged: (value) {
-                  onBirthDateChanged!.call(value);
-                },
-                birthDate: personForm.birthDate,
+              child: Padding(
+                padding: const EdgeInsets.all(2.0),
+                child: BirthdatePicker(
+                  onBirthDateChanged: (value) {
+                    onBirthDateChanged!.call(value);
+                  },
+                  birthDate: personForm.birthDate,
+                ),
               ),
             ),
           ],
         ),
+
+        SizedBox(height: WidgetConstants.sepWidget),
 
         InputNameWidget(
           nameController: personForm.firstName,
           nameFocusNode: personForm.firstNameFocusNode,
           hinterText: AppLocalizations.of(context)!.input_hint_first_name,
         ),
-        SizedBox(height: WidgetConstants.sepWidget * 2),
+
+        SizedBox(height: WidgetConstants.sepWidget),
+
         InputNameWidget(
           nameController: personForm.lastName,
           nameFocusNode: personForm.lastNameFocusNode,
           hinterText: AppLocalizations.of(context)!.input_hint_last_name,
         ),
-        SizedBox(height: WidgetConstants.sepWidget * 2),
+
+        SizedBox(height: WidgetConstants.sepWidget),
+
         InputEmailWidget(
           emailController: personForm.email,
           emailFocusNode: personForm.emailFocusNode,
         ),
-        SizedBox(height: WidgetConstants.sepWidget * 2),
+
+        SizedBox(height: WidgetConstants.sepWidget),
+
         InputPhoneWidget(
           phoneController: personForm.phone,
           phoneFocusNode: personForm.phoneFocusNode,
         ),
-        AddressListWidget(personForm: personForm),
-        SeparatorWidget(height: WidgetConstants.sepWidget * 2),
+
+        SizedBox(height: WidgetConstants.sepWidget),
+
+        AddressesListWidget(
+          addressesForms: personForm.adressesForms,
+          defaultAdress: personForm.adressesForms[0],
+          onDefaultAddressChanged: (String? value) {},
+        ),
+
+        SeparatorWidget(height: WidgetConstants.sepWidget),
       ],
     );
   }

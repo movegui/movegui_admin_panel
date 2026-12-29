@@ -49,6 +49,11 @@ class OrderViewModel {
     userViewModel: UserViewModel(
       firstname: userViewModel.firstname,
       lastname: userViewModel.lastname,
+      email: userViewModel.email,
+      phone: userViewModel.phone,
+      role: userViewModel.role,
+      id: userViewModel.id ?? '',
+      isActive: userViewModel.model.isActive ?? false,
     ),
     total: total,
     status: status,

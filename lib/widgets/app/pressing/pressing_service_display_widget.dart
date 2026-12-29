@@ -2,7 +2,6 @@ import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 import 'package:movegui_admin_panel/config/env_dev.dart';
 import 'package:movegui_admin_panel/consts/app_constants.dart';
-import 'package:movegui_admin_panel/consts/widget_constants.dart';
 import 'package:movegui_admin_panel/l10n/app_localizations.dart';
 import 'package:movegui_admin_panel/services/form_services/pressing_services_form_service.dart';
 import 'package:movegui_admin_panel/services/form_services/pressing_services_type_form_service.dart';
@@ -15,11 +14,13 @@ import 'package:movegui_admin_panel/widgets/app/empty_widget.dart';
 import 'package:movegui_admin_panel/widgets/app/pressing/pressing_service_type_display_widget.dart';
 import 'package:movegui_admin_panel/widgets/app/pressing/pressing_service_list_widget.dart';
 import 'package:movegui_admin_panel/widgets/app/shared/picker/model_picker.dart';
-import 'package:movegui_admin_panel/widgets/util/button_widget.dart';
 import 'package:movegui_admin_panel/widgets/util/search_filter_row.dart';
+import 'package:movegui_core/consts/widget_constants.dart';
+import 'package:movegui_core/l10n/core_localizations.dart';
 import 'package:movegui_core/models/laundry/laundry_catalog_item_model.dart';
 import 'package:movegui_core/models/laundry/laundry_service_type_model.dart';
 import 'package:movegui_core/models/widget_info.dart';
+import 'package:movegui_core/widget/button/button_widget.dart';
 
 class PressingServiceDisplayWidget extends StatefulWidget {
   const PressingServiceDisplayWidget({
@@ -225,7 +226,7 @@ class PressingServiceDisplayWidgetState
         dialogContext.pop();
       },
       buttonItem: WidgetInfo(
-        title: AppLocalizations.of(dialogContext)!.btn_register_label,
+        title: CoreLocalizations.of(dialogContext)!.btn_register_label,
         enabled: true,
         routeName: '',
       ),
@@ -250,7 +251,7 @@ class PressingServiceDisplayWidgetState
         dialogContext.pop();
       },
       buttonItem: WidgetInfo(
-        title: AppLocalizations.of(context)!.btn_cancel_label,
+        title: CoreLocalizations.of(context)!.btn_cancel_label,
         enabled: true,
         routeName: '',
       ),

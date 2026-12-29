@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:movegui_admin_panel/util/form_controller.dart';
 import 'package:movegui_admin_panel/util/pressing_service_type_form_controller.dart';
 import 'package:movegui_admin_panel/util/product_form_controller.dart';
 import 'package:movegui_core/enum/enum_establishment_category.dart';
+import 'package:movegui_core/forms_ontrollers/form_controller.dart';
 import 'package:movegui_core/models/laundry/laundry_catalog_item_model.dart';
 import 'package:movegui_core/models/laundry/laundry_product_model.dart';
 import 'package:movegui_core/models/laundry/laundry_service_type_model.dart';

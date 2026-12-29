@@ -6,12 +6,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:movegui_admin_panel/consts/app_colors.dart';
 import 'package:movegui_admin_panel/consts/app_constants.dart';
 import 'package:movegui_admin_panel/consts/route_constants.dart';
-import 'package:movegui_admin_panel/consts/validator.dart';
-import 'package:movegui_admin_panel/consts/widget_constants.dart';
-import 'package:movegui_admin_panel/error/message_widget.dart';
 import 'package:movegui_admin_panel/l10n/app_localizations.dart';
 import 'package:movegui_admin_panel/methods/show_btm_alert.dart';
 import 'package:movegui_admin_panel/providers/auth_provider.dart';
@@ -24,13 +20,19 @@ import 'package:movegui_admin_panel/services/user_service.dart';
 import 'package:movegui_admin_panel/util/person_form_controller.dart';
 import 'package:movegui_admin_panel/widgets/add_person_widget.dart';
 import 'package:movegui_admin_panel/widgets/app/auth/validation_button.dart';
-import 'package:movegui_admin_panel/widgets/app/separator_widget.dart';
 import 'package:movegui_admin_panel/widgets/auth/repeat_password_widget.dart';
+import 'package:movegui_core/consts/app_colors.dart';
+import 'package:movegui_core/consts/validator.dart';
+import 'package:movegui_core/consts/widget_constants.dart';
+import 'package:movegui_core/enum/enum_adress_type.dart';
 import 'package:movegui_core/enum/enum_user_role.dart';
-import 'package:movegui_core/models/adress_model.dart';
+import 'package:movegui_core/error/message_widget.dart';
+import 'package:movegui_core/l10n/core_localizations.dart';
+import 'package:movegui_core/models/address_model.dart';
 import 'package:movegui_core/models/geo_cordinates_model.dart';
 import 'package:movegui_core/models/user/user_model.dart';
 import 'package:movegui_core/models/widget_info.dart';
+import 'package:movegui_core/widget/util/separator_widget.dart';
 import 'package:uuid/uuid.dart';
 
 class RegisterEmailPage extends ConsumerStatefulWidget {
@@ -126,7 +128,7 @@ class RegisterEmailPageState extends ConsumerState<RegisterEmailPage> {
                 await authentificationService.isSuperUser(context, ref) ||
                 await authentificationService.isAdmin(context, ref);
             if (isAuthorize) {
-              final addressModel = AdressModel(
+              final addressModel = AddressModel(
                 address: formController.adressesForms[0].address.text.trim(),
                 id: Uuid().v4(),
                 name:
@@ -157,7 +159,7 @@ class RegisterEmailPageState extends ConsumerState<RegisterEmailPage> {
                 formController.firstName.text.trim(),
                 formController.lastName.text.trim(),
                 [
-                  AdressModel(
+                  AddressModel(
                     address: formController.adressesForms[0].address.text
                         .trim(),
                     id: Uuid().v4(),
@@ -256,7 +258,7 @@ class RegisterEmailPageState extends ConsumerState<RegisterEmailPage> {
             textInputAction: TextInputAction.next,
             keyboardType: TextInputType.emailAddress,
             decoration: InputDecoration(
-              hintText: AppLocalizations.of(context)!.input_hint_adress_email,
+              hintText: CoreLocalizations.of(context)!.input_hint_adress_email,
               prefixIcon: const Icon(Icons.mail),
             ),
             onFieldSubmitted: (value) {
@@ -321,7 +323,7 @@ class RegisterEmailPageState extends ConsumerState<RegisterEmailPage> {
             child: ValidationButton(
               fn: _registerFCT,
               buttonItem: WidgetInfo(
-                title: AppLocalizations.of(context)!.btn_register_label,
+                title: CoreLocalizations.of(context)!.btn_register_label,
                 enabled: true,
                 routeName: RouteConstants.HOME_ROUTE,
               ),

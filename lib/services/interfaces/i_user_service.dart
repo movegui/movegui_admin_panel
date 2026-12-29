@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:movegui_core/enum/enum_user_role.dart';
-import 'package:movegui_core/models/adress_model.dart';
+import 'package:movegui_core/models/address_model.dart';
 import 'package:movegui_core/models/user/user_model.dart';
 
 abstract class IUserService {
@@ -20,7 +20,7 @@ abstract class IUserService {
     String role,
     String firstName,
     String lastName,
-    List<AdressModel> adresses,
+    List<AddressModel> adresses,
     String phone,
     String gender,
     DateTime birthDate,
@@ -32,7 +32,7 @@ abstract class IUserService {
     UserRole role,
     String firstName,
     String lastName,
-    List<AdressModel> adresses,
+    List<AddressModel> adresses,
     String phone,
     String gender,
     DateTime birthDate,
@@ -44,7 +44,7 @@ abstract class IUserService {
     UserRole role,
     String firstName,
     String lastName,
-    List<AdressModel> adresses,
+    List<AddressModel> adresses,
     String phone,
     String gender,
     DateTime birthDate,
@@ -57,7 +57,7 @@ abstract class IUserService {
     UserRole role,
     String firstName,
     String lastName,
-    List<AdressModel?> addresses,
+    List<AddressModel?> addresses,
     String phone,
     String gender,
     DateTime birthDate,

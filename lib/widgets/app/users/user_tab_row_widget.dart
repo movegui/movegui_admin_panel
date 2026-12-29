@@ -1,18 +1,19 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:movegui_admin_panel/responsive.dart';
+import 'package:movegui_admin_panel/viewmodels/user_view_model.dart';
 import 'package:movegui_admin_panel/widgets/app/shared/util/display_widget.dart';
+import 'package:movegui_admin_panel/widgets/util/action_tab_widget.dart';
 import 'package:movegui_admin_panel/widgets/util/status_widget.dart';
-import 'package:movegui_core/models/user/user_model.dart';
 
 class UserTabRowWidget extends StatelessWidget {
-  final UserModel user;
-  final ValueChanged<UserModel> onEdit;
-  final ValueChanged<UserModel> onDelete;
-  final ValueChanged<UserModel> onChangeStatus;
+  final UserViewModel viewModel;
+  final ValueChanged<UserViewModel> onEdit;
+  final ValueChanged<UserViewModel> onDelete;
+  final ValueChanged<UserViewModel> onChangeStatus;
 
   const UserTabRowWidget({
     super.key,
-    required this.user,
+    required this.viewModel,
     required this.onEdit,
     required this.onDelete,
     required this.onChangeStatus,
@@ -44,43 +45,36 @@ class UserTabRowWidget extends StatelessWidget {
               Expanded(
                 flex: 3,
                 child: DisplayWidget(
-                  text: '${user.personModel?.name}',
+                  text: viewModel.title,
                   textAlign: TextAlign.left,
                 ),
               ),
 
-              Expanded(
-                flex: 3,
-                child: DisplayWidget(text: user.personModel?.email ?? ''),
-              ),
+              Expanded(flex: 3, child: DisplayWidget(text: viewModel.email)),
+
+              Expanded(flex: 2, child: DisplayWidget(text: viewModel.phone)),
 
               Expanded(
                 flex: 2,
-                child: DisplayWidget(text: user.personModel?.phone ?? ''),
+                child: DisplayWidget(text: viewModel.role.name),
               ),
-
-              Expanded(flex: 2, child: DisplayWidget(text: user.role.name)),
 
               Expanded(
                 flex: 2,
                 child: StatusWidget(
-                  isActive: user.isActive ?? false,
+                  isActive: viewModel.model.isActive ?? false,
                   icon: Icons.dry_cleaning_rounded,
                 ),
               ),
 
               Expanded(
                 flex: 2,
-                child: Text('to korrigieren'),
-
-                /*
-                 ActionTabWidget<UserModel>(
-                  model: user,
+                child: ActionTabWidget<UserViewModel>(
+                  viewModel: viewModel,
                   onEdit: onEdit,
                   onDelete: onDelete,
                   onChangeStatus: onChangeStatus,
                 ),
-                */
               ),
             ],
           ),
@@ -102,20 +96,17 @@ class UserTabRowWidget extends StatelessWidget {
               Expanded(
                 flex: 3,
                 child: DisplayWidget(
-                  text: user.personModel?.name ?? '',
+                  text: viewModel.title,
                   textAlign: TextAlign.left,
                 ),
               ),
 
-              Expanded(
-                flex: 2,
-                child: DisplayWidget(text: user.personModel?.email ?? ''),
-              ),
+              Expanded(flex: 2, child: DisplayWidget(text: viewModel.email)),
 
               Expanded(
                 flex: 2,
                 child: DisplayWidget(
-                  text: user.personModel?.phone ?? '',
+                  text: viewModel.phone,
                   textAlign: TextAlign.end,
                 ),
               ),

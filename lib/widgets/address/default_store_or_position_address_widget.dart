@@ -1,10 +1,9 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:movegui_admin_panel/widgets/address/default_address_widget.dart';
-import 'package:movegui_admin_panel/widgets/address/default_selection_widget.dart';
-import 'package:movegui_core/models/adress_model.dart';
+import 'package:movegui_core/models/address_model.dart';
+import 'package:movegui_core/widget/adresse/default_address_widget.dart';
 
 class DefaultStoreOrPositionAddressWidget extends StatelessWidget {
-  final AdressModel? model;
+  final AddressModel? model;
   final String? defaultId;
   final ValueChanged<String?> onDefaultChange;
   final String? title;
@@ -47,7 +46,12 @@ class DefaultStoreOrPositionAddressWidget extends StatelessWidget {
                     ),
                   ),
                 ),
-                if (model?.id == defaultId) DefaultAddressWidget(),
+                if (model?.id == defaultId)
+                  DefaultAddressWidget(
+                    defaultId: defaultId!,
+                    addressId: model?.id ?? '',
+                    onDefaultAddressChange: (String value) {},
+                  ),
               ],
             ),
             const SizedBox(height: 4),
@@ -69,13 +73,12 @@ class DefaultStoreOrPositionAddressWidget extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 4),
-                DefaultSelectionWidget(
-                  defaultId: defaultId,
-                  onDefaultChange: (String? value) {
+                DefaultAddressWidget(
+                  defaultId: defaultId ?? '',
+                  onDefaultAddressChange: (String? value) {
                     onDefaultChange.call(value);
                   },
-                  selectedId: model?.id ?? '',
-                  title: title,
+                  addressId: model?.id ?? '',
                 ),
               ],
             ),

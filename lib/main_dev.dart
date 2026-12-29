@@ -18,6 +18,7 @@ import 'package:movegui_admin_panel/providers/providers.dart';
 import 'package:movegui_admin_panel/services/pressing_services_types_service.dart';
 import 'package:movegui_admin_panel/services/register_services.dart';
 import 'package:movegui_admin_panel/services/user_service.dart';
+import 'package:movegui_core/l10n/core_localizations.dart';
 import 'package:movegui_core/models/user/user_model.dart';
 
 void main() async {
@@ -76,6 +77,7 @@ class _MoveguiAdminAppState extends ConsumerState<MoveguiAdminApp> {
       debugShowCheckedModeBanner: false,
       localizationsDelegates: const [
         AppLocalizations.delegate,
+        CoreLocalizations.delegate,
         GlobalMaterialLocalizations.delegate,
         GlobalWidgetsLocalizations.delegate,
         GlobalCupertinoLocalizations.delegate,

@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:movegui_admin_panel/consts/app_colors.dart';
-import 'package:movegui_admin_panel/util/form_controller.dart';
+import 'package:movegui_core/consts/app_colors.dart';
+import 'package:movegui_core/forms_ontrollers/form_controller.dart';
 import 'package:movegui_core/models/laundry/laundry_service_type_model.dart';
 import 'package:uuid/uuid.dart';
 

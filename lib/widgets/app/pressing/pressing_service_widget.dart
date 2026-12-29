@@ -1,15 +1,15 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:movegui_admin_panel/consts/validator.dart';
-import 'package:movegui_admin_panel/consts/widget_constants.dart';
 import 'package:movegui_admin_panel/l10n/app_localizations.dart';
 import 'package:movegui_admin_panel/responsive.dart';
 import 'package:movegui_admin_panel/util/pressing_service_form_controller.dart';
-import 'package:movegui_admin_panel/widgets/input/input_widget.dart';
 import 'package:movegui_admin_panel/widgets/app/shared/picker/model_picker.dart';
 import 'package:movegui_admin_panel/widgets/app/shared/picker/price_type_picker.dart';
 import 'package:movegui_admin_panel/widgets/util/section_title_widget.dart';
 import 'package:movegui_admin_panel/widgets/util/status_toggle_widget.dart';
+import 'package:movegui_core/consts/validator.dart';
+import 'package:movegui_core/consts/widget_constants.dart';
 import 'package:movegui_core/models/laundry/laundry_service_type_model.dart';
+import 'package:movegui_core/widget/input/input_widget.dart';
 
 class PressingServiceWidget extends StatelessWidget {
   final PressingServiceFormController controller;

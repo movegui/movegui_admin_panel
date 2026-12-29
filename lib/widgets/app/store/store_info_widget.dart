@@ -1,9 +1,10 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:movegui_admin_panel/consts/widget_constants.dart';
 import 'package:movegui_admin_panel/l10n/app_localizations.dart';
 import 'package:movegui_admin_panel/widgets/util/item_widget.dart';
 import 'package:movegui_admin_panel/widgets/util/section_title_widget.dart';
 import 'package:movegui_admin_panel/widgets/app/shared/util/status_chip_widget.dart';
+import 'package:movegui_core/consts/widget_constants.dart';
+import 'package:movegui_core/l10n/core_localizations.dart';
 import 'package:movegui_core/models/establishment/establishment_model.dart';
 
 class StoreInfoWidget extends StatelessWidget {
@@ -33,7 +34,7 @@ class StoreInfoWidget extends StatelessWidget {
           size: 17,
         ),
         ItemWidget(
-          label: AppLocalizations.of(context)!.label_phone,
+          label: CoreLocalizations.of(context)!.label_phone,
           value: model.phone,
           icon: Icons.phone,
           surface: 25,

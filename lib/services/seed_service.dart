@@ -12,11 +12,12 @@ import 'package:movegui_admin_panel/viewmodels/recent_activity_view_model.dart';
 import 'package:movegui_admin_panel/viewmodels/user_view_model.dart';
 import 'package:movegui_admin_panel/widgets/app/shared/order_evolution_panel.dart';
 import 'package:movegui_core/enum/enum_activity_type.dart';
+import 'package:movegui_core/enum/enum_adress_type.dart';
 import 'package:movegui_core/enum/enum_establishment_category.dart';
 import 'package:movegui_core/enum/enum_establishment_type.dart';
 import 'package:movegui_core/enum/enum_order_status.dart';
 import 'package:movegui_core/enum/enum_user_role.dart';
-import 'package:movegui_core/models/adress_model.dart';
+import 'package:movegui_core/models/address_model.dart';
 import 'package:movegui_core/models/geo_cordinates_model.dart';
 import 'package:movegui_core/models/laundry/laundry_catalog_item_model.dart';
 import 'package:movegui_core/models/laundry/laundry_model.dart';
@@ -141,36 +142,45 @@ class SeedService {
         establishmentCategory: EstablishmentCategory.laundry_etablishment,
       );
 
-  Future<PersonModel> getGeneratedPerson() async => PersonModel(
-    id: Uuid().v4(),
-    name: faker.person.name(),
-    createdAt: DateTime.now(),
-    firstName: faker.person.firstName(),
-    lastName: faker.person.lastName(),
-    profileImageUrl:
-        null, //'https://i.pravatar.cc/200?img=${faker.randomGenerator.integer(70, min: 1)}',
-    email: faker.internet.email(),
-    phone: faker.phoneNumber.de(),
-    gender: 'm',
-    birthDate: faker.date.dateTime(),
-    addresses: [
-      AdressModel(
-        address: faker.address.streetName(),
-        id: Uuid().v4(),
-        name: faker.address.streetAddress(),
-        createdAt: DateTime.now(),
-        district: faker.address.city(),
-        minucipality: 'di',
-        geoCordinates: GeoCordinatesModel(
-          longitude: faker.geo.longitude(),
-          latitude: faker.geo.latitude(),
-        ),
-        adressType: AdressType.home,
-      ),
-    ],
-  );
+  Future<PersonModel> getGeneratedPerson() async {
+    final now = DateTime.now();
+    final random = faker.randomGenerator;
 
-  Future<AdressModel> getgeneratedAdress() async => AdressModel(
+    return PersonModel(
+      id: Uuid().v4(),
+      name: faker.person.name(),
+      createdAt: DateTime.now(),
+      firstName: faker.person.firstName(),
+      lastName: faker.person.lastName(),
+      profileImageUrl:
+          null, //'https://i.pravatar.cc/200?img=${faker.randomGenerator.integer(70, min: 1)}',
+      email: faker.internet.email(),
+      phone: faker.phoneNumber.de(),
+      gender: 'm',
+      birthDate: DateTime(
+        now.year - random.integer(65, min: 18),
+        random.integer(12, min: 1),
+        random.integer(28, min: 1),
+      ),
+      addresses: [
+        AddressModel(
+          address: faker.address.streetName(),
+          id: Uuid().v4(),
+          name: faker.address.streetAddress(),
+          createdAt: DateTime.now(),
+          district: faker.address.city(),
+          minucipality: 'di',
+          geoCordinates: GeoCordinatesModel(
+            longitude: faker.geo.longitude(),
+            latitude: faker.geo.latitude(),
+          ),
+          adressType: AdressType.home,
+        ),
+      ],
+    );
+  }
+
+  Future<AddressModel> getgeneratedAdress() async => AddressModel(
     address: faker.address.streetName(),
     id: Uuid().v4(),
     name: faker.address.streetAddress(),
@@ -337,6 +347,11 @@ class SeedService {
         userViewModel: UserViewModel(
           firstname: faker.person.firstName(),
           lastname: faker.person.firstName(),
+          email: faker.internet.email(),
+          phone: faker.phoneNumber.de(),
+          role: UserRole.User,
+          id: Uuid().v4(),
+          isActive: true,
         ),
         total: double.parse(
           faker.randomGenerator
@@ -354,6 +369,11 @@ class SeedService {
         userViewModel: UserViewModel(
           firstname: faker.person.firstName(),
           lastname: faker.person.firstName(),
+          email: faker.internet.email(),
+          phone: faker.phoneNumber.de(),
+          role: UserRole.User,
+          id: Uuid().v4(),
+          isActive: true,
         ),
         total: double.parse(
           faker.randomGenerator
@@ -371,6 +391,11 @@ class SeedService {
         userViewModel: UserViewModel(
           firstname: faker.person.firstName(),
           lastname: faker.person.firstName(),
+          email: faker.internet.email(),
+          phone: faker.phoneNumber.de(),
+          role: UserRole.User,
+          id: Uuid().v4(),
+          isActive: true,
         ),
         total: double.parse(
           faker.randomGenerator
@@ -388,6 +413,11 @@ class SeedService {
         userViewModel: UserViewModel(
           firstname: faker.person.firstName(),
           lastname: faker.person.firstName(),
+          email: faker.internet.email(),
+          phone: faker.phoneNumber.de(),
+          role: UserRole.User,
+          id: Uuid().v4(),
+          isActive: true,
         ),
         total: double.parse(
           faker.randomGenerator

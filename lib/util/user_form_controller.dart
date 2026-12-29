@@ -1,9 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:movegui_admin_panel/services/form_services/person_form_service.dart';
 import 'package:movegui_admin_panel/services/register_services.dart';
-import 'package:movegui_admin_panel/util/form_controller.dart';
 import 'package:movegui_admin_panel/util/person_form_controller.dart';
 import 'package:movegui_core/enum/enum_user_role.dart';
+import 'package:movegui_core/forms_ontrollers/form_controller.dart';
 import 'package:movegui_core/models/person_model.dart';
 import 'package:movegui_core/models/user/user_model.dart';
 

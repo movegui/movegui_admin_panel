@@ -1,10 +1,10 @@
 import 'dart:io';
 import 'dart:typed_data';
 import 'package:material_ui/material_ui.dart';
-import 'package:movegui_admin_panel/util/address_form_controller.dart';
-import 'package:movegui_admin_panel/util/form_controller.dart';
 import 'package:movegui_core/enum/enum_establishment_type.dart';
-import 'package:movegui_core/models/adress_model.dart';
+import 'package:movegui_core/forms_ontrollers/address_form_controller.dart';
+import 'package:movegui_core/forms_ontrollers/form_controller.dart';
+import 'package:movegui_core/models/address_model.dart';
 import 'package:movegui_core/models/establishment/establishment_model.dart';
 import 'package:movegui_core/models/open_hours_model.dart';
 import 'package:movegui_core/models/user/user_model.dart';
@@ -27,7 +27,7 @@ abstract class StoreFormController<T extends EstablishmentModel>
   File? pickedImage;
   Uint8List? webImage;
   EstablishmentType? establishmentType = EstablishmentType.other;
-  AdressModel? adressModel;
+  AddressModel? adressModel;
   double? rating;
   int? reviewCount;
   String? imageUrl;

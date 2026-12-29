@@ -1,8 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 import 'package:movegui_admin_panel/config/env_dev.dart';
-import 'package:movegui_admin_panel/consts/app_colors.dart';
-import 'package:movegui_admin_panel/consts/widget_constants.dart';
 import 'package:movegui_admin_panel/l10n/app_localizations.dart';
 import 'package:movegui_admin_panel/services/form_services/user_form_service.dart';
 import 'package:movegui_admin_panel/services/my_app_functions.dart';
@@ -10,14 +8,18 @@ import 'package:movegui_admin_panel/services/register_services.dart';
 import 'package:movegui_admin_panel/services/seed_service.dart';
 import 'package:movegui_admin_panel/util/menu_tile.dart';
 import 'package:movegui_admin_panel/util/user_form_controller.dart';
+import 'package:movegui_admin_panel/viewmodels/user_view_model.dart';
 import 'package:movegui_admin_panel/widgets/app/add_contact_widget.dart';
 import 'package:movegui_admin_panel/widgets/app/dashboard/dashboard_header.dart';
 import 'package:movegui_admin_panel/widgets/app/users/user_tab_header_widget.dart';
 import 'package:movegui_admin_panel/widgets/app/users/user_tab_row_widget.dart';
-import 'package:movegui_admin_panel/widgets/util/button_widget.dart';
+import 'package:movegui_core/consts/app_colors.dart';
+import 'package:movegui_core/consts/widget_constants.dart';
 import 'package:movegui_core/enum/enum_user_role.dart';
+import 'package:movegui_core/l10n/core_localizations.dart';
 import 'package:movegui_core/models/user/user_model.dart';
 import 'package:movegui_core/models/widget_info.dart';
+import 'package:movegui_core/widget/button/button_widget.dart';
 
 class UserDisplayWidget extends StatefulWidget {
   final List<UserModel> users;
@@ -89,7 +91,7 @@ class UserDisplayWidgetState extends State<UserDisplayWidget> {
           title: widget.title,
           subtitle: widget.subTitle,
           onPressed: () async {
-            _showCreateMenu(context, widget.title, widget.subTitle);
+            _showCreateMenu(context);
           },
           buttonText: AppLocalizations.of(context)!.btn_create,
         ),
@@ -98,20 +100,28 @@ class UserDisplayWidgetState extends State<UserDisplayWidget> {
         const SizedBox(height: WidgetConstants.sepWidget),
         ...widget.users.map(
           (user) => UserTabRowWidget(
-            user: user,
-            onEdit: (value) async {
-              await _editService(
-                updatedUser: value,
+            viewModel: UserViewModel(
+              firstname: user.personModel?.firstName ?? '',
+              lastname: user.personModel?.lastName ?? '',
+              email: user.personModel?.email ?? 'No Email',
+              phone: user.personModel?.phone ?? 'No Phone',
+              role: user.role,
+              id: user.id,
+              isActive: user.isActive ?? false,
+            ),
+            onEdit: (UserViewModel value) async {
+              await _editUser(
+                updatedUser: user,
                 context: context,
-                title: '',
-                subTitle: '',
+                title: AppLocalizations.of(context)!.update_user_title,
+                subTitle: AppLocalizations.of(context)!.update_user_subtitle,
               );
             },
             onDelete: (value) async {
-              await _deleteService(context, value);
+              await _deleteService(context, user);
             },
             onChangeStatus: (value) async {
-              _changeUserStatus(value);
+              _changeUserStatus(user);
             },
           ),
         ),
@@ -169,7 +179,7 @@ class UserDisplayWidgetState extends State<UserDisplayWidget> {
     );
   }
 
-  Future<void> _editService({
+  Future<void> _editUser({
     required UserModel? updatedUser,
     required BuildContext context,
     required String title,
@@ -219,7 +229,7 @@ class UserDisplayWidgetState extends State<UserDisplayWidget> {
     debugPrint('Change status: ${userToChange.name}');
   }
 
-  void _showCreateMenu(BuildContext context, String title, String subTitle) {
+  void _showCreateMenu(BuildContext context) {
     showModalBottomSheet<void>(
       context: context,
       shape: const RoundedRectangleBorder(
@@ -241,9 +251,9 @@ class UserDisplayWidgetState extends State<UserDisplayWidget> {
                     _createUser(
                       role: UserRole.User,
                       context: context,
-                      title: title,
-                      subTitle: subTitle,
-                      color: Colors.blue,
+                      title: AppLocalizations.of(context)!.new_user_title,
+                      subTitle: AppLocalizations.of(context)!.new_user_subtitle,
+                      //  color: Colors.blue,
                     );
                   },
                 ),
@@ -257,9 +267,9 @@ class UserDisplayWidgetState extends State<UserDisplayWidget> {
                     _createUser(
                       role: UserRole.User,
                       context: context,
-                      title: title,
-                      subTitle: subTitle,
-                      color: Colors.purple,
+                      title: AppLocalizations.of(context)!.new_user_title,
+                      subTitle: AppLocalizations.of(context)!.new_user_subtitle,
+                      //  color: Colors.purple,
                     );
                   },
                 ),
@@ -271,11 +281,11 @@ class UserDisplayWidgetState extends State<UserDisplayWidget> {
                   routeName: '',
                   onTap: () async {
                     _createUser(
-                      role: UserRole.Employe,
+                      role: UserRole.User,
                       context: context,
-                      title: title,
-                      subTitle: subTitle,
-                      color: Colors.green,
+                      title: AppLocalizations.of(context)!.new_user_title,
+                      subTitle: AppLocalizations.of(context)!.new_user_subtitle,
+                      //  color: Colors.green,
                     );
                   },
                 ),
@@ -310,7 +320,7 @@ class UserDisplayWidgetState extends State<UserDisplayWidget> {
         dialogContext.pop();
       },
       buttonItem: WidgetInfo(
-        title: AppLocalizations.of(dialogContext)!.btn_register_label,
+        title: CoreLocalizations.of(dialogContext)!.btn_register_label,
         enabled: true,
         routeName: '',
       ),
@@ -335,7 +345,7 @@ class UserDisplayWidgetState extends State<UserDisplayWidget> {
         //context.push(RouteConstants.LOGIN_ROUTE);
       },
       buttonItem: WidgetInfo(
-        title: AppLocalizations.of(context)!.btn_cancel_label,
+        title: CoreLocalizations.of(context)!.btn_cancel_label,
         enabled: true,
         routeName: '',
       ),

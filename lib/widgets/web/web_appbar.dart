@@ -76,9 +76,7 @@ class WebAppBar extends ConsumerWidget implements PreferredSizeWidget {
 
             IconButton(
               tooltip: 'Notifications',
-              onPressed: () {
-                // TODO notifications
-              },
+              onPressed: () {},
               icon: const Icon(Icons.notifications_none_rounded),
             ),
 
@@ -125,9 +123,7 @@ class _EstablishmentSelector extends StatelessWidget {
     final theme = Theme.of(context);
 
     return OutlinedButton.icon(
-      onPressed: () {
-        // TODO: sélection établissement
-      },
+      onPressed: () {},
       icon: const Icon(Icons.storefront_outlined, size: 20),
       label: const Text('Tous les établissements'),
       style: OutlinedButton.styleFrom(

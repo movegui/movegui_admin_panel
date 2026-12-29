@@ -1,4 +1,5 @@
-import 'package:movegui_core/models/adress_model.dart';
+import 'package:movegui_core/enum/enum_adress_type.dart';
+import 'package:movegui_core/models/address_model.dart';
 import 'package:movegui_core/models/geo_cordinates_model.dart';
 import 'package:movegui_core/models/person_model.dart';
 import 'package:movegui_admin_panel/services/form_services/adress_form_service.dart';
@@ -35,7 +36,7 @@ class PersonFormService extends FormService<PersonModel, PersonFormController> {
       profileImageUrl: uploadedImageUrl ?? controller.profileImageUrl,
       birthDate: controller.birthDate,
       addresses: [
-        AdressModel(
+        AddressModel(
           address: controller.adressesForms[0].address.text.trim(),
           id: Uuid().v4(),
           name:

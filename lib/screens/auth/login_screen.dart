@@ -1,5 +1,4 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:movegui_admin_panel/consts/widget_constants.dart';
 import 'package:movegui_admin_panel/l10n/app_localizations.dart';
 import 'package:movegui_admin_panel/providers/providers.dart';
 import 'package:movegui_admin_panel/responsive.dart';
@@ -8,9 +7,10 @@ import 'package:movegui_admin_panel/widgets/app/app_image.dart';
 import 'package:movegui_admin_panel/widgets/app/app_panel_mobile.dart';
 import 'package:movegui_admin_panel/widgets/app/app_panel_web.dart';
 import 'package:movegui_admin_panel/widgets/app/auth/login_email_page.dart';
-import 'package:movegui_admin_panel/widgets/app/separator_widget.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:movegui_admin_panel/widgets/web/web_appbar.dart';
+import 'package:movegui_core/consts/widget_constants.dart';
+import 'package:movegui_core/widget/util/separator_widget.dart';
 
 class LoginScreen extends ConsumerStatefulWidget {
   const LoginScreen({super.key});

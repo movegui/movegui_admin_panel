@@ -4,7 +4,6 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:movegui_admin_panel/consts/route_constants.dart';
-import 'package:movegui_admin_panel/consts/widget_constants.dart';
 import 'package:movegui_admin_panel/l10n/app_localizations.dart';
 import 'package:movegui_admin_panel/methods/messages.dart';
 import 'package:movegui_admin_panel/methods/show_error_alert.dart';
@@ -13,10 +12,11 @@ import 'package:movegui_admin_panel/services/my_app_functions.dart';
 import 'package:movegui_admin_panel/services/register_services.dart';
 import 'package:movegui_admin_panel/services/user_service.dart';
 import 'package:movegui_admin_panel/widgets/app/auth/validation_button.dart';
-import 'package:movegui_admin_panel/widgets/app/separator_widget.dart';
-import 'package:movegui_admin_panel/widgets/input/input_email_widget.dart';
-import 'package:movegui_admin_panel/widgets/input/password_widget.dart';
+import 'package:movegui_core/consts/widget_constants.dart';
 import 'package:movegui_core/models/widget_info.dart';
+import 'package:movegui_core/widget/input/input_email_widget.dart';
+import 'package:movegui_core/widget/input/password_widget.dart';
+import 'package:movegui_core/widget/util/separator_widget.dart';
 
 class LoginEmailPage extends ConsumerStatefulWidget {
   const LoginEmailPage({super.key});

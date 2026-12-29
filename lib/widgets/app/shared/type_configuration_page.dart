@@ -1,5 +1,4 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:movegui_admin_panel/consts/widget_constants.dart';
 import 'package:movegui_admin_panel/responsive.dart';
 import 'package:movegui_admin_panel/services/dashboard_service.dart';
 import 'package:movegui_admin_panel/viewmodels/kpi_view_model.dart';
@@ -7,6 +6,7 @@ import 'package:movegui_admin_panel/viewmodels/module_configuration_item_view_mo
 import 'package:movegui_admin_panel/widgets/app/module_configuration_widget.dart';
 import 'package:movegui_admin_panel/widgets/app/shared/kpi_card.dart';
 import 'package:movegui_admin_panel/widgets/app/shared/util/container_widget.dart';
+import 'package:movegui_core/consts/widget_constants.dart';
 import 'package:movegui_core/models/dashboard/dashboard_model_data.dart';
 import 'package:movegui_core/models/laundry/laundry_service_type_model.dart';
 import 'package:movegui_core/models/types_model.dart';

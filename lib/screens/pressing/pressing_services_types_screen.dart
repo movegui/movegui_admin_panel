@@ -217,10 +217,6 @@ class _PressingServicesTypesDashboardLoaderState
         pricingType: PricingType.fixed,
         createdAt: DateTime.now(),
         isActive: true,
-        /*
-        colorValue: null,
-        iconName: null,
-        */
         servicesCount: savedTypes.fold<int>(
           0,
           (total, typ) => total + (typ.servicesCount ?? 0),
@@ -254,23 +250,6 @@ class _PressingServicesTypesDashboardLoaderState
               establishmentType: EstablishmentType.laundry,
               id: type.id,
             ),
-
-            /*
-            item: ModuleItem(
-              id: type.id,
-              name: type.name,
-              createdAt: type.createdAt,
-              description: type.description,
-              isActive: type.isActive,
-              model: type,
-              /*
-              color: type.color,
-                    value: '${type.servicesCount}',
-              icon: type.icon,
-              */
-              type: ModuleType.config,
-            ),
-            */
             valueLabel: AppLocalizations.of(context)!.store_services_title,
             buttonLabel: '',
             options: [

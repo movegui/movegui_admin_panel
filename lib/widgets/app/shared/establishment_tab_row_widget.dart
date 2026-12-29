@@ -1,10 +1,10 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:movegui_admin_panel/extension/adress_type_localization.dart';
 import 'package:movegui_admin_panel/responsive.dart';
 import 'package:movegui_admin_panel/viewmodels/establishment_view_model.dart';
 import 'package:movegui_admin_panel/widgets/util/action_tab_widget.dart';
 import 'package:movegui_admin_panel/widgets/app/shared/util/display_widget.dart';
 import 'package:movegui_admin_panel/widgets/util/status_widget.dart';
+import 'package:movegui_core/extension/adress_type_localization.dart';
 
 class EstablishmentTabRowWidget<M extends EstablishmentViewModel>
     extends StatelessWidget {

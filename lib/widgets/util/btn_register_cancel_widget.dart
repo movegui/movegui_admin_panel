@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:movegui_admin_panel/consts/widget_constants.dart';
-import 'package:movegui_admin_panel/l10n/app_localizations.dart';
 import 'package:movegui_admin_panel/widgets/app/auth/validation_button.dart';
+import 'package:movegui_core/consts/widget_constants.dart';
+import 'package:movegui_core/l10n/core_localizations.dart';
 import 'package:movegui_core/models/widget_info.dart';
 
 class BtnRegisterCancelWidget extends StatelessWidget {
@@ -33,7 +33,7 @@ class BtnRegisterCancelWidget extends StatelessWidget {
             buttonItem: WidgetInfo(
               title:
                   actionTitle ??
-                  AppLocalizations.of(context)!.btn_register_label,
+                  CoreLocalizations.of(context)!.btn_register_label,
               enabled: actionEnabled ?? true,
               routeName: actionRouteName ?? '',
             ),
@@ -45,7 +45,7 @@ class BtnRegisterCancelWidget extends StatelessWidget {
           child: ValidationButton(
             fn: cancelFCT,
             buttonItem: WidgetInfo(
-              title: AppLocalizations.of(context)!.btn_cancel_label,
+              title: CoreLocalizations.of(context)!.btn_cancel_label,
               enabled: true,
               routeName: '',
             ),

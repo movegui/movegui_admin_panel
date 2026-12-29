@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:movegui_admin_panel/consts/constants.dart';
 import 'package:movegui_admin_panel/l10n/app_localizations.dart';
 import 'package:movegui_core/consts/movegui_collections.dart';
+import 'package:movegui_core/l10n/core_localizations.dart';
 import 'package:movegui_core/models/laundry/laundry_service_type_model.dart';
 
 import '../services/assets_manager.dart';
@@ -140,39 +140,6 @@ class AppConstants {
     ];
   }
 
-  static String getMunicipality(String value) {
-    switch (value) {
-      case 'di':
-        return COMMUNE_DIXINN;
-      case 'gb':
-        return COMMUNE_GBESSIA;
-      case 'ka':
-        return COMMUNE_KALOUM;
-      case 'kg':
-        return COMMUNE_KAGBELEN;
-      case 'ks':
-        return COMMUNE_KASSA;
-      case 'la':
-        return COMMUNE_LAMBANYI;
-      case 'ma':
-        return COMMUNE_MATAM;
-      case 'mn':
-        return COMMUNE_MANEAH;
-      case 'mt':
-        return COMMUNE_MATOTO;
-      case 'ra':
-        return COMMUNE_RATOMA;
-      case 'so':
-        return COMMUNE_SONFONIA;
-      case 'sn':
-        return COMMUNE_SANOYAH;
-      case 'to':
-        return COMMUNE_TOMBOLIA;
-      default:
-        return '';
-    }
-  }
-
   static String getGender(String value, BuildContext context) {
     switch (value) {
       case 'm':
@@ -223,7 +190,7 @@ class RestaurantConstants extends StoreConstants {
 
   @override
   String getAdressLabeltext(BuildContext context) {
-    return AppLocalizations.of(context)!.input_hint_adress;
+    return CoreLocalizations.of(context)!.input_hint_adress;
   }
 
   @override
@@ -247,7 +214,7 @@ class RestaurantConstants extends StoreConstants {
 
   @override
   String getEmailLabelText(BuildContext context) {
-    return AppLocalizations.of(context)!.input_hint_adress_email;
+    return CoreLocalizations.of(context)!.input_hint_adress_email;
   }
 
   @override
@@ -271,7 +238,7 @@ class RestaurantConstants extends StoreConstants {
 
   @override
   String getPhoneLabelText(BuildContext context) {
-    return AppLocalizations.of(context)!.label_phone;
+    return CoreLocalizations.of(context)!.label_phone;
   }
 
   @override
@@ -314,7 +281,7 @@ class ProfessionConstants extends StoreConstants {
 
   @override
   String getAdressLabeltext(BuildContext context) {
-    return AppLocalizations.of(context)!.input_hint_adress;
+    return CoreLocalizations.of(context)!.input_hint_adress;
   }
 
   @override
@@ -338,7 +305,7 @@ class ProfessionConstants extends StoreConstants {
 
   @override
   String getEmailLabelText(BuildContext context) {
-    return AppLocalizations.of(context)!.input_hint_adress_email;
+    return CoreLocalizations.of(context)!.input_hint_adress_email;
   }
 
   @override
@@ -362,7 +329,7 @@ class ProfessionConstants extends StoreConstants {
 
   @override
   String getPhoneLabelText(BuildContext context) {
-    return AppLocalizations.of(context)!.label_phone;
+    return CoreLocalizations.of(context)!.label_phone;
   }
 
   @override
@@ -405,7 +372,7 @@ class PatisserieConstants extends StoreConstants {
 
   @override
   String getAdressLabeltext(BuildContext context) {
-    return AppLocalizations.of(context)!.input_hint_adress;
+    return CoreLocalizations.of(context)!.input_hint_adress;
   }
 
   @override
@@ -429,7 +396,7 @@ class PatisserieConstants extends StoreConstants {
 
   @override
   String getEmailLabelText(BuildContext context) {
-    return AppLocalizations.of(context)!.input_hint_adress_email;
+    return CoreLocalizations.of(context)!.input_hint_adress_email;
   }
 
   @override
@@ -453,7 +420,7 @@ class PatisserieConstants extends StoreConstants {
 
   @override
   String getPhoneLabelText(BuildContext context) {
-    return AppLocalizations.of(context)!.label_phone;
+    return CoreLocalizations.of(context)!.label_phone;
   }
 
   @override
@@ -496,7 +463,7 @@ class PressingConstants extends StoreConstants {
 
   @override
   String getAdressLabeltext(BuildContext context) {
-    return AppLocalizations.of(context)!.input_hint_adress;
+    return CoreLocalizations.of(context)!.input_hint_adress;
   }
 
   @override
@@ -520,7 +487,7 @@ class PressingConstants extends StoreConstants {
 
   @override
   String getEmailLabelText(BuildContext context) {
-    return AppLocalizations.of(context)!.input_hint_adress_email;
+    return CoreLocalizations.of(context)!.input_hint_adress_email;
   }
 
   @override
@@ -544,7 +511,7 @@ class PressingConstants extends StoreConstants {
 
   @override
   String getPhoneLabelText(BuildContext context) {
-    return AppLocalizations.of(context)!.label_phone;
+    return CoreLocalizations.of(context)!.label_phone;
   }
 
   @override
@@ -587,7 +554,7 @@ class SuperMarktConstants extends StoreConstants {
 
   @override
   String getAdressLabeltext(BuildContext context) {
-    return AppLocalizations.of(context)!.input_hint_adress;
+    return CoreLocalizations.of(context)!.input_hint_adress;
   }
 
   @override
@@ -611,7 +578,7 @@ class SuperMarktConstants extends StoreConstants {
 
   @override
   String getEmailLabelText(BuildContext context) {
-    return AppLocalizations.of(context)!.input_hint_adress_email;
+    return CoreLocalizations.of(context)!.input_hint_adress_email;
   }
 
   @override
@@ -635,7 +602,7 @@ class SuperMarktConstants extends StoreConstants {
 
   @override
   String getPhoneLabelText(BuildContext context) {
-    return AppLocalizations.of(context)!.label_phone;
+    return CoreLocalizations.of(context)!.label_phone;
   }
 
   @override
@@ -678,7 +645,7 @@ class SupplierConstants extends StoreConstants {
 
   @override
   String getAdressLabeltext(BuildContext context) {
-    return AppLocalizations.of(context)!.input_hint_adress;
+    return CoreLocalizations.of(context)!.input_hint_adress;
   }
 
   @override
@@ -702,7 +669,7 @@ class SupplierConstants extends StoreConstants {
 
   @override
   String getEmailLabelText(BuildContext context) {
-    return AppLocalizations.of(context)!.input_hint_adress_email;
+    return CoreLocalizations.of(context)!.input_hint_adress_email;
   }
 
   @override
@@ -726,7 +693,7 @@ class SupplierConstants extends StoreConstants {
 
   @override
   String getPhoneLabelText(BuildContext context) {
-    return AppLocalizations.of(context)!.label_phone;
+    return CoreLocalizations.of(context)!.label_phone;
   }
 
   @override

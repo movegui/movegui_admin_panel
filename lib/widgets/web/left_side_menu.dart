@@ -1,8 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:movegui_admin_panel/consts/app_colors.dart';
 import 'package:movegui_admin_panel/consts/route_constants.dart';
-import 'package:movegui_admin_panel/consts/widget_constants.dart';
 import 'package:movegui_admin_panel/extension/user_role_permissions.dart';
 import 'package:movegui_admin_panel/l10n/app_localizations.dart';
 import 'package:movegui_admin_panel/providers/dashboard_menu_provider.dart';
@@ -15,6 +13,8 @@ import 'package:movegui_admin_panel/widgets/app/menu/menu_item_widget.dart';
 import 'package:movegui_admin_panel/widgets/app/widget_403.dart';
 import 'package:movegui_admin_panel/widgets/web/app_title_widget.dart';
 import 'package:movegui_admin_panel/widgets/web/menu_section_title.dart';
+import 'package:movegui_core/consts/app_colors.dart';
+import 'package:movegui_core/consts/widget_constants.dart';
 import 'package:movegui_core/enum/enum_establishment_permission.dart';
 import 'package:movegui_core/enum/enum_platform_permission.dart';
 import 'package:movegui_core/enum/enum_user_role.dart';

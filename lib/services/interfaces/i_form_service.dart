@@ -1,4 +1,4 @@
-import 'package:movegui_admin_panel/util/form_controller.dart';
+import 'package:movegui_core/forms_ontrollers/form_controller.dart';
 import 'package:movegui_core/models/model.dart';
 
 abstract class IFormService<M extends Model, F extends FormController<M>> {

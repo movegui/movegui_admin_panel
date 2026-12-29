@@ -1,12 +1,12 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:movegui_core/models/adress_model.dart';
+import 'package:movegui_core/models/address_model.dart';
 
 class AddressProvider extends ChangeNotifier {
-  AdressModel? _address;
+  AddressModel? _address;
 
-  AdressModel? get address => _address;
+  AddressModel? get address => _address;
 
-  void setAddress(AdressModel address) {
+  void setAddress(AddressModel address) {
     _address = address;
     notifyListeners();
   }

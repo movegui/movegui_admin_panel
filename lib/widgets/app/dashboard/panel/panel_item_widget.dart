@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:movegui_admin_panel/consts/app_colors.dart';
 import 'package:movegui_admin_panel/viewmodels/module_item_view_model.dart';
+import 'package:movegui_core/consts/app_colors.dart';
 
 class PanelItemWidget extends StatelessWidget {
   final ModuleItemViewModel viewModel;

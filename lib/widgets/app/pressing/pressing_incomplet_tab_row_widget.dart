@@ -6,8 +6,8 @@ import 'package:movegui_admin_panel/models/incomplete_module_configuration_model
 import 'package:movegui_admin_panel/responsive.dart';
 import 'package:movegui_admin_panel/widgets/app/pressing/pressing_configuration_status_badge.dart';
 import 'package:movegui_admin_panel/widgets/app/shared/util/display_widget.dart';
-import 'package:movegui_admin_panel/widgets/util/button_widget.dart';
 import 'package:movegui_core/models/widget_info.dart';
+import 'package:movegui_core/widget/button/button_widget.dart';
 
 class PressingIncompletTabRowWidget extends StatelessWidget {
   final IncompleteModuleConfigurationModel moduleItem;

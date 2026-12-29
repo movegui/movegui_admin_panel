@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:movegui_admin_panel/consts/route_constants.dart';
-import 'package:movegui_admin_panel/consts/widget_constants.dart';
 import 'package:movegui_admin_panel/l10n/app_localizations.dart';
 import 'package:movegui_admin_panel/models/dashbord_progression_data_model.dart';
 import 'package:movegui_admin_panel/services/dashboard_service.dart';
@@ -11,6 +10,7 @@ import 'package:movegui_admin_panel/widgets/app/dashboard/dashbord_content_page.
 import 'package:movegui_admin_panel/widgets/app/shared/navigation_bar_widget.dart';
 import 'package:movegui_admin_panel/widgets/app/shared/picker/business_analytics_picker_widget.dart';
 import 'package:movegui_admin_panel/widgets/app/shared/util/page_container.dart';
+import 'package:movegui_core/consts/widget_constants.dart';
 
 class DashboardPage extends StatelessWidget {
   const DashboardPage({
@@ -88,7 +88,11 @@ class DashboardPage extends StatelessWidget {
                 subtitle ??
                 AppLocalizations.of(context)!.dashbord_movegui_sub_title,
             onPressed: () async {
-              onPress ?? _showCreateMenu(context);
+              if (onPress != null) {
+                onPress!();
+              } else {
+                _showCreateMenu(context);
+              }
             },
             buttonText: buttonText,
             actions:

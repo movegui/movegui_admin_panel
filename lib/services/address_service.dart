@@ -5,7 +5,7 @@ import 'package:http/http.dart' as http;
 import 'package:movegui_admin_panel/services/api_service.dart';
 import 'package:movegui_admin_panel/services/localisation_service.dart';
 import 'package:movegui_admin_panel/services/register_services.dart';
-import 'package:movegui_core/models/adress_model.dart';
+import 'package:movegui_core/models/address_model.dart';
 import 'package:movegui_core/models/geo_cordinates_model.dart';
 
 class AddressService {
@@ -33,7 +33,7 @@ class AddressService {
     return null;
   }
 
-  Future<AdressModel?>? getCurrentAddress(AdressModel? currentAddress) async {
+  Future<AddressModel?>? getCurrentAddress(AddressModel? currentAddress) async {
     bool serviceEnabled = await Geolocator.isLocationServiceEnabled();
 
     if (!serviceEnabled) {

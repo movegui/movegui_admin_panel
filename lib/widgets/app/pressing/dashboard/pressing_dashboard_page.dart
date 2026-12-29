@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 import 'package:movegui_admin_panel/consts/route_constants.dart';
-import 'package:movegui_admin_panel/consts/widget_constants.dart';
 import 'package:movegui_admin_panel/l10n/app_localizations.dart';
 import 'package:movegui_admin_panel/models/dashbord_progression_data_model.dart';
 import 'package:movegui_admin_panel/models/incomplete_module_configuration_model.dart';
@@ -14,8 +13,9 @@ import 'package:movegui_admin_panel/widgets/app/module_configuration_widget.dart
 import 'package:movegui_admin_panel/widgets/app/pressing/pressing_incomplete_display_widget.dart';
 import 'package:movegui_admin_panel/widgets/app/shared/kpis_content_page.dart';
 import 'package:movegui_admin_panel/widgets/app/shared/util/container_widget.dart';
-import 'package:movegui_admin_panel/widgets/section_header_widget.dart';
+import 'package:movegui_core/consts/widget_constants.dart';
 import 'package:movegui_core/models/laundry/laundry_model.dart';
+import 'package:movegui_core/widget/util/section_header_widget.dart';
 
 class PressingDashboardPage extends StatelessWidget {
   const PressingDashboardPage({

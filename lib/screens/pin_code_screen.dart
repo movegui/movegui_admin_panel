@@ -1,10 +1,10 @@
 import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 import 'package:movegui_admin_panel/screens/dashboard_screen.dart';
+import 'package:movegui_core/widget/input/custom_text_field.dart';
 import '../methods/show_error_alert.dart';
 import 'package:universal_html/html.dart' as html;
 import '../responsive.dart';
-import '../widgets/input/custom_text_field.dart';
 import 'main_screen.dart';
 
 class ForgetPasswordScreen extends StatefulWidget {

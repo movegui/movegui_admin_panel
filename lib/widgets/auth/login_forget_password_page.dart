@@ -1,15 +1,16 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:movegui_admin_panel/consts/route_constants.dart';
-import 'package:movegui_admin_panel/consts/validator.dart';
-import 'package:movegui_admin_panel/consts/widget_constants.dart';
 import 'package:movegui_admin_panel/l10n/app_localizations.dart';
 import 'package:movegui_admin_panel/services/my_app_functions.dart';
 import 'package:movegui_admin_panel/widgets/app/auth/validation_button.dart';
-import 'package:movegui_admin_panel/widgets/app/separator_widget.dart';
 import 'package:movegui_admin_panel/widgets/subtitle_text.dart';
 import 'package:movegui_admin_panel/widgets/title_text.dart';
+import 'package:movegui_core/consts/validator.dart';
+import 'package:movegui_core/consts/widget_constants.dart';
+import 'package:movegui_core/l10n/core_localizations.dart';
 import 'package:movegui_core/models/widget_info.dart';
+import 'package:movegui_core/widget/util/separator_widget.dart';
 
 class LoginForgetPasswordPage extends StatefulWidget {
   const LoginForgetPasswordPage({super.key});
@@ -115,7 +116,7 @@ class LoginForgetPasswordPageState extends State<LoginForgetPasswordPage> {
                   textInputAction: TextInputAction.next,
                   keyboardType: TextInputType.emailAddress,
                   decoration: InputDecoration(
-                    hintText: AppLocalizations.of(
+                    hintText: CoreLocalizations.of(
                       context,
                     )!.input_hint_adress_email,
                     prefixIcon: const Icon(Icons.message_outlined),

@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:movegui_admin_panel/consts/widget_constants.dart';
 import 'package:movegui_admin_panel/l10n/app_localizations.dart';
 import 'package:movegui_admin_panel/viewmodels/module_item_view_model.dart';
+import 'package:movegui_core/consts/widget_constants.dart';
 
 class ActionTabWidget<M extends ModuleItemViewModel> extends StatelessWidget {
   const ActionTabWidget({

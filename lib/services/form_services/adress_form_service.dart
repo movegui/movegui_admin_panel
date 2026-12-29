@@ -1,13 +1,12 @@
-import 'package:material_ui/material_ui.dart';
-import 'package:movegui_admin_panel/l10n/app_localizations.dart';
-import 'package:movegui_core/models/adress_model.dart';
+import 'package:movegui_core/enum/enum_adress_type.dart';
+import 'package:movegui_core/forms_ontrollers/address_form_controller.dart';
+import 'package:movegui_core/models/address_model.dart';
 import 'package:movegui_core/models/geo_cordinates_model.dart';
 import 'package:movegui_admin_panel/services/form_services/form_service.dart';
-import 'package:movegui_admin_panel/util/address_form_controller.dart';
 import 'package:uuid/uuid.dart';
 
 class AdressFormService
-    extends FormService<AdressModel, AddressFormController> {
+    extends FormService<AddressModel, AddressFormController> {
   AdressFormService({
     required super.api,
     required super.seedService,
@@ -15,10 +14,10 @@ class AdressFormService
   });
 
   @override
-  Future<AdressModel> getModel(AddressFormController controller) async {
-    return AdressModel(
+  Future<AddressModel> getModel(AddressFormController controller) async {
+    return AddressModel(
       address: controller.address.text,
-      id: controller.id ?? Uuid().v4(),
+      id: controller.id,
       name:
           '${controller.address.text}_${controller.district.text}_${controller.selectedMunicipality}',
       createdAt: controller.createdAt ?? DateTime.now(),
@@ -37,24 +36,9 @@ class AdressFormService
     );
   }
 
-  String getAdressType(String value, BuildContext context) {
-    switch (value) {
-      case 'h':
-        return AppLocalizations.of(context)!.address_home_title;
-      case 'o':
-        return AppLocalizations.of(context)!.address_office_title;
-      case 'n':
-        return AppLocalizations.of(context)!.address_neighbor_title;
-      case 'ot':
-        return AppLocalizations.of(context)!.address_other_title;
-      default:
-        return 'No Type';
-    }
-  }
-
   @override
-  AdressModel getDefaultModel() {
-    return AdressModel(
+  AddressModel getDefaultModel() {
+    return AddressModel(
       address: '',
       id: Uuid().v4(),
       name: '',
@@ -68,7 +52,7 @@ class AdressFormService
   }
 
   @override
-  Future<AdressModel> generateModel() async {
+  Future<AddressModel> generateModel() async {
     return await seedService.getgeneratedAdress();
   }
 }

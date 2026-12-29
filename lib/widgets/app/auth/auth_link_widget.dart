@@ -2,13 +2,14 @@ import 'package:another_flushbar/flushbar.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 import 'package:ionicons/ionicons.dart';
-import 'package:movegui_admin_panel/consts/app_colors.dart';
 import 'package:movegui_admin_panel/consts/route_constants.dart';
-import 'package:movegui_admin_panel/consts/widget_constants.dart';
-import 'package:movegui_admin_panel/error/message_widget.dart';
 import 'package:movegui_admin_panel/l10n/app_localizations.dart';
-import 'package:movegui_admin_panel/widgets/util/button_widget.dart';
+import 'package:movegui_core/consts/app_colors.dart';
+import 'package:movegui_core/consts/widget_constants.dart';
+import 'package:movegui_core/error/message_widget.dart';
+import 'package:movegui_core/l10n/core_localizations.dart';
 import 'package:movegui_core/models/widget_info.dart';
+import 'package:movegui_core/widget/button/button_widget.dart';
 
 class AuthLinkWidget extends StatefulWidget {
   final String? email;
@@ -23,8 +24,8 @@ class AuthLinkWidgetState extends State<AuthLinkWidget> {
     if (!item.enabled) {
       MessageWidget.errorMessage(
         context,
-        AppLocalizations.of(context)!.deactivate_button_title,
-        AppLocalizations.of(context)!.deactivate_button_message,
+        CoreLocalizations.of(context)!.deactivate_button_title,
+        CoreLocalizations.of(context)!.deactivate_button_message,
         Icon(Icons.error, color: AppColors.error),
         FlushbarPosition.TOP,
       );

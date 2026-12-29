@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:movegui_admin_panel/responsive.dart';
-import 'package:movegui_admin_panel/widgets/util/button_widget.dart';
 import 'package:movegui_core/models/widget_info.dart';
+import 'package:movegui_core/widget/button/button_widget.dart';
 
 class ValidationButton extends StatelessWidget {
   final Future<void> Function(WidgetInfo item) fn;

@@ -1,8 +1,8 @@
 import 'dart:io';
 import 'dart:typed_data';
 import 'package:material_ui/material_ui.dart';
-import 'package:movegui_admin_panel/util/address_form_controller.dart';
-import 'package:movegui_admin_panel/util/form_controller.dart';
+import 'package:movegui_core/forms_ontrollers/address_form_controller.dart';
+import 'package:movegui_core/forms_ontrollers/form_controller.dart';
 import 'package:movegui_core/models/person_model.dart';
 
 class PersonFormController extends FormController<PersonModel> {
@@ -79,6 +79,7 @@ class PersonFormController extends FormController<PersonModel> {
     email.text = model.email!;
     phone.text = model.phone!;
     gender = model.gender;
+    birthDate = model.birthDate;
   }
 
   @override

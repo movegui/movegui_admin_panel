@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:movegui_admin_panel/consts/app_colors.dart';
 import 'package:movegui_admin_panel/l10n/app_localizations.dart';
+import 'package:movegui_core/consts/app_colors.dart';
+import 'package:movegui_core/l10n/core_localizations.dart';
 import 'package:movegui_core/models/open_hours_model.dart';
 
 class StoreOpenHoursWidget extends StatelessWidget {
@@ -249,7 +250,7 @@ class StoreOpenHoursWidget extends StatelessWidget {
                   onPressed: () {
                     Navigator.of(dialogContext).pop();
                   },
-                  child: Text(AppLocalizations.of(context)!.btn_cancel_label),
+                  child: Text(CoreLocalizations.of(context)!.btn_cancel_label),
                 ),
                 FilledButton.icon(
                   onPressed: () {
@@ -262,7 +263,9 @@ class StoreOpenHoursWidget extends StatelessWidget {
                     );
                   },
                   icon: const Icon(Icons.save_outlined),
-                  label: Text(AppLocalizations.of(context)!.btn_register_label),
+                  label: Text(
+                    CoreLocalizations.of(context)!.btn_register_label,
+                  ),
                 ),
               ],
             );

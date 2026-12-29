@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:movegui_admin_panel/l10n/app_localizations.dart';
+import 'package:movegui_core/l10n/core_localizations.dart';
 
 class DefaultSelectionWidget extends StatelessWidget {
   final String? selectedId;
@@ -20,7 +20,7 @@ class DefaultSelectionWidget extends StatelessWidget {
       children: [
         Expanded(
           child: Text(
-            title ?? AppLocalizations.of(context)!.standard_address,
+            title ?? CoreLocalizations.of(context)!.standard_address,
             style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold),
             textAlign: TextAlign.left,
           ),

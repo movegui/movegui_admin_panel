@@ -1,9 +1,9 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:movegui_admin_panel/consts/app_colors.dart';
-import 'package:movegui_admin_panel/consts/widget_constants.dart';
 import 'package:movegui_admin_panel/l10n/app_localizations.dart';
 import 'package:movegui_admin_panel/responsive.dart';
-import 'package:movegui_admin_panel/widgets/app/shared/button/dashboard_header_button.dart';
+import 'package:movegui_core/consts/app_colors.dart';
+import 'package:movegui_core/consts/widget_constants.dart';
+import 'package:movegui_core/widget/button/header_button.dart';
 
 class DashboardHeader extends StatelessWidget {
   final String title;
@@ -81,7 +81,7 @@ class DashboardHeader extends StatelessWidget {
           ...actions!,
           const SizedBox(width: 12),
         ],
-        DashboardHeaderButton(
+        HeaderButton(
           label: buttonText ?? AppLocalizations.of(context)!.btn_create,
           icon: Icons.add,
           onPressed: onPressed,
@@ -149,7 +149,7 @@ class DashboardHeader extends StatelessWidget {
             crossAxisAlignment: WrapCrossAlignment.center,
             children: [
               ...?actions,
-              DashboardHeaderButton(
+              HeaderButton(
                 label: buttonText ?? AppLocalizations.of(context)!.btn_create,
                 icon: Icons.add,
                 onPressed: onPressed,

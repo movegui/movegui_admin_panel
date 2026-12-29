@@ -1,7 +1,7 @@
 import 'package:movegui_admin_panel/services/form_services/form_service.dart';
-import 'package:movegui_admin_panel/util/address_form_controller.dart';
-import 'package:movegui_admin_panel/util/form_controller.dart';
-import 'package:movegui_core/models/adress_model.dart';
+import 'package:movegui_core/forms_ontrollers/address_form_controller.dart';
+import 'package:movegui_core/forms_ontrollers/form_controller.dart';
+import 'package:movegui_core/models/address_model.dart';
 import 'package:movegui_core/models/establishment/establishment_model.dart';
 import 'package:movegui_core/models/order/order_item_model.dart';
 import 'package:movegui_core/models/order/order_model.dart';
@@ -19,8 +19,8 @@ abstract class OrderFormController<
   final OM order;
   final pickupAddressForm = AddressFormController();
   final deliveryAdressForm = AddressFormController();
-  AdressModel? selectedPickupAdress;
-  AdressModel? selectedDeliveryAdress;
+  AddressModel? selectedPickupAdress;
+  AddressModel? selectedDeliveryAdress;
 
   OrderFormController({required this.order});
 

@@ -2,12 +2,12 @@ import 'dart:math' as math;
 
 import 'package:fl_chart/fl_chart.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:movegui_admin_panel/consts/widget_constants.dart';
 import 'package:movegui_admin_panel/l10n/app_localizations.dart';
 import 'package:movegui_admin_panel/services/dashboard_service.dart';
 import 'package:movegui_admin_panel/services/register_services.dart';
 import 'package:movegui_admin_panel/services/seed_service.dart';
 import 'package:movegui_admin_panel/viewmodels/order_evolution_label_view_model.dart';
+import 'package:movegui_core/consts/widget_constants.dart';
 import 'package:movegui_core/models/model.dart';
 import 'package:uuid/uuid.dart';
 import 'package:movegui_admin_panel/widgets/app/dashboard/dashbord_cards.dart';
