@@ -83,7 +83,9 @@ class PressingFormPageState extends State<PressingFormPage> {
     if (widget.isEditing) {
       initEditMode();
     } else {
-      loadDatatest();
+      if (pressingService.api.env.enableDemoData) {
+        loadDatatest();
+      }
     }
   }
 

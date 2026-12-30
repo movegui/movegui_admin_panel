@@ -1,14 +1,14 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/legacy.dart';
 import 'package:movegui_admin_panel/consts/theme_provider.dart';
-import 'package:movegui_admin_panel/providers/address_provider.dart';
 import 'package:movegui_admin_panel/providers/appbar_title_provider.dart';
 import 'package:movegui_admin_panel/providers/shopping_provider.dart';
 import 'package:movegui_admin_panel/providers/establishment_provider.dart';
 import 'package:movegui_admin_panel/providers/user_provider.dart';
-import 'package:movegui_admin_panel/services/address_service.dart';
 import 'package:movegui_admin_panel/services/register_services.dart';
-import 'package:movegui_core/models/address_model.dart';
+import 'package:movegui_core/providers/address_provider.dart';
+import 'package:movegui_core/providers/localisation_provider.dart';
+import 'package:movegui_core/services/location_service.dart';
 
 final shoppingProviderState = ChangeNotifierProvider<ShoppingProvider>((ref) {
   return ShoppingProvider();
@@ -42,9 +42,14 @@ final previousRouteProviderState = ChangeNotifierProvider<PreviousRouteProvider>
 });
 */
 
-final currentAddressProvider = FutureProvider<AddressModel?>((ref) async {
-  final service = getIt<AddressService>();
-  return service.getCurrentAddress(null);
+final locationProviderState = ChangeNotifierProvider<LocalisationProvider>((
+  ref,
+) {
+  return LocalisationProvider(getIt<LocationService>());
+});
+
+final currentAddressProvider = FutureProvider<AddressProvider>((ref) async {
+  return AddressProvider();
 });
 
 // previousRouteProvider

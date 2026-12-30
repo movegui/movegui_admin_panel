@@ -7,7 +7,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:movegui_admin_panel/app_router.dart';
-import 'package:movegui_admin_panel/config/env.dart';
 import 'package:movegui_admin_panel/config/env_dev.dart';
 import 'package:movegui_admin_panel/config/firebase_config.dart';
 import 'package:movegui_admin_panel/consts/app_constants.dart';
@@ -18,6 +17,7 @@ import 'package:movegui_admin_panel/providers/providers.dart';
 import 'package:movegui_admin_panel/services/pressing_services_types_service.dart';
 import 'package:movegui_admin_panel/services/register_services.dart';
 import 'package:movegui_admin_panel/services/user_service.dart';
+import 'package:movegui_core/config/env.dart';
 import 'package:movegui_core/l10n/core_localizations.dart';
 import 'package:movegui_core/models/user/user_model.dart';
 

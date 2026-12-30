@@ -2,8 +2,8 @@ import 'package:firebase_storage/firebase_storage.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:cloud_functions/cloud_functions.dart';
 import 'package:flutter/foundation.dart';
-import 'package:movegui_admin_panel/config/env.dart';
 import 'package:movegui_admin_panel/config/environment.dart';
+import 'package:movegui_core/config/env.dart';
 
 class FirebaseConfig {
   static Future<void> init(Env env) async {

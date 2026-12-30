@@ -5,13 +5,13 @@ import 'package:material_ui/material_ui.dart';
 import 'package:movegui_admin_panel/exception/app_exception.dart';
 import 'package:movegui_admin_panel/extension/user_role_permissions.dart';
 import 'package:movegui_admin_panel/providers/providers.dart';
-import 'package:movegui_admin_panel/services/api_service.dart';
 import 'package:movegui_admin_panel/services/interfaces/i_authentification_service.dart';
 import 'package:movegui_admin_panel/services/user_service.dart';
 import 'package:movegui_core/enum/enum_platform_permission.dart';
 import 'package:movegui_core/enum/enum_user_role.dart';
 import 'package:movegui_core/models/user/user_access_role.dart';
 import 'package:movegui_core/models/user/user_model.dart';
+import 'package:movegui_core/services/api_service.dart';
 
 class AuthentificationService implements IAuthentificationService {
   final ApiService api;

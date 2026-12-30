@@ -219,7 +219,7 @@ class StoreWidget extends StatelessWidget {
           onAdressTypeChanged: onAdressTypeChange,
           isFullBorder: true,
           addressForm: formController.addressForm,
-          defaultId: '',
+          defaultId: formController.addressForm.id,
           onDefaultAddressChanged: (String? value) {},
           onAction: () async {},
           actionIfos: WidgetInfo(

@@ -12,7 +12,6 @@ import 'package:movegui_admin_panel/l10n/app_localizations.dart';
 import 'package:movegui_admin_panel/methods/show_btm_alert.dart';
 import 'package:movegui_admin_panel/providers/auth_provider.dart';
 import 'package:movegui_admin_panel/responsive.dart';
-import 'package:movegui_admin_panel/services/address_service.dart';
 import 'package:movegui_admin_panel/services/authentification_service.dart';
 import 'package:movegui_admin_panel/services/my_app_functions.dart';
 import 'package:movegui_admin_panel/services/register_services.dart';
@@ -32,6 +31,7 @@ import 'package:movegui_core/models/address_model.dart';
 import 'package:movegui_core/models/geo_cordinates_model.dart';
 import 'package:movegui_core/models/user/user_model.dart';
 import 'package:movegui_core/models/widget_info.dart';
+import 'package:movegui_core/services/address_service.dart';
 import 'package:movegui_core/widget/util/separator_widget.dart';
 import 'package:uuid/uuid.dart';
 

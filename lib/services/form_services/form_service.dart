@@ -4,10 +4,10 @@ import 'package:flutter/foundation.dart';
 import 'package:movegui_admin_panel/config/env_dev.dart';
 import 'package:movegui_core/forms_ontrollers/form_controller.dart';
 import 'package:movegui_core/models/model.dart';
-import 'package:movegui_admin_panel/services/api_service.dart';
 import 'package:movegui_admin_panel/services/interfaces/i_form_service.dart';
 import 'package:movegui_admin_panel/services/register_services.dart';
 import 'package:movegui_admin_panel/services/seed_service.dart';
+import 'package:movegui_core/services/api_service.dart';
 
 abstract class FormService<M extends Model, F extends FormController<M>>
     implements IFormService<M, F> {

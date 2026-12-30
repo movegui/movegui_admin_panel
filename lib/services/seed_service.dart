@@ -6,7 +6,6 @@ import 'package:material_ui/material_ui.dart';
 import 'package:movegui_admin_panel/models/dashbord_progression_data_model.dart';
 import 'package:movegui_admin_panel/models/progression_data_count_model.dart';
 import 'package:movegui_admin_panel/models/progression_data_model_revenue.dart';
-import 'package:movegui_admin_panel/services/api_service.dart';
 import 'package:movegui_admin_panel/viewmodels/establishment_order_view_model.dart';
 import 'package:movegui_admin_panel/viewmodels/recent_activity_view_model.dart';
 import 'package:movegui_admin_panel/viewmodels/user_view_model.dart';
@@ -26,6 +25,7 @@ import 'package:movegui_core/models/laundry/laundry_service_type_model.dart';
 import 'package:movegui_core/models/open_hours_model.dart';
 import 'package:movegui_core/models/person_model.dart';
 import 'package:movegui_core/models/user/user_model.dart';
+import 'package:movegui_core/services/api_service.dart';
 import 'package:uuid/uuid.dart';
 
 class SeedService {

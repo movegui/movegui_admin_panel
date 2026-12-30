@@ -1,8 +1,5 @@
 import 'package:faker/faker.dart';
 import 'package:get_it/get_it.dart';
-import 'package:movegui_admin_panel/config/env.dart';
-import 'package:movegui_admin_panel/services/address_service.dart';
-import 'package:movegui_admin_panel/services/api_service.dart';
 import 'package:movegui_admin_panel/services/authentification_service.dart';
 import 'package:movegui_admin_panel/services/dashboard_service.dart';
 import 'package:movegui_admin_panel/services/establishment_members_service.dart';
@@ -31,9 +28,13 @@ import 'package:movegui_admin_panel/util/pressing_service_type_form_controller.d
 import 'package:movegui_admin_panel/util/product_form_controller.dart';
 import 'package:movegui_admin_panel/util/user_form_controller.dart';
 import 'package:movegui_admin_panel/viewmodels/establishment_order_view_model.dart';
+import 'package:movegui_core/config/env.dart';
 import 'package:movegui_core/forms_ontrollers/address_form_controller.dart';
 import 'package:movegui_core/models/laundry/laundry_catalog_item_model.dart';
 import 'package:movegui_core/models/laundry/laundry_product_model.dart';
+import 'package:movegui_core/services/address_service.dart';
+import 'package:movegui_core/services/api_service.dart';
+import 'package:movegui_core/services/location_service.dart';
 
 final getIt = GetIt.instance;
 
@@ -90,7 +91,10 @@ void initServices(Env env) {
     () => AuthentificationService(api: api, userService: getIt<UserService>()),
   );
   getIt.registerLazySingleton<ImageService>(() => ImageService());
-  getIt.registerLazySingleton<AddressService>(() => AddressService(api: api));
+  getIt.registerLazySingleton<LocationService>(() => LocationService(api: api));
+  getIt.registerLazySingleton<AddressService>(
+    () => AddressService(api: api, locationService: getIt<LocationService>()),
+  );
   getIt.registerLazySingleton<SeedService>(
     () => SeedService(api: api, faker: Faker()),
   );

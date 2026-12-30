@@ -5,7 +5,6 @@ import 'package:movegui_admin_panel/consts/app_constants.dart';
 import 'package:movegui_admin_panel/l10n/app_localizations.dart';
 import 'package:movegui_admin_panel/responsive.dart';
 import 'package:movegui_admin_panel/services/form_services/adress_form_service.dart';
-import 'package:movegui_admin_panel/services/localisation_service.dart';
 import 'package:movegui_admin_panel/services/register_services.dart';
 import 'package:movegui_admin_panel/services/seed_service.dart';
 import 'package:movegui_admin_panel/services/user_service.dart';
@@ -19,6 +18,7 @@ import 'package:movegui_core/forms_ontrollers/address_form_controller.dart';
 import 'package:movegui_core/l10n/core_localizations.dart';
 import 'package:movegui_core/models/address_model.dart';
 import 'package:movegui_core/models/widget_info.dart';
+import 'package:movegui_core/services/location_service.dart';
 import 'package:movegui_core/widget/adresse/addresses_list_widget.dart';
 import 'package:movegui_core/widget/button/button_widget.dart';
 
@@ -58,7 +58,7 @@ class DisplayAdressesWidgetState extends ConsumerState<DisplayAdressesWidget> {
   String adressId = '';
   late AdressFormService adressFormService;
   List<AddressFormController> formControllers = [];
-  late LocalisationService localisationService;
+  late LocationService locationService;
   // late AdressService adressService;
   String _defaultAddressId = '';
   // AdressModel? currentAddress = null;

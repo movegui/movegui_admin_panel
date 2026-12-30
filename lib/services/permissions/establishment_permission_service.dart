@@ -1,5 +1,4 @@
 import 'package:movegui_admin_panel/extension/establishment_role_permissions.dart';
-import 'package:movegui_admin_panel/services/api_service.dart';
 import 'package:movegui_core/enum/enum_establishment_permission.dart';
 import 'package:movegui_core/enum/enum_organization.dart';
 import 'package:movegui_core/enum/enum_user_role.dart';
@@ -7,6 +6,7 @@ import 'package:movegui_core/enum/enum_establishment_role.dart';
 
 import 'package:movegui_core/models/user/user_model.dart';
 import 'package:movegui_core/models/establishment/establishment_members_model.dart';
+import 'package:movegui_core/services/api_service.dart';
 
 class EstablishmentPermissionService {
   const EstablishmentPermissionService({required this.api});
